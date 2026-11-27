@@ -447,7 +447,6 @@
 		0F5D71A23032D7BD0023B7CC /* tonskillTableMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5D71A13032D7BD0023B7CC /* tonskillTableMode.swift */; };
 		0F5D71A33032D7C30023B7CC /* tonskillTableMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5D71A13032D7BD0023B7CC /* tonskillTableMode.swift */; };
 		0F5FBBC82E4823E8004124A2 /* bayesTestCustomGuessSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5FBBC72E4823E8004124A2 /* bayesTestCustomGuessSheet.swift */; };
-		0F62B8153044128A00B1B6D3 /* ver460.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F62B8143044128A00B1B6D3 /* ver460.swift */; };
 		0F62B967304845CE00B1B6D3 /* ricoricoTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F62B966304845CE00B1B6D3 /* ricoricoTableKoyakuPattern.swift */; };
 		0F62B968304845EF00B1B6D3 /* ricoricoTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F62B966304845CE00B1B6D3 /* ricoricoTableKoyakuPattern.swift */; };
 		0F64DD332DC0657C0027315D /* acceleratorTableShutterOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F64DD322DC0657B0027315D /* acceleratorTableShutterOpen.swift */; };
@@ -2306,7 +2305,6 @@
 		0F5D719E3032D4EF0023B7CC /* tonskillTableCzPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tonskillTableCzPoint.swift; sourceTree = "<group>"; };
 		0F5D71A13032D7BD0023B7CC /* tonskillTableMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tonskillTableMode.swift; sourceTree = "<group>"; };
 		0F5FBBC72E4823E8004124A2 /* bayesTestCustomGuessSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = bayesTestCustomGuessSheet.swift; sourceTree = "<group>"; };
-		0F62B8143044128A00B1B6D3 /* ver460.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver460.swift; sourceTree = "<group>"; };
 		0F62B966304845CE00B1B6D3 /* ricoricoTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ricoricoTableKoyakuPattern.swift; sourceTree = "<group>"; };
 		0F64DD322DC0657B0027315D /* acceleratorTableShutterOpen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = acceleratorTableShutterOpen.swift; sourceTree = "<group>"; };
 		0F64DD342DC066C30027315D /* acceleratorTableShutterOpenGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = acceleratorTableShutterOpenGame.swift; sourceTree = "<group>"; };
@@ -5301,7 +5299,6 @@
 				0FB9CA7B2DD97641009FC6AF /* ver320Class.swift */,
 				0F8955252E7EDBE000539050 /* commonVar.swift */,
 				0FA63D502F8D0BA60006E8F7 /* ver3240.swift */,
-				0F62B8143044128A00B1B6D3 /* ver460.swift */,
 				0F6790AD305633B400373AD5 /* ver470.swift */,
 				0FBA31FC3061EC300088936F /* ver480.swift */,
 				0F9407FE3072346000D30285 /* ver490.swift */,
@@ -8168,7 +8165,6 @@
 				0FD357C12DB28E070069BD1A /* mahjongViewBonusScreen.swift in Sources */,
 				0F8872822C6B5F0D00AADD2B /* VVVharakiriDriveView.swift in Sources */,
 				0FB9CAB42DE1B620009FC6AF /* logEventFirebaseScreen.swift in Sources */,
-				0F62B8153044128A00B1B6D3 /* ver460.swift in Sources */,
 				0F868A802D54EC2500D952D9 /* sbjViewNormal.swift in Sources */,
 				0F6B59B82DFD2A1A00DB1A2B /* unitIconBtBadgeTriangleShape.swift in Sources */,
 				0F03BD382F0B961200222339 /* shakeTableKoyakuRatio.swift in Sources */,

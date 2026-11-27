@@ -58,7 +58,6 @@ struct shinYoshiViewScreen: View {
                     minusCheck: $shinYoshi.minusCheck) {
                         shinYoshi.screenSumFunc()
                     }
-                    .popoverTip(tipVer460ShinYoshiScreen())
             } header: {
                 Text("終了画面選択")
             }

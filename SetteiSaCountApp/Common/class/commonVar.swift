@@ -879,6 +879,8 @@ class commonVar: ObservableObject {
         machines.updateMachineIsUnlocked(id: "5027", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5030", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5028", isUnlocked: true)
+        // ver4.6.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5033", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -1086,37 +1088,6 @@ class commonVar: ObservableObject {
                 worldDaiStarMenuNormalBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5068", newStatus: "update")
                 streetFighter6MenuContinueBadge = "new"
-            }
-            else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver460FirstLaunch() {
-        // 比較対象となるバージョンを設定
-        let targetVersion: String = "4.6.0"
-
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5033", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5033", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5020", newStatus: "update")
-                dropkickMenuCzBadge = "new"
-                machines.updateMachineBadgeStatus(id: "4931", newStatus: "update")
-                kokakukidotaiMenuAtBadge = "update"
-                machines.updateMachineBadgeStatus(id: "4983", newStatus: "update")
-                shinYoshiMenuScreenBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
-                sao2MenuDuringAtBadge = "update"
-                sao2MenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "4930", newStatus: "update")
-                kabaneriUnatoMenuHighAtBadge = "new"
             }
             else {
                 print("\(targetVersion)以上です")
