@@ -30,11 +30,9 @@ class favoriteSetVar: ObservableObject {
     @AppStorage("isSelectedFavoriteSympho") var isSelectedFavoriteSympho = true
     @AppStorage("isSelectedFavoriteKarakuri") var isSelectedFavoriteKarakuri = true
     @AppStorage("isSelectedFavoriteKaguya") var isSelectedFavoriteKaguya = true
-    @AppStorage("isSelectedFavoriteRezero2") var isSelectedFavoriteRezero2 = true
     @AppStorage("isSelectedFavoriteBangdream") var isSelectedFavoriteBangdream = true
     @AppStorage("isSelectedFavoriteMhr") var isSelectedFavoriteMhr = true
 //    @AppStorage("isSelectedFavoriteInuyasha2") var isSelectedFavoriteInuyasha2 = true
-    @AppStorage("isSelectedFavoriteLupin") var isSelectedFavoriteLupin = true
     @AppStorage("isSelectedFavoriteDanvine") var isSelectedFavoriteDanvine = true
     @AppStorage("isSelectedFavoriteDumbbell") var isSelectedFavoriteDumbbell = true
     @AppStorage("isSelectedFavoriteAccelerator") var isSelectedFavoriteAccelerator = true
@@ -58,7 +56,6 @@ class favoriteSetVar: ObservableObject {
     @AppStorage("isSelectedFavoriteDmc5") var isSelectedFavoriteDmc5 = true
     @AppStorage("isSelectedFavoriteGuiltyCrown2") var isSelectedFavoriteGuiltyCrown2 = true
     @AppStorage("isSelectedFavoriteEvaYakusoku") var isSelectedFavoriteEvaYakusoku = true
-    @AppStorage("isSelectedFavoriteWatakon") var isSelectedFavoriteWatakon = true
     @AppStorage("isSelectedFavoriteDarling") var isSelectedFavoriteDarling = true
     @AppStorage("isSelectedFavoriteReSword") var isSelectedFavoriteReSword = true
     @AppStorage("isSelectedFavoriteEnen") var isSelectedFavoriteEnen = true
@@ -79,7 +76,6 @@ class favoriteSetVar: ObservableObject {
     @AppStorage("isSelectedFavoriteEnen2") var isSelectedFavoriteEnen2 = true
     @AppStorage("isSelectedFavoriteKokakukidotai") var isSelectedFavoriteKokakukidotai = true
     @AppStorage("isSelectedFavoriteHanabi") var isSelectedFavoriteHanabi = true
-    @AppStorage("isSelectedFavoriteGobsla2") var isSelectedFavoriteGobsla2 = true
     @AppStorage("isSelectedFavoriteKabaneriUnato") var isSelectedFavoriteKabaneriUnato = true
     @AppStorage("isSelectedFavoriteThunder") var isSelectedFavoriteThunder = true
     @AppStorage("isSelectedFavoriteShinYoshi") var isSelectedFavoriteShinYoshi = true
@@ -336,23 +332,6 @@ struct ContentView: View {
                                         isUnLocked: $common.kabaneriUnatoisUnlocked,
                                         tempUnlockDateDouble: $common.kabaneriUnatoTempUnlockDateDouble,
                                         badgeStatus: common.kabaneriUnatoMachineIconBadge,
-                                    )
-                                }
-                                
-                                // //// ゴブリンスレイヤー２、26年2月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteGobsla2 == false {
-                                    
-                                } else {
-                                    unitMachineIconLinkWithLock(
-                                        linkView: AnyView(gobsla2ViewTop(
-                                            bayes: bayes,
-                                            viewModel: viewModel,
-                                        )),
-                                        iconImage: Image("gobsla2MachineIcon"),
-                                        machineName: "ゴブスレ2",
-                                        isUnLocked: $common.gobsla2isUnlocked,
-                                        tempUnlockDateDouble: $common.gobsla2TempUnlockDateDouble,
-                                        badgeStatus: common.gobsla2MachineIconBadge,
                                     )
                                 }
                                 
@@ -669,18 +648,6 @@ struct ContentView: View {
                                     )
                                 }
                                 
-                                // //// 私の幸せな結婚、25年7月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteWatakon == false {
-                                    
-                                } else {
-                                    unitMachineIconLink(
-                                        linkView: AnyView(watakonViewTop(
-                                        )),
-                                        iconImage: Image("watakonMachineIcon"),
-                                        machineName: "わた婚",
-                                    )
-                                }
-                                
                                 // //// ギルティクラウン、25年6月
                                 if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteGuiltyCrown2 == false {
                                     
@@ -948,12 +915,6 @@ struct ContentView: View {
                                     unitMachineIconLink(linkView: AnyView(danvineViewTop()), iconImage: Image("danvineMachineIcone"), machineName: "ダンバイン")
                                 }
                                 
-                                // //// ルパン大航海者の秘宝、24年12月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteLupin == false {
-                                    
-                                } else {
-                                    unitMachineIconLink(linkView: AnyView(lupinViewTop()), iconImage: Image("lupinMachineIcon"), machineName: "ルパン大航海者")
-                                }
                                 // //// 犬夜叉2、24年12月
 //                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteInuyasha2 == false {
 //                                    
@@ -982,13 +943,6 @@ struct ContentView: View {
                                     
                                 } else {
                                     unitMachineIconLink(linkView: AnyView(bangdreamViewTop()), iconImage: Image("bangdreamMachinIcon"), machineName: "バンドリ!")
-                                }
-                                
-                                // //// リゼロ2、24年10月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteRezero2 == false {
-                                    
-                                } else {
-                                    unitMachineIconLink(linkView: AnyView(rezero2ViewTop()), iconImage: Image("rezero2MachineIcon"), machineName: "Re:ゼロ2")
                                 }
                                 
                                 // //// かぐや様、24年9月
@@ -1382,26 +1336,6 @@ struct ContentView: View {
                                     )
                                 }
                                 
-                                // //// ゴブリンスレイヤー２、26年２月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteGobsla2 == false {
-                                    
-                                } else {
-                                    unitMachineListLinkWithLock(
-                                        linkView: AnyView(gobsla2ViewTop(
-                                            bayes: bayes,
-                                            viewModel: viewModel,
-                                        )),
-                                        iconImage: Image("gobsla2MachineIcon"),
-                                        machineName: "ゴブリンスレイヤー2",
-                                        makerName: "藤商事",
-                                        releaseYear: 2026,
-                                        releaseMonth: 2,
-                                        isUnLocked: $common.gobsla2isUnlocked,
-                                        tempUnlockDateDouble: $common.gobsla2TempUnlockDateDouble,
-                                        badgeStatus: common.gobsla2MachineIconBadge,
-                                    )
-                                }
-                                
                                 // //// ハナビ、26年２月
                                 if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteHanabi == false {
                                     
@@ -1776,21 +1710,6 @@ struct ContentView: View {
                                     )
                                 }
                                 
-                                // //// 私の幸せな結婚、25年7月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteWatakon == false {
-                                    
-                                } else {
-                                    unitMachinListLink(
-                                        linkView: AnyView(watakonViewTop(
-                                        )),
-                                        iconImage: Image("watakonMachineIcon"),
-                                        machineName: "わたしの幸せな結婚",
-                                        makerName: "コナミ",
-                                        releaseYear: 2025,
-                                        releaseMonth: 7,
-                                    )
-                                }
-                                
                                 // //// ギルティクラウン、25年6月
                                 if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteGuiltyCrown2 == false {
                                     
@@ -2125,20 +2044,6 @@ struct ContentView: View {
                                     )
                                 }
                                 
-                                // //// ルパン大航海者の秘宝、24年12月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteLupin == false {
-                                    
-                                } else {
-                                    unitMachinListLink(
-                                        linkView: AnyView(lupinViewTop()),
-                                        iconImage: Image("lupinMachineIcon"),
-                                        machineName: "ルパン3世 大航海者の秘宝",
-                                        makerName: "平和",
-                                        releaseYear: 2024,
-                                        releaseMonth: 12
-                                    )
-                                }
-                                
                                 // //// 犬夜叉2、24年12月
 //                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteInuyasha2 == false {
 //                                    
@@ -2176,14 +2081,6 @@ struct ContentView: View {
                                     
                                 } else {
                                     unitMachinListLink(linkView: AnyView(bangdreamViewTop()), iconImage: Image("bangdreamMachinIcon"), machineName: "バンドリ!", makerName: "平和", releaseYear: 2024, releaseMonth: 11)
-                                }
-                                
-                                // //// リゼロ2、24年10月
-                                if isSelectedDisplayMode == "お気に入り" && favoriteSet.isSelectedFavoriteRezero2 == false {
-                                    
-                                } else {
-                                    unitMachinListLink(linkView: AnyView(rezero2ViewTop()), iconImage: Image("rezero2MachineIcon"), machineName: "Re:ゼロ season2", makerName: "大都技研", releaseYear: 2024, releaseMonth: 10)
-                                    
                                 }
                                 
                                 // //// かぐや様、24年9月
@@ -2577,7 +2474,6 @@ struct favoriteSettingView: View {
                 // カバネリ海門
                 Toggle("カバネリ海門決戦", isOn: $favoriteSet.isSelectedFavoriteKabaneriUnato)
                 // ゴブリンスレイヤー２
-                Toggle("ゴブリンスレイヤー2", isOn: $favoriteSet.isSelectedFavoriteGobsla2)
                 // ハナビ
                 Toggle("ハナビ", isOn: $favoriteSet.isSelectedFavoriteHanabi)
                 // 炎炎ノ消防隊2
@@ -2619,7 +2515,6 @@ struct favoriteSettingView: View {
                 // //// エヴァ約束の扉
                 Toggle("ヱヴァンゲリヲン〜約束の扉〜", isOn: $favoriteSet.isSelectedFavoriteEvaYakusoku)
                 // //// 私の幸せな結婚
-                Toggle("わたしの幸せな結婚", isOn: $favoriteSet.isSelectedFavoriteWatakon)
                 // //// ギルティクラウン2
                 Toggle("ギルティクラウン2", isOn: $favoriteSet.isSelectedFavoriteGuiltyCrown2)
                 // //// デビルメイクライ５
@@ -2665,7 +2560,6 @@ struct favoriteSettingView: View {
                 // //// ダンバイン、24年12月
                 Toggle("ダンバイン", isOn: $favoriteSet.isSelectedFavoriteDanvine)
                 // //// ルパン大航海者の秘宝、24年12月
-                Toggle("ルパン3世 大航海者の秘宝", isOn: $favoriteSet.isSelectedFavoriteLupin)
                 // //// 犬夜叉2、24年12月
 //                Toggle("犬夜叉2", isOn: $favoriteSet.isSelectedFavoriteInuyasha2)
                 // //// モンハンライズ、24年11月
@@ -2673,7 +2567,6 @@ struct favoriteSettingView: View {
                 // //// バンドリ、24年11月
                 Toggle("バンドリ!", isOn: $favoriteSet.isSelectedFavoriteBangdream)
                 // //// リゼロ2、24年10月
-                Toggle("Re:ゼロ season2", isOn: $favoriteSet.isSelectedFavoriteRezero2)
                 // //// かぐや様、24年9月
                 Toggle("かぐや様は告らせたい", isOn: $favoriteSet.isSelectedFavoriteKaguya)
                 // //// シンフォギア、24年7月
