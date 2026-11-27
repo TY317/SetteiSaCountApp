@@ -20,6 +20,7 @@
 		099C285A44FE4914AB667CD3 /* vivyViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760314F9374B45A08C8AEE48 /* vivyViewBayes.swift */; };
 		0A6A205DC6ED4E23A67D9037 /* ggoClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45FF5ADAD69848C0802913E1 /* ggoClass.swift */; };
 		0A90FE0685C54E79B51946E6 /* tonskillTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9189A68B84A4F299705886C /* tonskillTableKoyakuPattern.swift */; };
+		0B574F397E3640AEB284EE7C /* ragnadorTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */; };
 		0C171859D82C4710BB58D239 /* takosloViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018D936D83C449D5A71A304C /* takosloViewScreen.swift */; };
 		0EE583D2460148A6A561641B /* tonskillViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B1AAD991C314E24ABAB974F /* tonskillViewBayes.swift */; };
 		0F00FAA52FACB87E0076283F /* commonViewInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00FAA42FACB87E0076283F /* commonViewInfoSheet.swift */; };
@@ -922,6 +923,7 @@
 		0F93188B2DEAA86C00511BEF /* izaBanchoView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93188A2DEAA86C00511BEF /* izaBanchoView95Ci.swift */; };
 		0F93188D2DEAA9E700511BEF /* izaBanchoViewAtGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93188C2DEAA9E700511BEF /* izaBanchoViewAtGift.swift */; };
 		0F93188F2DEAAA6F00511BEF /* izaBanchoViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93188E2DEAAA6F00511BEF /* izaBanchoViewScreen.swift */; };
+		0F9385ED30B9A1F900C90410 /* ver4121.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9385EC30B9A1F900C90410 /* ver4121.swift */; };
 		0F9407FF3072346000D30285 /* ver490.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9407FE3072346000D30285 /* ver490.swift */; };
 		0F973F4D2F9454D900818DD9 /* enen2ViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */; };
 		0F973F502F9455E300818DD9 /* enen2TableEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */; };
@@ -1735,11 +1737,13 @@
 		1C5700CE33424715B9E6645A /* streetFighter6ViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29CA6E805C5411CBBA5139E /* streetFighter6ViewFirstHit.swift */; };
 		1D06CBB4F34640B89E14C5A7 /* juoTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35CE14C98104371ADB6E426 /* juoTableKoyakuPattern.swift */; };
 		1E52F220E8E24917BD66A047 /* ggoViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8587C11CA65443378E7C7837 /* ggoViewBayes.swift */; };
+		1FF65F2041184C0C95907128 /* ragnadorTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */; };
 		237993D88DD94F8C85B00E71 /* rioAceViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8C5CF5629E846B19274200D /* rioAceViewEnding.swift */; };
 		2699FDE4D51448A6B750C99C /* kanokariViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED05ED679664A6A8F764E93 /* kanokariViewScreen.swift */; };
 		274306B3723343F1A03E77D5 /* karakuri2TableLampColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2CEE2DE798C4C219035184C /* karakuri2TableLampColor.swift */; };
 		27F72CA5052C41FD95411B04 /* kanokariClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF55229ACE24DE2B89866F1 /* kanokariClass.swift */; };
 		2A82310038B94C63B2AE3F72 /* sencole6Class.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45FDD80644654A75A9D3A3D1 /* sencole6Class.swift */; };
+		2CFFB4ABFC724FA5B6E8BCEA /* ragnadorViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA5812941C74002960A6DDA /* ragnadorViewBayes.swift */; };
 		2DA6BE6405DD49D19ADC952B /* index2ViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E705DB1AFC3495285B5FAE8 /* index2ViewNormal.swift */; };
 		2EBE1CCF5D63496A86040F4F /* index2TableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4C919C7B64CFF975CF67F /* index2TableKoyakuPattern.swift */; };
 		2F39BC8E06FA4133AE37FF72 /* vivyViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094274E88B8347A59CB616B6 /* vivyViewScreen.swift */; };
@@ -1753,6 +1757,7 @@
 		38B5813FFC258FCEDE2643C2 /* gareiViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A22F814D0FB26CD8CB85F1A /* gareiViewEnding.swift */; };
 		3B2BC6A0F96C4E52932C2F64 /* gareiViewArtScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2162150166BF401CB9983A0B /* gareiViewArtScreen.swift */; };
 		3C804508D1704B9CBB645CE0 /* gareiViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC8C6BAA75E474EB59BBBDC /* gareiViewBayes.swift */; };
+		3D4B05E31555497D9DEA515E /* ragnadorViewEndVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AA36ECEBD429C8552DFFE /* ragnadorViewEndVoice.swift */; };
 		3D9D81737B4B4788856DFAAE /* streetFighter6TableFirstRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC125F76EA9406099372856 /* streetFighter6TableFirstRank.swift */; };
 		3E09D31F1C604B5280DB54BD /* yajikitaViewDuringAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36899213D4964D0CB6375AB6 /* yajikitaViewDuringAt.swift */; };
 		3E8CDA9286E84077A19B1AF5 /* dropkickViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D7F93B2D714914852F51A8 /* dropkickViewBayes.swift */; };
@@ -1776,6 +1781,7 @@
 		53B7D78AF4214C62A6D24CCF /* ricoricoViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2FDB5F401C54901ACD4BEF0 /* ricoricoViewFirstHit.swift */; };
 		54DB387AA3A24AF2A0EB46F7 /* worldDaiStarViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5040F498C664405EAAA291C9 /* worldDaiStarViewBayes.swift */; };
 		54F14B0207674D8FB8A42570 /* worldDaiStarViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF508CCF4C7F448082EAE74F /* worldDaiStarViewTop.swift */; };
+		5733DFA88E7A465F83F26A3F /* ragnadorViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E753BBE250466BAE59451C /* ragnadorViewEnding.swift */; };
 		5B399710050040B087038893 /* seiyaViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = D83F6013FDA4427FB1147E19 /* seiyaViewNormal.swift */; };
 		5C830D4D31A749CF92C26F8D /* gareiTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7764565CC7BF42A68A85E73F /* gareiTableKoyakuPattern.swift */; };
 		5C8E015757AE4DF7B796AF7A /* streetFighter6ViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F5ED267CA346DCA8FC4CF4 /* streetFighter6ViewScreen.swift */; };
@@ -1905,11 +1911,6 @@
 		D2D23C4A63F3409F9DF4FA66 /* juoViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9FB1A0EBE274D059C3C549C /* juoViewFirstHit.swift */; };
 		D55FDB26F5B74881B8ADD39F /* kanokariViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B096B2CFEE8A4293BDF4F8B5 /* kanokariViewFirstHit.swift */; };
 		D69049778E564BA08FD20595 /* ragnadorViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C623B9F83D04229B823F0B8 /* ragnadorViewNormal.swift */; };
-		2CFFB4ABFC724FA5B6E8BCEA /* ragnadorViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA5812941C74002960A6DDA /* ragnadorViewBayes.swift */; };
-		5733DFA88E7A465F83F26A3F /* ragnadorViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E753BBE250466BAE59451C /* ragnadorViewEnding.swift */; };
-		3D4B05E31555497D9DEA515E /* ragnadorViewEndVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59AA36ECEBD429C8552DFFE /* ragnadorViewEndVoice.swift */; };
-		1FF65F2041184C0C95907128 /* ragnadorTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */; };
-		0B574F397E3640AEB284EE7C /* ragnadorTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */; };
 		D6A1095D68B74416A8377CBF /* dropkickViewTuc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD7F9EFDB3D4DAAB137DC57 /* dropkickViewTuc.swift */; };
 		D6E1B47250A14FF4A1F9F7B7 /* sao2ViewMothers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765B7676889241FBBE79A504 /* sao2ViewMothers.swift */; };
 		D971912E8F574DE29D99B70A /* ggoViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55D950ED3134EA183D9E2A2 /* ggoViewNormal.swift */; };
@@ -2764,6 +2765,7 @@
 		0F93188A2DEAA86C00511BEF /* izaBanchoView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = izaBanchoView95Ci.swift; sourceTree = "<group>"; };
 		0F93188C2DEAA9E700511BEF /* izaBanchoViewAtGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = izaBanchoViewAtGift.swift; sourceTree = "<group>"; };
 		0F93188E2DEAAA6F00511BEF /* izaBanchoViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = izaBanchoViewScreen.swift; sourceTree = "<group>"; };
+		0F9385EC30B9A1F900C90410 /* ver4121.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver4121.swift; sourceTree = "<group>"; };
 		0F9407FE3072346000D30285 /* ver490.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver490.swift; sourceTree = "<group>"; };
 		0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2ViewEnding.swift; sourceTree = "<group>"; };
 		0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2TableEnding.swift; sourceTree = "<group>"; };
@@ -3521,7 +3523,9 @@
 		44E007E6A5A048BD9044F1C2 /* mhrsbTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mhrsbTableKoyakuPattern.swift; sourceTree = "<group>"; };
 		45FDD80644654A75A9D3A3D1 /* sencole6Class.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = sencole6Class.swift; sourceTree = "<group>"; };
 		45FF5ADAD69848C0802913E1 /* ggoClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ggoClass.swift; sourceTree = "<group>"; };
+		48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorTableKoyakuPattern.swift; sourceTree = "<group>"; };
 		4C877F695C7D4E06B4AE1884 /* seiyaClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = seiyaClass.swift; sourceTree = "<group>"; };
+		4CA5812941C74002960A6DDA /* ragnadorViewBayes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewBayes.swift; sourceTree = "<group>"; };
 		4E3C72C6932E489C9EAC136F /* tonskillAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = tonskillAssets.xcassets; sourceTree = "<group>"; };
 		4ECAB8DC4D98473FB0CB01DC /* ragnadorViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewFirstHit.swift; sourceTree = "<group>"; };
 		4EE65812F9744D7398275DA1 /* seiyaTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = seiyaTableKoyakuPattern.swift; sourceTree = "<group>"; };
@@ -3538,10 +3542,6 @@
 		5AC125F76EA9406099372856 /* streetFighter6TableFirstRank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = streetFighter6TableFirstRank.swift; sourceTree = "<group>"; };
 		5B1AAD991C314E24ABAB974F /* tonskillViewBayes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tonskillViewBayes.swift; sourceTree = "<group>"; };
 		5C623B9F83D04229B823F0B8 /* ragnadorViewNormal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewNormal.swift; sourceTree = "<group>"; };
-		4CA5812941C74002960A6DDA /* ragnadorViewBayes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewBayes.swift; sourceTree = "<group>"; };
-		82E753BBE250466BAE59451C /* ragnadorViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewEnding.swift; sourceTree = "<group>"; };
-		A59AA36ECEBD429C8552DFFE /* ragnadorViewEndVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewEndVoice.swift; sourceTree = "<group>"; };
-		48AF570492C247048D829312 /* ragnadorTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorTableKoyakuPattern.swift; sourceTree = "<group>"; };
 		5E124166C3E947F5B056B163 /* index2ViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = index2ViewTop.swift; sourceTree = "<group>"; };
 		5E25A68D24298746A483D40B /* aobutaViewDuringSt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = aobutaViewDuringSt.swift; sourceTree = "<group>"; };
 		5E660CDF54824DF89AC6925D /* ggoViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ggoViewScreen.swift; sourceTree = "<group>"; };
@@ -3577,6 +3577,7 @@
 		7EFD5825A92045D0A1D30B56 /* yajikitaViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = yajikitaViewTop.swift; sourceTree = "<group>"; };
 		7F60BD585E74493E9AC277EE /* worldDaiStarViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = worldDaiStarViewEnding.swift; sourceTree = "<group>"; };
 		816A6C51CB134D30B3DDDEA2 /* kerottoViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kerottoViewFirstHit.swift; sourceTree = "<group>"; };
+		82E753BBE250466BAE59451C /* ragnadorViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewEnding.swift; sourceTree = "<group>"; };
 		838BCEBA8AC2498D83E6354B /* gareiViewBonusScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gareiViewBonusScreen.swift; sourceTree = "<group>"; };
 		8451F82AB3E64D5284EF20AD /* juoView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = juoView95Ci.swift; sourceTree = "<group>"; };
 		8587C11CA65443378E7C7837 /* ggoViewBayes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ggoViewBayes.swift; sourceTree = "<group>"; };
@@ -3603,6 +3604,7 @@
 		A4DBB2E0E3F87C7A445105CB /* aobutaViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = aobutaViewFirstHit.swift; sourceTree = "<group>"; };
 		A4E9FA5DE221443AAF9F8E24 /* unitTablePointIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = unitTablePointIndex.swift; sourceTree = "<group>"; };
 		A4F5127185694EB38D1C85B8 /* kerottoViewBonusScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kerottoViewBonusScreen.swift; sourceTree = "<group>"; };
+		A59AA36ECEBD429C8552DFFE /* ragnadorViewEndVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewEndVoice.swift; sourceTree = "<group>"; };
 		A70735EBA9FF42D8A941668A /* streetFighter6View95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = streetFighter6View95Ci.swift; sourceTree = "<group>"; };
 		A7519C6122FD4133B44D9BBF /* kabaneriUnatoViewMumeiCz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kabaneriUnatoViewMumeiCz.swift; sourceTree = "<group>"; };
 		A7920256516E405E9F9AA7EB /* worldDaiStarViewComeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = worldDaiStarViewComeBack.swift; sourceTree = "<group>"; };
@@ -5306,6 +5308,7 @@
 				0FC0AD6330971C4D00A71728 /* ver4100.swift */,
 				0F0C2FA530A1F45C001E1115 /* ver4110.swift */,
 				0F2F809330A9C376000BB3FF /* ver4120.swift */,
+				0F9385EC30B9A1F900C90410 /* ver4121.swift */,
 			);
 			path = class;
 			sourceTree = "<group>";
@@ -8217,6 +8220,7 @@
 				0F9A4F6F2DEBF1D6003B6337 /* dmc5ViewTop.swift in Sources */,
 				0F815FD62E3B8FEB0086127D /* reSwordView95Ci.swift in Sources */,
 				0F9A4F942DF1CFE7003B6337 /* guiltyCrown2ViewNormal.swift in Sources */,
+				0F9385ED30B9A1F900C90410 /* ver4121.swift in Sources */,
 				0F9D9C492EA500DF00450B23 /* railgunViewFirstHit.swift in Sources */,
 				0F64DD922DC5C9A10027315D /* myJug5SubViewCountInput.swift in Sources */,
 				0F51C9B92F65818600D9DDE1 /* thunderViewBayes.swift in Sources */,
