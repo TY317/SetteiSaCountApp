@@ -900,6 +900,8 @@ class commonVar: ObservableObject {
                 // ここに更新時のバッジ付与等を後で追記
                 machines.updateMachineBadgeStatus(id: "5104", newStatus: "update")
                 seiyaMenuDuringAtBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5120", newStatus: "update")
+                vivyMenuScreenBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")

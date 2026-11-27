@@ -56,3 +56,19 @@ struct tipVer4121SeiyaDuringAt: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：vivy 終了画面の示唆判明
+//////////////////
+struct tipVer4121VivyScreen: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("終了画面の示唆を更新しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}

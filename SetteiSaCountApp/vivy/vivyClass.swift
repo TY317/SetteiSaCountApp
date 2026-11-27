@@ -194,6 +194,10 @@ class Vivy: ObservableObject {
     // --------
     // 終了画面
     // --------
+    let ratioScreenOver2: [Double] = [0,0.1,0.1,0.1,0.1,0.1,]
+    let ratioScreenOver4: [Double] = [0,0,0,0.1,0.1,0.1,]
+    let ratioScreenOver5: [Double] = [0,0,0,0,0.1,0.1,]
+    let ratioScreenOver6: [Double] = [0,0,0,0,0,0.1,]
     @AppStorage("vivyScreenCount1") var screenCount1: Int = 0
     @AppStorage("vivyScreenCount2") var screenCount2: Int = 0
     @AppStorage("vivyScreenCount3") var screenCount3: Int = 0
