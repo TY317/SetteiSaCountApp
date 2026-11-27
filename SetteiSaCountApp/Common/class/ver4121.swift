@@ -40,3 +40,19 @@ struct tipVer4121: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：seiya AT中 VゲットチャレンジEX昇格率・降臨成功時の報酬ポイント
+//////////////////
+struct tipVer4121SeiyaDuringAt: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("VゲットチャレンジEXの昇格率と黄金降臨チャンスの報酬ポイントを追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
