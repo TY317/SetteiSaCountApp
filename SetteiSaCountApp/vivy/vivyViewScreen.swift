@@ -51,37 +51,37 @@ struct vivyViewScreen: View {
         "全員集合",
     ]
     let lowerBeltTextList: [String] = [
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
-        "調査中",
+        "奇数示唆",
+        "偶数示唆",
+        "偶数示唆 強",
+        "高設定示唆 弱",
+        "高設定示唆 強",
+        "設定2 以上濃厚",
+        "設定4 以上濃厚",
+        "設定5 以上濃厚",
+        "設定6 濃厚",
     ]
-    // 結果表示用（示唆が判明するまでは ???（画面名））
+    // 結果表示用
     let resultTitleList: [String] = [
-        "???（ヴィヴィ＆エステラ）",
-        "???（ビーチ）",
-        "???（マツモト変形）",
-        "???（ヴィヴィ＆マツモト①）",
-        "???（ヴィヴィ＆マツモト②）",
-        "???（マツモト）",
-        "???（ヴィヴィ）",
-        "???（ミニキャラ）",
-        "???（全員集合）",
+        "奇数示唆",
+        "偶数示唆",
+        "偶数示唆 強",
+        "高設定示唆 弱",
+        "高設定示唆 強",
+        "設定2 以上濃厚",
+        "設定4 以上濃厚",
+        "設定5 以上濃厚",
+        "設定6 濃厚",
     ]
     let flashColorList: [Color] = [
-        .gray,
         .blue,
         .yellow,
+        .pink,
         .green,
         .red,
         .brown,
-        .gray,
         .orange,
+        .cyan,
         .purple,
     ]
     let indexList: [Int] = [0,1,2,3,4,5,6,7,8]
@@ -115,6 +115,7 @@ struct vivyViewScreen: View {
                     }
                     .frame(height: common.screenScrollHeight)
                 }
+                .popoverTip(tipVer4121VivyScreen())
 
                 // //// カウント結果
                 ForEach(self.indexList, id: \.self) { index in

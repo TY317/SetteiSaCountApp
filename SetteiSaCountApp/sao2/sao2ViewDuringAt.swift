@@ -51,7 +51,6 @@ struct sao2ViewDuringAt: View {
                         )
                     }
                 }
-//                .popoverTip(tipVer460Sao2StartStage())
 
                 // カウント
                 DisclosureGroup {

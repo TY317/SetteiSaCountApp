@@ -50,7 +50,6 @@ struct kabaneriUnatoViewHighAt: View {
                         )
                     }
                 }
-                .popoverTip(tipVer460KabaneriUnatoHighAt())
 
                 // カウント
                 DisclosureGroup {

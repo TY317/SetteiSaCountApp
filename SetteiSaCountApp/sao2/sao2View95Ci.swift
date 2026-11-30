@@ -216,6 +216,24 @@ struct sao2View95Ci: View {
                 )
             )
             .tag(11)
+
+            // 前半パートでの逆転当選
+            unitListSection95Ci(
+                grafTitle: "CZ前半パートでの\n逆転当選回数",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.czGyakutenCountHit,
+                        bigNumber: $sao2.czGyakutenCountSum,
+                        setting1Percent: sao2.ratioCzGyakuten[0],
+                        setting2Percent: sao2.ratioCzGyakuten[1],
+                        setting3Percent: sao2.ratioCzGyakuten[2],
+                        setting4Percent: sao2.ratioCzGyakuten[3],
+                        setting5Percent: sao2.ratioCzGyakuten[4],
+                        setting6Percent: sao2.ratioCzGyakuten[5]
+                    )
+                )
+            )
+            .tag(12)
             
 //            // 炎炎ループ初当り回数
 //            unitListSection95Ci(

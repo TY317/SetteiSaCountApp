@@ -289,6 +289,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory1.gameNumberStart = sao2.gameNumberStart
         sao2Memory1.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory1.gameNumberPlay = sao2.gameNumberPlay
+        sao2Memory1.czGyakutenCountMiss = sao2.czGyakutenCountMiss
+        sao2Memory1.czGyakutenCountHit = sao2.czGyakutenCountHit
+        sao2Memory1.czGyakutenCountSum = sao2.czGyakutenCountSum
         sao2Memory1.czItemCountMiss = sao2.czItemCountMiss
         sao2Memory1.czItemCountHit = sao2.czItemCountHit
         sao2Memory1.czItemCountSum = sao2.czItemCountSum
@@ -351,6 +354,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory2.gameNumberStart = sao2.gameNumberStart
         sao2Memory2.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory2.gameNumberPlay = sao2.gameNumberPlay
+        sao2Memory2.czGyakutenCountMiss = sao2.czGyakutenCountMiss
+        sao2Memory2.czGyakutenCountHit = sao2.czGyakutenCountHit
+        sao2Memory2.czGyakutenCountSum = sao2.czGyakutenCountSum
         sao2Memory2.czItemCountMiss = sao2.czItemCountMiss
         sao2Memory2.czItemCountHit = sao2.czItemCountHit
         sao2Memory2.czItemCountSum = sao2.czItemCountSum
@@ -413,6 +419,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory3.gameNumberStart = sao2.gameNumberStart
         sao2Memory3.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory3.gameNumberPlay = sao2.gameNumberPlay
+        sao2Memory3.czGyakutenCountMiss = sao2.czGyakutenCountMiss
+        sao2Memory3.czGyakutenCountHit = sao2.czGyakutenCountHit
+        sao2Memory3.czGyakutenCountSum = sao2.czGyakutenCountSum
         sao2Memory3.czItemCountMiss = sao2.czItemCountMiss
         sao2Memory3.czItemCountHit = sao2.czItemCountHit
         sao2Memory3.czItemCountSum = sao2.czItemCountSum
@@ -504,6 +513,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.gameNumberStart = sao2Memory1.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory1.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory1.gameNumberPlay
+        sao2.czGyakutenCountMiss = sao2Memory1.czGyakutenCountMiss
+        sao2.czGyakutenCountHit = sao2Memory1.czGyakutenCountHit
+        sao2.czGyakutenCountSum = sao2Memory1.czGyakutenCountSum
         sao2.czItemCountMiss = sao2Memory1.czItemCountMiss
         sao2.czItemCountHit = sao2Memory1.czItemCountHit
         sao2.czItemCountSum = sao2Memory1.czItemCountSum
@@ -566,6 +578,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.gameNumberStart = sao2Memory2.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory2.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory2.gameNumberPlay
+        sao2.czGyakutenCountMiss = sao2Memory2.czGyakutenCountMiss
+        sao2.czGyakutenCountHit = sao2Memory2.czGyakutenCountHit
+        sao2.czGyakutenCountSum = sao2Memory2.czGyakutenCountSum
         sao2.czItemCountMiss = sao2Memory2.czItemCountMiss
         sao2.czItemCountHit = sao2Memory2.czItemCountHit
         sao2.czItemCountSum = sao2Memory2.czItemCountSum
@@ -628,6 +643,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.gameNumberStart = sao2Memory3.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory3.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory3.gameNumberPlay
+        sao2.czGyakutenCountMiss = sao2Memory3.czGyakutenCountMiss
+        sao2.czGyakutenCountHit = sao2Memory3.czGyakutenCountHit
+        sao2.czGyakutenCountSum = sao2Memory3.czGyakutenCountSum
         sao2.czItemCountMiss = sao2Memory3.czItemCountMiss
         sao2.czItemCountHit = sao2Memory3.czItemCountHit
         sao2.czItemCountSum = sao2Memory3.czItemCountSum

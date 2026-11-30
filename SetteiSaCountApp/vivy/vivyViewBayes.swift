@@ -25,6 +25,7 @@ struct vivyViewBayes: View {
     @State var isShowResult: Bool = false   // 結果シートの表示トリガー
     @State var accelPromoteEnable: Bool = true
     @State var firstHitAtEnable: Bool = true
+    @State var screenEnable: Bool = true
     @State var charaEnable: Bool = true
     @State var over2Check: Bool = false   // 2以上濃厚
     @State var over3Check: Bool = false   // 3以上濃厚
@@ -51,6 +52,13 @@ struct vivyViewBayes: View {
                 unitToggleWithQuestion(enable: self.$accelPromoteEnable, title: "アクセスチャンス昇格")
                 // AT初当り確率
                 unitToggleWithQuestion(enable: self.$firstHitAtEnable, title: "AT初当り確率")
+                // 終了画面
+                unitToggleWithQuestion(enable: self.$screenEnable, title: "終了画面") {
+                    unitExView5body2image(
+                        title: "終了画面",
+                        textBody1: "・確定系のみ反映させます"
+                    )
+                }
                 // エンディング ミニキャラ
                 unitToggleWithQuestion(enable: self.$charaEnable, title: "エンディング ミニキャラ") {
                     unitExView5body2image(
@@ -169,6 +177,27 @@ struct vivyViewBayes: View {
             )
         }
 
+        // 終了画面
+        // 確定系（設定2・4・5以上濃厚、設定6濃厚）のみ渡し、示唆系は残余バケットに吸収させる
+        var logPostScreen: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.screenEnable {
+            logPostScreen = logPostPercentMulti(
+                countList: [
+                    vivy.screenCount6,
+                    vivy.screenCount7,
+                    vivy.screenCount8,
+                    vivy.screenCount9,
+                ],
+                ratioList: [
+                    vivy.ratioScreenOver2,
+                    vivy.ratioScreenOver4,
+                    vivy.ratioScreenOver5,
+                    vivy.ratioScreenOver6,
+                ],
+                bigNumber: vivy.screenCountSum
+            )
+        }
+
         // エンディング ミニキャラ（全キャラの振分けが判明しているので全カテゴリを渡す）
         var logPostChara: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.charaEnable {
@@ -225,6 +254,7 @@ struct vivyViewBayes: View {
         let logPostSum: [Double] = arraySumDouble([
             logPostAccelPromote,
             logPostFirstHitAt,
+            logPostScreen,
             logPostChara,
             logPostTrophy,
             logPostBefore,

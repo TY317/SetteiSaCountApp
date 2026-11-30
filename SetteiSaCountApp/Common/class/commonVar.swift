@@ -129,7 +129,6 @@ class commonVar: ObservableObject {
         Machine(id: "4956", name: "アクダマドライブ", fullName: "アクダマドライブ", iconName: "akudamaMachineIcon", btBadge: false, maker: "SANYO"),
         Machine(id: "4943", name: "サンダーV", fullName: "サンダーV", iconName: "thunderMachineIcon", btBadge: true, maker: "UNIVERSAL"),
         Machine(id: "4930", name: "カバネリ海門", fullName: "カバネリ海門決戦", iconName: "kabaneriUnatoMachineIcon", btBadge: false, maker: "サミー"),
-        Machine(id: "4950", name: "ゴブスレ2", fullName: "ゴブリンスレイヤー2", iconName: "gobsla2MachineIcon", btBadge: false, maker: "藤商事"),
         Machine(id: "4928", name: "ハナビ", fullName: "ハナビ", iconName: "hanabiMachineIcon", btBadge: false, maker: "UNIVERSAL"),
         Machine(id: "4926", name: "炎炎2", fullName: "炎炎ノ消防隊2", iconName: "enen2MachineIcon", btBadge: false, maker: "SANKYO"),
         Machine(id: "4931", name: "攻殻機動隊", fullName: "攻殻機動隊", iconName: "kokakukidotaiMachineIcon", btBadge: false, maker: "サミー"),
@@ -150,7 +149,6 @@ class commonVar: ObservableObject {
         Machine(id: "4855", name: "ダリフラ", fullName: "ダーリン・イン・ザ・フランキス", iconName: "darlingMachineIcon", btBadge: false, maker: "Spiky"),
         Machine(id: "4843", name: "転剣", fullName: "転生したら剣でした", iconName: "reSwordMachineIcon", btBadge: false, maker: "コナミ"),
         Machine(id: "4830", name: "ヱヴァ約束", fullName: "ヱヴァンゲリヲン〜約束の扉〜", iconName: "evaYakusokuMachineIcon", btBadge: true, maker: "SANKYO"),
-        Machine(id: "4803", name: "わた婚", fullName: "わたしの幸せな結婚", iconName: "watakonMachineIcon", btBadge: false, maker: "コナミ"),
         Machine(id: "4790", name: "ギルクラ2", fullName: "ギルティクラウン2", iconName: "guiltyCrown2MachineIcon", btBadge: false, maker: "UNIVERSAL"),
         Machine(id: "4814", name: "DevilMayCry5", fullName: "Devil May Cry5", iconName: "dmc5MachineIcon", btBadge: false, maker: "エンターライズ"),
         Machine(id: "4805", name: "いざ！番長", fullName: "いざ！番長", iconName: "izaBanchoMachineIcon", btBadge: false, maker: "大都技研"),
@@ -172,10 +170,8 @@ class commonVar: ObservableObject {
         Machine(id: "4686", name: "一方通行", fullName: "一方通行 とある魔術の禁書目録", iconName: "acceleratorMachineIcon", btBadge: false, maker: "藤商事"),
         Machine(id: "4669", name: "ダンベル", fullName: "ダンベル何キロ持てる？", iconName: "dumbbellMachineIcon", btBadge: false, maker: "SANKYO"),
         Machine(id: "4681", name: "ダンバイン", fullName: "ダンバイン", iconName: "danvineMachineIcone", btBadge: false, maker: "サミー"),
-        Machine(id: "4689", name: "ルパン大航海", fullName: "ルパン3世 大航海者の秘宝", iconName: "lupinMachineIcon", btBadge: false, maker: "平和"),
         Machine(id: "4676", name: "モンハンライズ", fullName: "モンスターハンター ライズ", iconName: "mhrMachineIcon", btBadge: false, maker: "エンターライズ"),
         Machine(id: "4641", name: "バンドリ!", fullName: "バンドリ!", iconName: "bangdreamMachinIcon", btBadge: false, maker: "平和"),
-        Machine(id: "4658", name: "Re:ゼロ2", fullName: "Re:ゼロ season2", iconName: "rezero2MachineIcon", btBadge: false, maker: "大都技研"),
         Machine(id: "4618", name: "かぐや様", fullName: "かぐや様は告らせたい", iconName: "kaguyaMachineIcon", btBadge: false, maker: "SANKYO"),
         Machine(id: "4579", name: "シンフォギア", fullName: "戦姫絶唱シンフォギア 正義の歌", iconName: "symphoMachineIcon", btBadge: false, maker: "SANKYO"),
         Machine(id: "4602", name: "ゴッドイーター", fullName: "ゴッドイーター リザレクション", iconName: "godeaterMachinIcon", btBadge: false, maker: "山佐"),
@@ -652,17 +648,6 @@ class commonVar: ObservableObject {
     @AppStorage("kabaneriUnatoMenuHighAtBadge") var kabaneriUnatoMenuHighAtBadge: String = "none"
     @AppStorage("kabaneriUnatoMenuMumeiCzBadge") var kabaneriUnatoMenuMumeiCzBadge: String = "none"
     
-    // ---- ゴブリンスレイヤー２
-    @AppStorage("gobsla2isUnlocked") var gobsla2isUnlocked: Bool = true
-    @AppStorage("gobsla2TempUnlockDateDouble") var gobsla2TempUnlockDateDouble: Double = 0.0
-    @AppStorage("gobsla2MachineIconBadge") var gobsla2MachineIconBadge: String = "none"
-    @AppStorage("gobsla2MenuNormalBadge") var gobsla2MenuNormalBadge: String = "none"
-    @AppStorage("gobsla2MenuFirstHitBadge") var gobsla2MenuFirstHitBadge: String = "none"
-    @AppStorage("gobsla2MenuBayesBadge") var gobsla2MenuBayesBadge: String = "none"
-    @AppStorage("gobsla2MenuKabutoBadge") var gobsla2MenuKabutoBadge: String = "none"
-    @AppStorage("gobsla2MenuScreenBadge") var gobsla2MenuScreenBadge: String = "none"
-    @AppStorage("gobsla2MenuEndingBadge") var gobsla2MenuEndingBadge: String = "none"
-    
     // ---- ハナビ
     @AppStorage("hanabiisUnlocked") var hanabiisUnlocked: Bool = true
     @AppStorage("hanabiTempUnlockDateDouble") var hanabiTempUnlockDateDouble: Double = 0.0
@@ -879,6 +864,8 @@ class commonVar: ObservableObject {
         machines.updateMachineIsUnlocked(id: "5027", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5030", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5028", isUnlocked: true)
+        // ver4.6.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5033", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -888,7 +875,6 @@ class commonVar: ObservableObject {
         hanabiisUnlocked = true
         newKingHanaisUnlocked = true
         kabaneriUnatoisUnlocked = true
-        gobsla2isUnlocked = true
         thunderisUnlocked = true
         shinYoshiisUnlocked = true
         jormungandisUnlocked = true
@@ -903,6 +889,30 @@ class commonVar: ObservableObject {
     // //////////////////////////////////////
     // バージョンごとの処理
     // //////////////////////////////////////
+    func ver4121FirstLaunch() {
+        // 比較対象となるバージョンを設定
+        let targetVersion: String = "4.12.1"
+
+        if firstLaunchAppVersion != nil {
+            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
+            if isVersionCompare(lastVersion, lessThan: targetVersion) {
+                print("\(targetVersion)未満からアップデートされました")
+                // ここに更新時のバッジ付与等を後で追記
+                machines.updateMachineBadgeStatus(id: "5104", newStatus: "update")
+                seiyaMenuDuringAtBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5120", newStatus: "update")
+                vivyMenuScreenBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
+                sao2MenuCzBadge = "update"
+            }
+            else {
+                print("\(targetVersion)以上です")
+            }
+        } else {
+            print("初回起動です")
+        }
+    }
+
     func ver4120FirstLaunch() {
         let targetVersion: String = "4.12.0"
         if firstLaunchAppVersion != nil {
@@ -1086,37 +1096,6 @@ class commonVar: ObservableObject {
                 worldDaiStarMenuNormalBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5068", newStatus: "update")
                 streetFighter6MenuContinueBadge = "new"
-            }
-            else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver460FirstLaunch() {
-        // 比較対象となるバージョンを設定
-        let targetVersion: String = "4.6.0"
-
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5033", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5033", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5020", newStatus: "update")
-                dropkickMenuCzBadge = "new"
-                machines.updateMachineBadgeStatus(id: "4931", newStatus: "update")
-                kokakukidotaiMenuAtBadge = "update"
-                machines.updateMachineBadgeStatus(id: "4983", newStatus: "update")
-                shinYoshiMenuScreenBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
-                sao2MenuDuringAtBadge = "update"
-                sao2MenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "4930", newStatus: "update")
-                kabaneriUnatoMenuHighAtBadge = "new"
             }
             else {
                 print("\(targetVersion)以上です")

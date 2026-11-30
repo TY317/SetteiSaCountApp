@@ -30,6 +30,84 @@ struct sao2ViewCz: View {
     
     var body: some View {
         List {
+            // ---- 前半パートでの逆転当選
+            Section {
+                // 逆転当選率
+                unitResultRatioPercent2Line(
+                    title: "当選率",
+                    count: $sao2.czGyakutenCountHit,
+                    bigNumber: $sao2.czGyakutenCountSum,
+                    numberofDicimal: 1
+                )
+                .popoverTip(tipVer4121Sao2CzGyakuten())
+                
+                // 参考情報）前半パートでの逆転当選
+                unitLinkButtonViewBuilder(sheetTitle: "前半パートでの逆転当選") {
+                    Text("・CZ前半パートで逆転抽選が行われている")
+                        .padding(.bottom)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "逆転当選率",
+                            percentList: sao2.ratioCzGyakuten,
+                            numberofDicimal: 1,
+                        )
+                    }
+                }
+                
+                // カウント
+                DisclosureGroup {
+                    // 注意書き
+                    unitLabelCautionText {
+                        Text("・自力当選時は見抜けないため、弾痕数が少ない状態などでの当選有無のカウントを推奨")
+                    }
+                    
+                    // カウントボタン横並び
+                    HStack {
+                        // はずれ
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "はずれ",
+                            count: $sao2.czGyakutenCountMiss,
+                            color: .personalSummerLightBlue,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.czGyakutenSumFunc()
+                            }
+                        // 当選
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "当選",
+                            count: $sao2.czGyakutenCountHit,
+                            color: .personalSummerLightRed,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.czGyakutenSumFunc()
+                            }
+                    }
+                    
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            sao2View95Ci(
+                                sao2: sao2,
+                                selection: 12,
+                            )
+                        )
+                    )
+                    
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        sao2ViewBayes(
+                            sao2: sao2,
+                            bayes: bayes,
+                            viewModel: viewModel,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("前半パートでの逆転当選")
+            }
+            
             // ---- 失敗時のアイテム獲得
             Section {
                 // 確率結果

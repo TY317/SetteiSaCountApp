@@ -152,7 +152,6 @@ struct kokakukidotaiViewAt: View {
                         )
                     }
                 }
-                .popoverTip(tipVer460KokakukidotaiHighAt())
 
                 // カウント
                 DisclosureGroup {
