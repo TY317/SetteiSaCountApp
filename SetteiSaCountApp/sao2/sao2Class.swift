@@ -381,6 +381,9 @@ class Sao2Memory1: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory1") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory1") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory1") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2CzGyakutenCountMissMemory1") var czGyakutenCountMiss: Int = 0
+    @AppStorage("sao2CzGyakutenCountHitMemory1") var czGyakutenCountHit: Int = 0
+    @AppStorage("sao2CzGyakutenCountSumMemory1") var czGyakutenCountSum: Int = 0
     @AppStorage("sao2MemoMemory1") var memo = ""
     @AppStorage("sao2DateMemory1") var dateDouble = 0.0
 }
@@ -447,6 +450,9 @@ class Sao2Memory2: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory2") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory2") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory2") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2CzGyakutenCountMissMemory2") var czGyakutenCountMiss: Int = 0
+    @AppStorage("sao2CzGyakutenCountHitMemory2") var czGyakutenCountHit: Int = 0
+    @AppStorage("sao2CzGyakutenCountSumMemory2") var czGyakutenCountSum: Int = 0
     @AppStorage("sao2MemoMemory2") var memo = ""
     @AppStorage("sao2DateMemory2") var dateDouble = 0.0
 }
@@ -513,6 +519,9 @@ class Sao2Memory3: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory3") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory3") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory3") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2CzGyakutenCountMissMemory3") var czGyakutenCountMiss: Int = 0
+    @AppStorage("sao2CzGyakutenCountHitMemory3") var czGyakutenCountHit: Int = 0
+    @AppStorage("sao2CzGyakutenCountSumMemory3") var czGyakutenCountSum: Int = 0
     @AppStorage("sao2MemoMemory3") var memo = ""
     @AppStorage("sao2DateMemory3") var dateDouble = 0.0
 }
