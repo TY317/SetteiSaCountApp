@@ -18,6 +18,7 @@ struct sao2ViewBayes: View {
     @State var highKyoCherryHitEnable: Bool = true
     @State var kyoChanceBEnable: Bool = true
     @State var ggoKiritoEnable: Bool = true
+    @State var czGyakutenEnable: Bool = true
     @State var czItemGetEnable: Bool = true
     @State var czKettouGetEnable: Bool = true
     @State var firstHitCzEnable: Bool = true
@@ -64,6 +65,7 @@ struct sao2ViewBayes: View {
                 unitToggleWithQuestion(enable: self.$highKyoCherryHitEnable, title: "高確 強🍒からのCZ当選率")
                 unitToggleWithQuestion(enable: self.$kyoChanceBEnable, title: "強チャンス目B確率")
                 unitToggleWithQuestion(enable: self.$ggoKiritoEnable, title: "GGOモード キリトモード移行率")
+                unitToggleWithQuestion(enable: self.$czGyakutenEnable, title: "CZ前半パートでの逆転当選率")
                 unitToggleWithQuestion(enable: self.$czItemGetEnable, title: "CZ失敗時のアイテム獲得率")
 //                unitToggleWithQuestion(enable: self.$czKettouGetEnable, title: "CZ失敗時の曠野の決闘 突入率")
                 // 初当り確率
@@ -184,6 +186,16 @@ struct sao2ViewBayes: View {
                 ratio: sao2.ratioHighKyoCherryCz,
                 Count: sao2.highKyoCherryCountCzHit,
                 bigNumber: sao2.highKyoCherryCount
+            )
+        }
+        
+        // CZ前半パートでの逆転当選率
+        var logPostCzGyakuten: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.czGyakutenEnable {
+            logPostCzGyakuten = logPostPercentBino(
+                ratio: sao2.ratioCzGyakuten,
+                Count: sao2.czGyakutenCountHit,
+                bigNumber: sao2.czGyakutenCountSum
             )
         }
         
@@ -358,6 +370,7 @@ struct sao2ViewBayes: View {
             logPostHighStrongCherryHit,
             logPostKyoChanceB,
             logPostGgoKirito,
+            logPostCzGyakuten,
             logPostCzFailItem,
 //            logPostCzFailKettou,
             logPostFirstHitCz,

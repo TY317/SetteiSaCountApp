@@ -72,3 +72,19 @@ struct tipVer4121VivyScreen: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：sao2 CZ前半パートでの逆転当選
+//////////////////
+struct tipVer4121Sao2CzGyakuten: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("CZ前半パートでの逆転当選率のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}

@@ -902,6 +902,8 @@ class commonVar: ObservableObject {
                 seiyaMenuDuringAtBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5120", newStatus: "update")
                 vivyMenuScreenBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
+                sao2MenuCzBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")

@@ -62,6 +62,17 @@ class Sao2: ObservableObject {
     // ---------
     // CZ
     // ---------
+    // 前半パートでの逆転当選
+    let ratioCzGyakuten: [Double] = [1.6,5.5,2.7,10.9,3.9,15.6]
+    @AppStorage("sao2CzGyakutenCountMiss") var czGyakutenCountMiss: Int = 0
+    @AppStorage("sao2CzGyakutenCountHit") var czGyakutenCountHit: Int = 0
+    @AppStorage("sao2CzGyakutenCountSum") var czGyakutenCountSum: Int = 0
+    
+    func czGyakutenSumFunc() {
+        czGyakutenCountSum = czGyakutenCountMiss + czGyakutenCountHit
+    }
+    
+    // 失敗時のアイテム獲得
     let ratioCzItemGet: [Double] = [20.3,21.1,21.9,22.7,25,30.1]
     @AppStorage("sao2CzItemCountMiss") var czItemCountMiss: Int = 0
     @AppStorage("sao2CzItemCountHit") var czItemCountHit: Int = 0
@@ -82,6 +93,9 @@ class Sao2: ObservableObject {
     }
     
     func resetCz() {
+        czGyakutenCountMiss = 0
+        czGyakutenCountHit = 0
+        czGyakutenCountSum = 0
         czItemCountMiss = 0
         czItemCountHit = 0
         czItemCountSum = 0
