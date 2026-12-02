@@ -518,7 +518,6 @@
 		0F663B942EBF730F006FBB1F /* railgunViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F663B932EBF730F006FBB1F /* railgunViewScreen.swift */; };
 		0F66FE6E2C8C43C600776053 /* hokutoViewVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F66FE6D2C8C43C600776053 /* hokutoViewVoice.swift */; };
 		0F66FE702C8C78FC00776053 /* hokutoViewMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F66FE6F2C8C78FC00776053 /* hokutoViewMode.swift */; };
-		0F6790AE305633B400373AD5 /* ver470.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6790AD305633B400373AD5 /* ver470.swift */; };
 		0F6790F630563E7600373AD5 /* aobutaTableFukashigiMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6790F530563E7600373AD5 /* aobutaTableFukashigiMode.swift */; };
 		0F6790F730563E7F00373AD5 /* aobutaTableFukashigiMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6790F530563E7600373AD5 /* aobutaTableFukashigiMode.swift */; };
 		0F6B59AF2DFD257300DB1A2B /* unitMachineIconLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6B59AE2DFD257300DB1A2B /* unitMachineIconLink.swift */; };
@@ -2328,7 +2327,6 @@
 		0F663B932EBF730F006FBB1F /* railgunViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = railgunViewScreen.swift; sourceTree = "<group>"; };
 		0F66FE6D2C8C43C600776053 /* hokutoViewVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = hokutoViewVoice.swift; sourceTree = "<group>"; };
 		0F66FE6F2C8C78FC00776053 /* hokutoViewMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = hokutoViewMode.swift; sourceTree = "<group>"; };
-		0F6790AD305633B400373AD5 /* ver470.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver470.swift; sourceTree = "<group>"; };
 		0F6790F530563E7600373AD5 /* aobutaTableFukashigiMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = aobutaTableFukashigiMode.swift; sourceTree = "<group>"; };
 		0F6B59AE2DFD257300DB1A2B /* unitMachineIconLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = unitMachineIconLink.swift; sourceTree = "<group>"; };
 		0F6B59B12DFD274200DB1A2B /* evaYakusokuViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = evaYakusokuViewTop.swift; sourceTree = "<group>"; };
@@ -5144,7 +5142,6 @@
 				0FB9CA7B2DD97641009FC6AF /* ver320Class.swift */,
 				0F8955252E7EDBE000539050 /* commonVar.swift */,
 				0FA63D502F8D0BA60006E8F7 /* ver3240.swift */,
-				0F6790AD305633B400373AD5 /* ver470.swift */,
 				0FBA31FC3061EC300088936F /* ver480.swift */,
 				0F9407FE3072346000D30285 /* ver490.swift */,
 				0F1BB8F53084B02200D4DBB5 /* ver491.swift */,
@@ -7493,7 +7490,6 @@
 				0FF1560C2D604D3000B17F83 /* starHanaVer2View95CiTotal.swift in Sources */,
 				0F51EC002F0E816B00526F6D /* hokutoTenseiTableAbeshi.swift in Sources */,
 				0F64DDC42DC6E2A20027315D /* unitReelSpacer.swift in Sources */,
-				0F6790AE305633B400373AD5 /* ver470.swift in Sources */,
 				0FB2097D2E154E170029D940 /* evaYakusokuViewBtMovie.swift in Sources */,
 				0F6B59B22DFD274200DB1A2B /* evaYakusokuViewTop.swift in Sources */,
 				0FD357822DAA32910069BD1A /* sbjTableDiceCheck.swift in Sources */,

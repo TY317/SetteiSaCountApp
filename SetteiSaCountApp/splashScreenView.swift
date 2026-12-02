@@ -79,7 +79,6 @@ struct splashScreenView: View {
 //                        common.lastLaunchAppVersion = nil
 //                        common.lastLaunchAppVersion = "4.12.0"
                         // --------------------------------
-                        common.ver470FirstLaunch()
                         common.ver480FirstLaunch()
                         common.ver490FirstLaunch()
                         common.ver491FirstLaunch()

@@ -866,6 +866,8 @@ class commonVar: ObservableObject {
         machines.updateMachineIsUnlocked(id: "5028", isUnlocked: true)
         // ver4.6.0 の移行処理から引き継ぎ
         machines.updateMachineIsUnlocked(id: "5033", isUnlocked: true)
+        // ver4.7.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5064", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -1066,38 +1068,6 @@ class commonVar: ObservableObject {
                 machines.updateMachineBadgeStatus(id: "5030", newStatus: "update")
                 tonskillMenuNormalBadge = "update"
             } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-    
-    func ver470FirstLaunch() {
-        // 比較対象となるバージョンを設定
-        let targetVersion: String = "4.7.0"
-
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5064", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5064", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5028", newStatus: "update")
-                gareiMenuDuringRbBadge = "update"
-                gareiMenuAfterArtBadge = "new"
-                gareiMenuNormalBadge = "update"
-                gareiMenuEndingBadge = "new"
-                gareiMenuCzBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5053", newStatus: "update")
-                index2MenuFirstHitBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5055", newStatus: "update")
-                worldDaiStarMenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5068", newStatus: "update")
-                streetFighter6MenuContinueBadge = "new"
-            }
-            else {
                 print("\(targetVersion)以上です")
             }
         } else {
