@@ -889,6 +889,7 @@
 		0F93188D2DEAA9E700511BEF /* izaBanchoViewAtGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93188C2DEAA9E700511BEF /* izaBanchoViewAtGift.swift */; };
 		0F93188F2DEAAA6F00511BEF /* izaBanchoViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93188E2DEAAA6F00511BEF /* izaBanchoViewScreen.swift */; };
 		0F9385ED30B9A1F900C90410 /* ver4121.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9385EC30B9A1F900C90410 /* ver4121.swift */; };
+		0F93863530C04EC100C90410 /* ver4130.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93863430C04EC100C90410 /* ver4130.swift */; };
 		0F9407FF3072346000D30285 /* ver490.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9407FE3072346000D30285 /* ver490.swift */; };
 		0F973F4D2F9454D900818DD9 /* enen2ViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */; };
 		0F973F502F9455E300818DD9 /* enen2TableEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */; };
@@ -2682,6 +2683,7 @@
 		0F93188C2DEAA9E700511BEF /* izaBanchoViewAtGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = izaBanchoViewAtGift.swift; sourceTree = "<group>"; };
 		0F93188E2DEAAA6F00511BEF /* izaBanchoViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = izaBanchoViewScreen.swift; sourceTree = "<group>"; };
 		0F9385EC30B9A1F900C90410 /* ver4121.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver4121.swift; sourceTree = "<group>"; };
+		0F93863430C04EC100C90410 /* ver4130.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver4130.swift; sourceTree = "<group>"; };
 		0F9407FE3072346000D30285 /* ver490.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver490.swift; sourceTree = "<group>"; };
 		0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2ViewEnding.swift; sourceTree = "<group>"; };
 		0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2TableEnding.swift; sourceTree = "<group>"; };
@@ -5149,6 +5151,7 @@
 				0F0C2FA530A1F45C001E1115 /* ver4110.swift */,
 				0F2F809330A9C376000BB3FF /* ver4120.swift */,
 				0F9385EC30B9A1F900C90410 /* ver4121.swift */,
+				0F93863430C04EC100C90410 /* ver4130.swift */,
 			);
 			path = class;
 			sourceTree = "<group>";
@@ -8303,6 +8306,7 @@
 				EBFDFA0E4CD8431DAF1B6FC1 /* kerottoViewFirstHit.swift in Sources */,
 				864D5A04494B4BEBBBC8A4F1 /* kerottoView95Ci.swift in Sources */,
 				04F56560F0CE483F8ED67FA9 /* sencole6ViewTop.swift in Sources */,
+				0F93863530C04EC100C90410 /* ver4130.swift in Sources */,
 				2A82310038B94C63B2AE3F72 /* sencole6Class.swift in Sources */,
 				BF379BB86EEA4E769E499904 /* sencole6ViewNormal.swift in Sources */,
 				10A574EFD84C46978C1AF1C3 /* sencole6ViewBayes.swift in Sources */,
