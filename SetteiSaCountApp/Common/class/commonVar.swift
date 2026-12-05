@@ -91,6 +91,31 @@ class commonVar: ObservableObject {
     // 既存ユーザーも新規キーのため初期値 false ＝ 未完了 → 表示される。
     // ----------
     @AppStorage("homeOnboardingDoneVer4") var homeOnboardingDone: Bool = false
+    
+    // ---- iOS 17 サポート終了のお知らせ（ver4.13.0）
+    @AppStorage("ios17NoticeLastDismissedDouble") var ios17NoticeLastDismissedDouble: Double = 0.0
+    @AppStorage("ios17NoticeSeenRevision") var ios17NoticeSeenRevision: Int = 0
+    // テスト用：true にすると iOS 18 以降でもお知らせを出す（splashScreenView のリリース前ブロックで切り替え）
+    var ios17NoticeForceShowForTest: Bool = false
+    
+    // お知らせを出すかの判定
+    func shouldShowIos17Notice(enabled: Bool, revision: Int) -> Bool {
+        var isIos17 = false
+        if #unavailable(iOS 18) {
+            isIos17 = true
+        }
+        guard isIos17 || ios17NoticeForceShowForTest else { return false }
+        guard homeOnboardingDone, enabled else { return false }
+        let sevenDays: Double = 7 * 24 * 60 * 60
+        let elapsed = Date().timeIntervalSince1970 - ios17NoticeLastDismissedDouble
+        return elapsed >= sevenDays || revision > ios17NoticeSeenRevision
+    }
+    
+    // お知らせを閉じたときの記録
+    func markIos17NoticeDismissed(revision: Int) {
+        ios17NoticeLastDismissedDouble = Date().timeIntervalSince1970
+        ios17NoticeSeenRevision = revision
+    }
 
     // ----------
     // 新トップページ用

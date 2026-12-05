@@ -25,6 +25,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // 250518追加、Firebaseの初期化
         FirebaseApp.configure()
         
+        // 261205追加、Remote Config の取得
+        RemoteConfigManager.shared.fetchAndActivate()
+        
         return true
     }
 }

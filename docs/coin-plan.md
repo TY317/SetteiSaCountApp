@@ -17,6 +17,8 @@
 - [ ] Phase 3：コイン制の実装（年末年始の連休）
 - [ ] Phase 4：テストと審査（1月）
 - [ ] Phase 5：コイン制のリリース（1月末〜2月、最低対応 OS を iOS 18 へ）
+- [ ] 関連：画面の自動ロックを止める設定（トグル）の追加
+- [ ] 関連：ツールバーのボタンのデザイン見直し（設定項目が増えるため）
 
 ## コインの仕様
 
@@ -51,7 +53,18 @@
   - インタースティシャル：`InterstitialViewModel`（InterstitialViewModelClass.swift）
   - リワード：`RewardedViewModel`（rewardViewModelClass.swift）は**止めない**（コインを貯めるため）。そのため広告 SDK の初期化（`MobileAds.shared.start`）とトラッキング許可は広告オフ中も今までどおり行う。
   - バナーを消したときに余白が残らないか、各画面で確認する。
-- **新機種のロック**：commonVar の `<prefix>isUnlocked` / `forcedUnlockReward()` の仕組みを、リワード視聴の代わりに10コイン消費で解除する形にする。
+- **新機種のロック**：今の新しい方式（`Machine` 構造体の `isUnlocked` / `unlockDate`）に統一したうえで、リワード視聴の代わりに10コイン消費で解除する形にする。
+  - 今の仕組み：
+    - `Machine.isUnlocked`（永続解放）と `Machine.unlockDate`（24時間だけの一時解放）を `machines` / `juglerMachines` / `hanahanaMachines` に持つ。
+    - 新機種は `verNNNNFirstLaunch()` の `machines.updateMachineIsUnlocked(id:isUnlocked: false)` でロックする。
+    - ロック中のアイコン（`unitMachineIconLocked` / `unitMachineListLocked`）は「広告で開放」でリワードを再生し、視聴完了で `isUnlocked = true` にする。
+    - 広告が読み込めないときは「24時間解放」で `unlockDate` に現在時刻を入れる。判定は `unitMachineIconLinkWithLock`（`isUnlocked` か、`unlockDate` から24時間以内なら開ける）。
+  - 統一の方針：
+    - コイン消費による解放は、この `Machine.isUnlocked` を `true` にする処理にだけつなぐ。差し替えるのは「広告で開放」ボタンのところ。
+    - 古い方式（commonVar の `<prefix>isUnlocked` の `@AppStorage`）は新しいロックには使わない。
+      - `forcedUnlockReward()` に残っている `<prefix>isUnlocked = true` の行は、過去にロックしていた機種を解放し続けるための引き継ぎ。コイン制の実装のときに、残すか片付けるかを判断する。
+    - 例外のニューキング（id 4912）は、専用の `@AppStorage`（`newKingHanaisUnlocked` / `newKingHanaTempUnlockDateDouble`）を使っている。コイン制の実装のときに `Machine` 側へ寄せる。
+  - 広告が読み込めないときの「24時間解放」の救済を、コイン制でも残すかは未決。
 - **Remote Config**：Firebase SDK は導入済み（Analytics、Crashlytics）。`FirebaseRemoteConfig` を追加する。
   - キー案：`coin_per_reward`、`reward_daily_limit`、`ad_free_cost`、`ad_free_hours`、`unlock_cost`、`purchase_enabled`、`ios17_notice_enabled`
 - **計測**：Firebase にイベントを送る（コイン獲得、購入、広告オフ開始、新機種解放、広告オフ中の利用時間）。
@@ -61,11 +74,11 @@
 
 iOS 17 の利用者は直近28日で約30〜40人（全体の1%未満）。iOS 17 が動く iPhone はすべて iOS 18 に更新できる。
 
-- [ ] 起動時に OS のバージョンを判定し、iOS 17 の人にだけお知らせを出す（`if #unavailable(iOS 18)` など）
-- [ ] 表示の頻度を決める（例：1回閉じたら一定期間は出さない。`@AppStorage` で管理）
-- [ ] Remote Config を導入し、お知らせの表示を `ios17_notice_enabled` で切り替えられるようにする
-- [ ] 切り替えの1〜2週間前に、もう一度お知らせを出す
-- [ ] FAQ に「iOS 17 でアップデートできない」への回答を足す
+- [x] 起動時に OS のバージョンを判定し、iOS 17 の人にだけお知らせを出す（ホーム表示の1.5秒後に半画面シート。`commonViewIos17Notice` / `commonVar.shouldShowIos17Notice`）
+- [x] 表示の頻度を決める → 閉じたら7日間出さない（`ios17NoticeLastDismissedDouble`）
+- [x] Remote Config を導入し、お知らせの表示を `ios17_notice_enabled` で切り替えられるようにする（`RemoteConfigManager`。Firebase コンソールでのパラメータ作成はリリース前に行う）
+- [ ] 切り替えの1〜2週間前に、もう一度お知らせを出す（Remote Config の `ios17_notice_revision` を上げると、7日を待たずに再表示される）
+- [ ] FAQ に「iOS 17 でアップデートできない」への回答を足す（アプリ内に FAQ 画面は無いので、外部の説明文・サイト側）
 
 お知らせの文面案：
 
@@ -73,6 +86,26 @@ iOS 17 の利用者は直近28日で約30〜40人（全体の1%未満）。iOS 1
 > 2027年以降のアップデートから、このアプリは iOS 18 以降が必要になります。
 > iOS 17 のままでも今のバージョンは引き続き使えますが、新機種の追加などのアップデートは届かなくなります。
 > お使いの iPhone は iOS 18 に更新できます。「設定」→「一般」→「ソフトウェア・アップデート」から更新してください。
+
+## 関連する機能追加（コイン制と同時期に進める）
+
+### 画面の自動ロックを止める設定
+- 設定にオン／オフのトグルを置き、オンのときだけアプリ表示中の自動ロックを止める（`UIApplication.shared.isIdleTimerDisabled`）。既定はオフ。
+- 実戦カウントなどを長時間表示したままにしたい人向け。画面が点きっぱなしになり、バッテリーの減りや発熱が増えるので、強制はしない。
+- アプリがバックグラウンドに回ったときや設定をオフにしたときは `false` に戻す。
+- コイン制との関係：オンにした人は画面の表示時間が延びる。広告を見ている人ならバナー収益が増えるが、広告オフ中の人だと失う広告収益が増える。広告オフの値段・時間を決めるときに、この設定の利用率も見る（Firebase に設定のオン／オフを送る）。
+
+### ツールバーのボタンのデザイン見直し
+- 今のホーム（`ContentViewVer2`）のツールバー：左にインフォメーション（`info.circle`）、右に外観切り替え（`circle.lefthalf.filled` のメニュー）・ホーム編集（`apps.iphone`）・ホーム画面表示（`heart`）が並んでいる。
+- これから増える項目：
+  - コイン残高・コインの購入
+  - 広告オフ
+  - 画面の自動ロック
+  - （必要なら）iOS 17 終了のお知らせの再表示
+- ボタンを並べ続けると右側があふれるので、次のような形にまとめる方向で見直す（デザイン案は着手時に決める）：
+  - 設定画面（またはメニュー）を1つにまとめる
+  - コイン残高はよく見る情報なので独立させる
+- 各機種ページのツールバー（マイナスチェック・リセット等）との見た目の統一も、このときにあわせて確認する。
 
 ## リリースと審査の注意
 
@@ -92,7 +125,9 @@ iOS 17 の利用者は直近28日で約30〜40人（全体の1%未満）。iOS 1
 - [ ] 有料コインのパック構成（金額の種類、まとめ買いのおまけの有無）
 - [ ] 広告オフにインタースティシャルも含めるか（初期案は含める）
 - [ ] 広告オフの時間を24時間にするか、12時間にするか
-- [ ] カウント画面で自動ロックを止めているか（止めているなら、広告オフ中の長時間利用を重点的に見る）
+- [x] カウント画面で自動ロックを止めているか → 止めていない（`isIdleTimerDisabled` の使用なし）。今後は利用者が選べるトグルとして追加する（上の「関連する機能追加」）
+- [ ] 広告が読み込めないときの「24時間解放」の救済をコイン制でも残すか
+- [ ] ツールバーのボタンの新しいデザイン（設定をまとめる形・コイン残高の置き場所）
 - [ ] 「購入は近日公開」のオプションを使うか
 - [ ] 配信地域（EU を含めるなら DSA で住所・電話番号の公開が必要）
 - [ ] 毎日打つヘビー層向けに、将来サブスクも並べるか
