@@ -929,6 +929,8 @@ class commonVar: ObservableObject {
                 streetFighter6MenuNormalBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
                 sao2MenuNormalBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5073", newStatus: "update")
+                ggoMenuDuringHighStBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")

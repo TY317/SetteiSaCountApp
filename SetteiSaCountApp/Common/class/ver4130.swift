@@ -72,3 +72,19 @@ struct tipVer4130Sao2Tanshuku: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：ggo 上位ST中 セット開始画面
+//////////////////
+struct tipVer4130GgoSetStart: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("上位ST中のセット開始画面の示唆とカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
