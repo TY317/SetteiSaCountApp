@@ -40,3 +40,19 @@ struct tipVer4130: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：streetFighter6 モード移行率
+//////////////////
+struct tipVer4130Sf6ModeChange: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("モード移行率を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
