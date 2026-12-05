@@ -234,6 +234,24 @@ struct sao2View95Ci: View {
                 )
             )
             .tag(12)
+
+            // 規定ゲーム数の短縮抽選
+            unitListSection95Ci(
+                grafTitle: "AT終了後\n350G当選回数",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.tanshukuCountHit,
+                        bigNumber: $sao2.tanshukuCountSum,
+                        setting1Percent: sao2.ratioTanshuku[0],
+                        setting2Percent: sao2.ratioTanshuku[1],
+                        setting3Percent: sao2.ratioTanshuku[2],
+                        setting4Percent: sao2.ratioTanshuku[3],
+                        setting5Percent: sao2.ratioTanshuku[4],
+                        setting6Percent: sao2.ratioTanshuku[5]
+                    )
+                )
+            )
+            .tag(13)
             
 //            // 炎炎ループ初当り回数
 //            unitListSection95Ci(

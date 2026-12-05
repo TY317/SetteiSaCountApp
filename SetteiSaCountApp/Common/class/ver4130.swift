@@ -56,3 +56,19 @@ struct tipVer4130Sf6ModeChange: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：sao2 規定ゲーム数の短縮抽選
+//////////////////
+struct tipVer4130Sao2Tanshuku: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("規定ゲーム数の短縮抽選のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
