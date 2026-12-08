@@ -57,30 +57,16 @@ struct banchoBandukeViewNormal: View {
     ]
     var body: some View {
         List {
-            // ---- 小役
+            // ---- 番長カード
             Section {
-                // 参考情報）レア役停止系
-                unitLinkButtonViewBuilder(sheetTitle: "レア役停止系") {
-                    banchoBandukeTableKoyakuPattern()
+                // 参考情報）番長カードの示唆
+                unitLinkButtonViewBuilder(sheetTitle: "番長カードの示唆") {
+                    banchoBandukeTableBanchoCard()
                 }
             } header: {
-                Text("小役")
+                Text("番長カード")
             }
-
-            // ---- モード
-            Section {
-                // 参考情報）通常モード
-                unitLinkButtonViewBuilder(sheetTitle: "通常モード") {
-                    banchoBandukeTableMode()
-                }
-                // 参考情報）番記者モード
-                unitLinkButtonViewBuilder(sheetTitle: "番記者モード") {
-                    banchoBandukeTableBankishaMode()
-                }
-            } header: {
-                Text("モード")
-            }
-
+            
             // ---- 番番ゾーン終了時のボイス
             Section {
                 // 参考情報）ボイスの示唆
@@ -140,6 +126,30 @@ struct banchoBandukeViewNormal: View {
                 }
             } header: {
                 Text("番番ゾーン終了時のボイス")
+            }
+
+            // ---- 小役
+            Section {
+                // 参考情報）レア役停止系
+                unitLinkButtonViewBuilder(sheetTitle: "レア役停止系") {
+                    banchoBandukeTableKoyakuPattern()
+                }
+            } header: {
+                Text("小役")
+            }
+
+            // ---- モード
+            Section {
+                // 参考情報）通常モード
+                unitLinkButtonViewBuilder(sheetTitle: "通常モード") {
+                    banchoBandukeTableMode()
+                }
+                // 参考情報）番記者モード
+                unitLinkButtonViewBuilder(sheetTitle: "番記者モード") {
+                    banchoBandukeTableBankishaMode()
+                }
+            } header: {
+                Text("モード")
             }
         }
         // //// バッジのリセット
@@ -235,6 +245,60 @@ struct banchoBandukeViewNormal: View {
     }
 }
 
+
+// //// 番長カードの示唆
+struct banchoBandukeTableBanchoCard: View {
+    var body: some View {
+        VStack {
+            VStack(alignment: .leading) {
+                Text("・ゲーム数の下2桁が50Gのときに液晶右側に出現")
+                Text("・キャラのカードは設定示唆（示唆内容は調査中）")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "カード",
+                    stringList: [
+                        "岩運び",
+                        "兎跳び",
+                        "崖腹筋",
+                        "轟子園\n100・200・400",
+                        "轟子園\n200・400・600",
+                        "轟子園\n天井はなく",
+                        "舎弟",
+                        "牡丹",
+                        "舞衣",
+                        "轟＆ライバル",
+                        "トドロキング",
+                        "チアリーダー",
+                        "鋼鉄",
+                    ],
+                    lineList: [1,1,1,2,2,2]
+                )
+                unitTableString(
+                    columTitle: "示唆",
+                    stringList: [
+                        "残り100pt以内",
+                        "残り200pt以内",
+                        "残り300pt以内",
+                        "100・200・400pt示唆",
+                        "200・400・600pt示唆",
+                        "900pt（天井）否定",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                        "設定示唆（調査中）",
+                    ],
+                    lineList: [1,1,1,2,2,2]
+                )
+            }
+        }
+    }
+}
 
 // //// 番番ゾーン終了時のボイス一覧
 struct banchoBandukeTableVoice: View {
