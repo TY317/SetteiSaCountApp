@@ -121,6 +121,7 @@ class commonVar: ObservableObject {
     // 新トップページ用
     // ----------
     let initMachine: [Machine] = [
+        Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
         Machine(id: "5079", name: "ラグナドール", fullName: "ラグナドール", iconName: "ragnadorMachineIcon", btBadge: false, maker: "UNIVERSAL"),
         Machine(id: "5120", name: "Vivy", fullName: "Vivy", iconName: "vivyMachineIcon", btBadge: false, maker: "大都技研"),
         Machine(id: "5073", name: "GGO", fullName: "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン", iconName: "ggoMachineIcon", btBadge: false, maker: "京楽"),
@@ -396,6 +397,13 @@ class commonVar: ObservableObject {
     @AppStorage("sencole6MenuScreenBadge") var sencole6MenuScreenBadge: String = "none"
     @AppStorage("sencole6MenuDuringAtBadge") var sencole6MenuDuringAtBadge: String = "none"
 
+    // ---- 押忍！番長番付
+    @AppStorage("banchoBandukeMenuNormalBadge") var banchoBandukeMenuNormalBadge: String = "none"
+    @AppStorage("banchoBandukeMenuFirstHitBadge") var banchoBandukeMenuFirstHitBadge: String = "none"
+    @AppStorage("banchoBandukeMenuBayesBadge") var banchoBandukeMenuBayesBadge: String = "none"
+    @AppStorage("banchoBandukeMenuScreenBadge") var banchoBandukeMenuScreenBadge: String = "none"
+    @AppStorage("banchoBandukeMenuDuringAtBadge") var banchoBandukeMenuDuringAtBadge: String = "none"
+    @AppStorage("banchoBandukeMenuDuringHighAtBadge") var banchoBandukeMenuDuringHighAtBadge: String = "none"
     // ---- モンスターハンターライズ：サンブレイク
     @AppStorage("mhrsbMenuNormalBadge") var mhrsbMenuNormalBadge: String = "none"
     @AppStorage("mhrsbMenuFirstHitBadge") var mhrsbMenuFirstHitBadge: String = "none"
@@ -931,6 +939,8 @@ class commonVar: ObservableObject {
                 sao2MenuNormalBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5073", newStatus: "update")
                 ggoMenuDuringHighStBadge = "update"
+                machines.updateMachineBadgeStatus(id: "5127", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5127", isUnlocked: false)
             }
             else {
                 print("\(targetVersion)以上です")

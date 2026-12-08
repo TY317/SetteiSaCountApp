@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CC904D1AE62946EAAFE6CB42 /* banchoBandukeViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8239CACE34404FA398FC3F83 /* banchoBandukeViewTop.swift */; };
+		A6E6825A578244E696A781CB /* banchoBandukeClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAB3E4F6A414249A325CF00 /* banchoBandukeClass.swift */; };
+		8F63DC0D6AED4A76B07E3355 /* banchoBandukeViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE55723D96924749A38D17B4 /* banchoBandukeViewNormal.swift */; };
+		1BBC37B67B764ECD80E177B0 /* banchoBandukeViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE0B769F1E84B8D8A6ACEF7 /* banchoBandukeViewScreen.swift */; };
+		468A0926427446A5BB54072B /* banchoBandukeViewDuringAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05DEF21A309F48929EC08D22 /* banchoBandukeViewDuringAt.swift */; };
+		2F0E9C98809549FBA7C287A9 /* banchoBandukeViewDuringHighAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5398914A575647AAAFC82FDC /* banchoBandukeViewDuringHighAt.swift */; };
+		34EF0515721847D08631D3CA /* banchoBandukeViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBFFBF5EAE64C3A89BD4B14 /* banchoBandukeViewBayes.swift */; };
+		E6777ACD975648708E6865FB /* banchoBandukeViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F632AF056C48A491CADF8E /* banchoBandukeViewFirstHit.swift */; };
+		F278443461CF4675BDCE72EF /* banchoBandukeView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAD4420761E4CA9A9A269F5 /* banchoBandukeView95Ci.swift */; };
+		E0E5926F6CB6449C9F1F1C7E /* banchoBandukeAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0BC33B6543D14D8CBA918BB7 /* banchoBandukeAssets.xcassets */; };
 		00FD8D4387064F5C85D096B4 /* seiyaViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B73F19E59D749CAB39B4BF3 /* seiyaViewScreen.swift */; };
 		0188EFAFEEBA4A979F7E1743 /* karakuri2ViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631A4C6EA7584C199E4F487B /* karakuri2ViewEnding.swift */; };
 		04728B950C43410FB95F4587 /* seiyaView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC2181BB0CC4CB18418F4AB /* seiyaView95Ci.swift */; };
@@ -1681,6 +1691,7 @@
 		12690F4752EF448D9E7CADB8 /* takosloViewDuringBt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F50D0AAA2A74A8885D2C2E8 /* takosloViewDuringBt.swift */; };
 		12DF32586E5D4EB3BF20B46C /* aobutaClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954F1DD657B870D4F8900D8C /* aobutaClass.swift */; };
 		14B67A130FCF4A4F858D7C34 /* goeva2TableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A48ADEDB9A45F99DFE9833 /* goeva2TableKoyakuPattern.swift */; };
+		0B25B639F9994634B41979B4 /* banchoBandukeTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901A8C2A2824438AA3971436 /* banchoBandukeTableKoyakuPattern.swift */; };
 		1525199CC4D74BB7A30EC7EC /* seiyaViewDuringAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4474E6681383403F8EAFFA2A /* seiyaViewDuringAt.swift */; };
 		154935E26E904F8AAE8B5C25 /* kerottoViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9716DE9D34B64DF89FDD50BF /* kerottoViewNormal.swift */; };
 		155544146A984D5EB6ED9761 /* ragnadorView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985815556D744B2594C500EC /* ragnadorView95Ci.swift */; };
@@ -1852,6 +1863,7 @@
 		C0EC19C23E154AB599112190 /* takosloView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79C657628B54590B9717FFB /* takosloView95Ci.swift */; };
 		C1A7DC8553F6459F968A2AA8 /* kabaneriUnatoViewMumeiCz.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7519C6122FD4133B44D9BBF /* kabaneriUnatoViewMumeiCz.swift */; };
 		C26102E52F4F4FA3BCC12CE2 /* goeva2TableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A48ADEDB9A45F99DFE9833 /* goeva2TableKoyakuPattern.swift */; };
+		E7FBEA24E8FD423AB2BC2714 /* banchoBandukeTableKoyakuPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901A8C2A2824438AA3971436 /* banchoBandukeTableKoyakuPattern.swift */; };
 		C6C5440395424711B6CD5E65 /* mhrsbViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F867A2733E4C48BE6C2BED /* mhrsbViewBayes.swift */; };
 		CBF3D71F81CA494497BE05FC /* worldDaiStarViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F65BF2F457A42DAA6F70F9A /* worldDaiStarViewScreen.swift */; };
 		CCBC3AAB974A4BAE917C8047 /* takosloViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946EBE4BE5D34C65A3279382 /* takosloViewBayes.swift */; };
@@ -1932,6 +1944,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		8239CACE34404FA398FC3F83 /* banchoBandukeViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewTop.swift; sourceTree = "<group>"; };
+		2FAB3E4F6A414249A325CF00 /* banchoBandukeClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeClass.swift; sourceTree = "<group>"; };
+		AE55723D96924749A38D17B4 /* banchoBandukeViewNormal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewNormal.swift; sourceTree = "<group>"; };
+		6EE0B769F1E84B8D8A6ACEF7 /* banchoBandukeViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewScreen.swift; sourceTree = "<group>"; };
+		05DEF21A309F48929EC08D22 /* banchoBandukeViewDuringAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewDuringAt.swift; sourceTree = "<group>"; };
+		5398914A575647AAAFC82FDC /* banchoBandukeViewDuringHighAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewDuringHighAt.swift; sourceTree = "<group>"; };
+		901A8C2A2824438AA3971436 /* banchoBandukeTableKoyakuPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeTableKoyakuPattern.swift; sourceTree = "<group>"; };
+		1CBFFBF5EAE64C3A89BD4B14 /* banchoBandukeViewBayes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewBayes.swift; sourceTree = "<group>"; };
+		86F632AF056C48A491CADF8E /* banchoBandukeViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewFirstHit.swift; sourceTree = "<group>"; };
+		0BAD4420761E4CA9A9A269F5 /* banchoBandukeView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeView95Ci.swift; sourceTree = "<group>"; };
+		0BC33B6543D14D8CBA918BB7 /* banchoBandukeAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = banchoBandukeAssets.xcassets; sourceTree = "<group>"; };
 		018D936D83C449D5A71A304C /* takosloViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = takosloViewScreen.swift; sourceTree = "<group>"; };
 		01B69FE471144EBEA02F47A0 /* gareiViewCz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gareiViewCz.swift; sourceTree = "<group>"; };
 		0466691D59354A62B7D56980 /* ricoricoViewNormal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ricoricoViewNormal.swift; sourceTree = "<group>"; };
@@ -3682,6 +3705,24 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		E5688CBB4BA0467E8282277D /* banchoBanduke */ = {
+			isa = PBXGroup;
+			children = (
+				8239CACE34404FA398FC3F83 /* banchoBandukeViewTop.swift */,
+				2FAB3E4F6A414249A325CF00 /* banchoBandukeClass.swift */,
+				AE55723D96924749A38D17B4 /* banchoBandukeViewNormal.swift */,
+				6EE0B769F1E84B8D8A6ACEF7 /* banchoBandukeViewScreen.swift */,
+				05DEF21A309F48929EC08D22 /* banchoBandukeViewDuringAt.swift */,
+				5398914A575647AAAFC82FDC /* banchoBandukeViewDuringHighAt.swift */,
+				901A8C2A2824438AA3971436 /* banchoBandukeTableKoyakuPattern.swift */,
+				1CBFFBF5EAE64C3A89BD4B14 /* banchoBandukeViewBayes.swift */,
+				86F632AF056C48A491CADF8E /* banchoBandukeViewFirstHit.swift */,
+				0BAD4420761E4CA9A9A269F5 /* banchoBandukeView95Ci.swift */,
+				0BC33B6543D14D8CBA918BB7 /* banchoBandukeAssets.xcassets */,
+			);
+			path = banchoBanduke;
+			sourceTree = "<group>";
+		};
 		07882E83EA9B43699AC857F8 /* goeva2 */ = {
 			isa = PBXGroup;
 			children = (
@@ -4569,6 +4610,7 @@
 				0F9A79852E48AD1300D996CA /* InterstitialViewModelClass.swift */,
 				0F45A5E92F07CAD10022E355 /* rewardViewModelClass.swift */,
 				0F80310E2C625060001F008E /* Common */,
+				E5688CBB4BA0467E8282277D /* banchoBanduke */,
 				C885AD68900842D496BF91E5 /* ragnador */,
 				2C8C6CA36319448495DC56DD /* ggo */,
 				AB082389336840FA8EE708F1 /* vivy */,
@@ -6727,6 +6769,7 @@
 				9AE672741AD248E993E5E224 /* kanokariAssets.xcassets in Resources */,
 				9BDEB9E1808B4F5D892C8A74 /* mhrsbAssets.xcassets in Resources */,
 				DCFF353A26D843F2A98FA770 /* juoAssets.xcassets in Resources */,
+				E0E5926F6CB6449C9F1F1C7E /* banchoBandukeAssets.xcassets in Resources */,
 				7C838805F20B41AFA7798387 /* goeva2Assets.xcassets in Resources */,
 				D0DC0383874945F89A54ADDA /* seiyaAssets.xcassets in Resources */,
 				9116C5B36C2F481481FCC264 /* ggoAssets.xcassets in Resources */,
@@ -7390,6 +7433,7 @@
 				B16E3BCFE268426798E3F457 /* mhrsbTableKoyakuPattern.swift in Sources */,
 				8D1748C80D9F49039BDCC599 /* juoTableKoyakuPattern.swift in Sources */,
 				14B67A130FCF4A4F858D7C34 /* goeva2TableKoyakuPattern.swift in Sources */,
+				0B25B639F9994634B41979B4 /* banchoBandukeTableKoyakuPattern.swift in Sources */,
 				D1D399A5DBC048F48D97D3B3 /* seiyaTableKoyakuPattern.swift in Sources */,
 				9F9BDF5B444C46759212FB40 /* ggoTableKoyakuPattern.swift in Sources */,
 				DF325413400F4D11B58DCD1D /* vivyTableKoyakuPattern.swift in Sources */,
@@ -8227,6 +8271,15 @@
 				36B4B5C379CC4D17A4942804 /* juoViewBayes.swift in Sources */,
 				D2D23C4A63F3409F9DF4FA66 /* juoViewFirstHit.swift in Sources */,
 				E8E669077458451BB2258265 /* juoView95Ci.swift in Sources */,
+				CC904D1AE62946EAAFE6CB42 /* banchoBandukeViewTop.swift in Sources */,
+				A6E6825A578244E696A781CB /* banchoBandukeClass.swift in Sources */,
+				8F63DC0D6AED4A76B07E3355 /* banchoBandukeViewNormal.swift in Sources */,
+				1BBC37B67B764ECD80E177B0 /* banchoBandukeViewScreen.swift in Sources */,
+				468A0926427446A5BB54072B /* banchoBandukeViewDuringAt.swift in Sources */,
+				2F0E9C98809549FBA7C287A9 /* banchoBandukeViewDuringHighAt.swift in Sources */,
+				34EF0515721847D08631D3CA /* banchoBandukeViewBayes.swift in Sources */,
+				E6777ACD975648708E6865FB /* banchoBandukeViewFirstHit.swift in Sources */,
+				F278443461CF4675BDCE72EF /* banchoBandukeView95Ci.swift in Sources */,
 				352BD2A4D8F843FE8FE6B9E0 /* goeva2ViewTop.swift in Sources */,
 				99D80719A0D843869CB623A7 /* goeva2Class.swift in Sources */,
 				FC445D47B67C4647BAA10881 /* goeva2ViewNormal.swift in Sources */,
@@ -8554,6 +8607,7 @@
 				F82AFE2EBB2F4FE1B30FFEE0 /* mhrsbTableKoyakuPattern.swift in Sources */,
 				1D06CBB4F34640B89E14C5A7 /* juoTableKoyakuPattern.swift in Sources */,
 				C26102E52F4F4FA3BCC12CE2 /* goeva2TableKoyakuPattern.swift in Sources */,
+				E7FBEA24E8FD423AB2BC2714 /* banchoBandukeTableKoyakuPattern.swift in Sources */,
 				51FCA19B09FE48C8BF3EC86C /* seiyaTableKoyakuPattern.swift in Sources */,
 				FF7F906A5A4749F2A86F406A /* ggoTableKoyakuPattern.swift in Sources */,
 				4F6FA694593F42E39FFC6ACC /* vivyTableKoyakuPattern.swift in Sources */,

@@ -18,7 +18,7 @@ struct tipVer4130UpdateInfo: Tip {
 //        Text("機能追加！")
     }
     var message: Text? {
-        Text("")
+        Text("・押忍！番長番付")
     }
     var image: Image? {
         Image(systemName: "star")
