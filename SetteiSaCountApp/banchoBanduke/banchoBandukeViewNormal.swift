@@ -55,6 +55,26 @@ struct banchoBandukeViewNormal: View {
         "設定4 以上濃厚",
         "設定6 濃厚",
     ]
+    // 番長カード（キャラのカード）
+    @State var cardSelectedItem: String = "舎弟"
+    let cardSelectList: [String] = [
+        "舎弟",
+        "牡丹",
+        "舞衣",
+        "轟＆ライバル",
+        "トドロキング",
+        "チアリーダー",
+        "鋼鉄",
+    ]
+    let cardSisaList: [String] = [
+        "デフォルト",
+        "偶数設定示唆",
+        "設定5 示唆",
+        "高設定示唆",
+        "設定4 以上濃厚",
+        "設定5 以上濃厚",
+        "設定6 濃厚",
+    ]
     var body: some View {
         List {
             // ---- 番長カード
@@ -63,10 +83,61 @@ struct banchoBandukeViewNormal: View {
                 unitLinkButtonViewBuilder(sheetTitle: "番長カードの示唆") {
                     banchoBandukeTableBanchoCard()
                 }
+
+                // カウント
+                DisclosureGroup {
+                    Text("ゲーム数の下2桁が50Gのときに出現するキャラのカードをカウント")
+                        .foregroundStyle(Color.secondary)
+                        .font(.caption)
+                    // サークルピッカー
+                    Picker("", selection: self.$cardSelectedItem) {
+                        ForEach(self.cardSelectList, id: \.self) { item in
+                            Text(item)
+                        }
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(height: 150)
+
+                    // //// 示唆＆登録ボタン
+                    unitCountSubmitWithResult(
+                        title: cardSisaText(item: self.cardSelectedItem),
+                        count: bindingCard(item: self.cardSelectedItem),
+                        bigNumber: $banchoBanduke.cardCountSum,
+                        flushColor: cardFlushColor(item: self.cardSelectedItem),
+                        minusCheck: $banchoBanduke.minusCheck) {
+                            banchoBanduke.cardSumFunc()
+                        }
+
+                    // 空白スペース
+                    Text("")
+                        .listRowBackground(Color(UIColor.systemGroupedBackground))
+                        .listRowSeparator(.hidden)
+
+                    // //// カウント結果
+                    ForEach(self.cardSelectList, id: \.self) { item in
+                        unitResultCountListPercent(
+                            title: cardSisaText(item: item),
+                            count: bindingCard(item: item),
+                            flashColor: cardFlushColor(item: item),
+                            bigNumber: $banchoBanduke.cardCountSum,
+                            titleFont: .subheadline,
+                        )
+                    }
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        banchoBandukeViewBayes(
+                            banchoBanduke: banchoBanduke,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
             } header: {
                 Text("番長カード")
             }
-            
+
             // ---- 番番ゾーン終了時のボイス
             Section {
                 // 参考情報）ボイスの示唆
@@ -190,6 +261,46 @@ struct banchoBandukeViewNormal: View {
         }
     }
 
+    // 番長カード
+    private func cardSisaText(item: String) -> String {
+        switch item {
+        case self.cardSelectList[0]: return self.cardSisaList[0]
+        case self.cardSelectList[1]: return self.cardSisaList[1]
+        case self.cardSelectList[2]: return self.cardSisaList[2]
+        case self.cardSelectList[3]: return self.cardSisaList[3]
+        case self.cardSelectList[4]: return self.cardSisaList[4]
+        case self.cardSelectList[5]: return self.cardSisaList[5]
+        case self.cardSelectList[6]: return self.cardSisaList[6]
+        default: return "???"
+        }
+    }
+
+    private func bindingCard(item: String) -> Binding<Int> {
+        switch item {
+        case self.cardSelectList[0]: return $banchoBanduke.cardCount1
+        case self.cardSelectList[1]: return $banchoBanduke.cardCount2
+        case self.cardSelectList[2]: return $banchoBanduke.cardCount3
+        case self.cardSelectList[3]: return $banchoBanduke.cardCount4
+        case self.cardSelectList[4]: return $banchoBanduke.cardCount5
+        case self.cardSelectList[5]: return $banchoBanduke.cardCount6
+        case self.cardSelectList[6]: return $banchoBanduke.cardCount7
+        default: return .constant(0)
+        }
+    }
+
+    private func cardFlushColor(item: String) -> Color {
+        switch item {
+        case self.cardSelectList[0]: return .blue
+        case self.cardSelectList[1]: return .orange
+        case self.cardSelectList[2]: return .cyan
+        case self.cardSelectList[3]: return .yellow
+        case self.cardSelectList[4]: return .green
+        case self.cardSelectList[5]: return .purple
+        case self.cardSelectList[6]: return .red
+        default: return .gray
+        }
+    }
+
     private func sisaText(item: String) -> String {
         switch item {
         case self.selectList[0]: return self.sisaList[0]
@@ -252,7 +363,6 @@ struct banchoBandukeTableBanchoCard: View {
         VStack {
             VStack(alignment: .leading) {
                 Text("・ゲーム数の下2桁が50Gのときに液晶右側に出現")
-                Text("・キャラのカードは設定示唆（示唆内容は調査中）")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.bottom)
@@ -285,13 +395,13 @@ struct banchoBandukeTableBanchoCard: View {
                         "100・200・400pt示唆",
                         "200・400・600pt示唆",
                         "900pt（天井）否定",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
-                        "設定示唆（調査中）",
+                        "デフォルト",
+                        "偶数設定示唆",
+                        "設定5 示唆",
+                        "高設定示唆",
+                        "設定4 以上濃厚",
+                        "設定5 以上濃厚",
+                        "設定6 濃厚",
                     ],
                     lineList: [1,1,1,2,2,2]
                 )

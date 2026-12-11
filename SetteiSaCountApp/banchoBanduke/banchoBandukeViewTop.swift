@@ -215,6 +215,14 @@ struct banchoBandukeSubViewSaveMemory: View {
         banchoBandukeMemory1.voiceCount11 = banchoBanduke.voiceCount11
         banchoBandukeMemory1.voiceCount12 = banchoBanduke.voiceCount12
         banchoBandukeMemory1.voiceCountSum = banchoBanduke.voiceCountSum
+        banchoBandukeMemory1.cardCount1 = banchoBanduke.cardCount1
+        banchoBandukeMemory1.cardCount2 = banchoBanduke.cardCount2
+        banchoBandukeMemory1.cardCount3 = banchoBanduke.cardCount3
+        banchoBandukeMemory1.cardCount4 = banchoBanduke.cardCount4
+        banchoBandukeMemory1.cardCount5 = banchoBanduke.cardCount5
+        banchoBandukeMemory1.cardCount6 = banchoBanduke.cardCount6
+        banchoBandukeMemory1.cardCount7 = banchoBanduke.cardCount7
+        banchoBandukeMemory1.cardCountSum = banchoBanduke.cardCountSum
         banchoBandukeMemory1.kindArrayData = banchoBanduke.kindArrayData
         banchoBandukeMemory1.valueArrayData = banchoBanduke.valueArrayData
         banchoBandukeMemory1.czKindArrayData = banchoBanduke.czKindArrayData
@@ -260,6 +268,14 @@ struct banchoBandukeSubViewSaveMemory: View {
         banchoBandukeMemory2.voiceCount11 = banchoBanduke.voiceCount11
         banchoBandukeMemory2.voiceCount12 = banchoBanduke.voiceCount12
         banchoBandukeMemory2.voiceCountSum = banchoBanduke.voiceCountSum
+        banchoBandukeMemory2.cardCount1 = banchoBanduke.cardCount1
+        banchoBandukeMemory2.cardCount2 = banchoBanduke.cardCount2
+        banchoBandukeMemory2.cardCount3 = banchoBanduke.cardCount3
+        banchoBandukeMemory2.cardCount4 = banchoBanduke.cardCount4
+        banchoBandukeMemory2.cardCount5 = banchoBanduke.cardCount5
+        banchoBandukeMemory2.cardCount6 = banchoBanduke.cardCount6
+        banchoBandukeMemory2.cardCount7 = banchoBanduke.cardCount7
+        banchoBandukeMemory2.cardCountSum = banchoBanduke.cardCountSum
         banchoBandukeMemory2.kindArrayData = banchoBanduke.kindArrayData
         banchoBandukeMemory2.valueArrayData = banchoBanduke.valueArrayData
         banchoBandukeMemory2.czKindArrayData = banchoBanduke.czKindArrayData
@@ -305,6 +321,14 @@ struct banchoBandukeSubViewSaveMemory: View {
         banchoBandukeMemory3.voiceCount11 = banchoBanduke.voiceCount11
         banchoBandukeMemory3.voiceCount12 = banchoBanduke.voiceCount12
         banchoBandukeMemory3.voiceCountSum = banchoBanduke.voiceCountSum
+        banchoBandukeMemory3.cardCount1 = banchoBanduke.cardCount1
+        banchoBandukeMemory3.cardCount2 = banchoBanduke.cardCount2
+        banchoBandukeMemory3.cardCount3 = banchoBanduke.cardCount3
+        banchoBandukeMemory3.cardCount4 = banchoBanduke.cardCount4
+        banchoBandukeMemory3.cardCount5 = banchoBanduke.cardCount5
+        banchoBandukeMemory3.cardCount6 = banchoBanduke.cardCount6
+        banchoBandukeMemory3.cardCount7 = banchoBanduke.cardCount7
+        banchoBandukeMemory3.cardCountSum = banchoBanduke.cardCountSum
         banchoBandukeMemory3.kindArrayData = banchoBanduke.kindArrayData
         banchoBandukeMemory3.valueArrayData = banchoBanduke.valueArrayData
         banchoBandukeMemory3.czKindArrayData = banchoBanduke.czKindArrayData
@@ -379,6 +403,14 @@ struct banchoBandukeSubViewLoadMemory: View {
         banchoBanduke.voiceCount11 = banchoBandukeMemory1.voiceCount11
         banchoBanduke.voiceCount12 = banchoBandukeMemory1.voiceCount12
         banchoBanduke.voiceCountSum = banchoBandukeMemory1.voiceCountSum
+        banchoBanduke.cardCount1 = banchoBandukeMemory1.cardCount1
+        banchoBanduke.cardCount2 = banchoBandukeMemory1.cardCount2
+        banchoBanduke.cardCount3 = banchoBandukeMemory1.cardCount3
+        banchoBanduke.cardCount4 = banchoBandukeMemory1.cardCount4
+        banchoBanduke.cardCount5 = banchoBandukeMemory1.cardCount5
+        banchoBanduke.cardCount6 = banchoBandukeMemory1.cardCount6
+        banchoBanduke.cardCount7 = banchoBandukeMemory1.cardCount7
+        banchoBanduke.cardCountSum = banchoBandukeMemory1.cardCountSum
         let kindArrayDecoded = decodeStringArray(from: banchoBandukeMemory1.kindArrayData)
         saveArray(kindArrayDecoded, forKey: banchoBanduke.kindArrayKey)
         let valueArrayDecoded = decodeIntArray(from: banchoBandukeMemory1.valueArrayData)
@@ -428,6 +460,14 @@ struct banchoBandukeSubViewLoadMemory: View {
         banchoBanduke.voiceCount11 = banchoBandukeMemory2.voiceCount11
         banchoBanduke.voiceCount12 = banchoBandukeMemory2.voiceCount12
         banchoBanduke.voiceCountSum = banchoBandukeMemory2.voiceCountSum
+        banchoBanduke.cardCount1 = banchoBandukeMemory2.cardCount1
+        banchoBanduke.cardCount2 = banchoBandukeMemory2.cardCount2
+        banchoBanduke.cardCount3 = banchoBandukeMemory2.cardCount3
+        banchoBanduke.cardCount4 = banchoBandukeMemory2.cardCount4
+        banchoBanduke.cardCount5 = banchoBandukeMemory2.cardCount5
+        banchoBanduke.cardCount6 = banchoBandukeMemory2.cardCount6
+        banchoBanduke.cardCount7 = banchoBandukeMemory2.cardCount7
+        banchoBanduke.cardCountSum = banchoBandukeMemory2.cardCountSum
         let kindArrayDecoded = decodeStringArray(from: banchoBandukeMemory2.kindArrayData)
         saveArray(kindArrayDecoded, forKey: banchoBanduke.kindArrayKey)
         let valueArrayDecoded = decodeIntArray(from: banchoBandukeMemory2.valueArrayData)
@@ -477,6 +517,14 @@ struct banchoBandukeSubViewLoadMemory: View {
         banchoBanduke.voiceCount11 = banchoBandukeMemory3.voiceCount11
         banchoBanduke.voiceCount12 = banchoBandukeMemory3.voiceCount12
         banchoBanduke.voiceCountSum = banchoBandukeMemory3.voiceCountSum
+        banchoBanduke.cardCount1 = banchoBandukeMemory3.cardCount1
+        banchoBanduke.cardCount2 = banchoBandukeMemory3.cardCount2
+        banchoBanduke.cardCount3 = banchoBandukeMemory3.cardCount3
+        banchoBanduke.cardCount4 = banchoBandukeMemory3.cardCount4
+        banchoBanduke.cardCount5 = banchoBandukeMemory3.cardCount5
+        banchoBanduke.cardCount6 = banchoBandukeMemory3.cardCount6
+        banchoBanduke.cardCount7 = banchoBandukeMemory3.cardCount7
+        banchoBanduke.cardCountSum = banchoBandukeMemory3.cardCountSum
         let kindArrayDecoded = decodeStringArray(from: banchoBandukeMemory3.kindArrayData)
         saveArray(kindArrayDecoded, forKey: banchoBanduke.kindArrayKey)
         let valueArrayDecoded = decodeIntArray(from: banchoBandukeMemory3.valueArrayData)

@@ -14,6 +14,43 @@ class BanchoBanduke: ObservableObject {
     // 通常時
     // -------
 
+    // 番長カード（キャラのカード）
+    let ratioCardOver4: [Double] = [0,0,0,0.1,0.1,0.1,]   // トドロキング（cardCount5）
+    let ratioCardOver5: [Double] = [0,0,0,0,0.1,0.1,]   // チアリーダー（cardCount6）
+    let ratioCardOver6: [Double] = [0,0,0,0,0,0.1,]   // 鋼鉄（cardCount7）
+    @AppStorage("banchoBandukeCardCount1") var cardCount1: Int = 0
+    @AppStorage("banchoBandukeCardCount2") var cardCount2: Int = 0
+    @AppStorage("banchoBandukeCardCount3") var cardCount3: Int = 0
+    @AppStorage("banchoBandukeCardCount4") var cardCount4: Int = 0
+    @AppStorage("banchoBandukeCardCount5") var cardCount5: Int = 0
+    @AppStorage("banchoBandukeCardCount6") var cardCount6: Int = 0
+    @AppStorage("banchoBandukeCardCount7") var cardCount7: Int = 0
+    @AppStorage("banchoBandukeCardCountSum") var cardCountSum: Int = 0
+
+    func cardSumFunc() {
+        cardCountSum = countSum(
+            cardCount1,
+            cardCount2,
+            cardCount3,
+            cardCount4,
+            cardCount5,
+            cardCount6,
+            cardCount7,
+        )
+    }
+
+    func resetCard() {
+        cardCount1 = 0
+        cardCount2 = 0
+        cardCount3 = 0
+        cardCount4 = 0
+        cardCount5 = 0
+        cardCount6 = 0
+        cardCount7 = 0
+        cardCountSum = 0
+        minusCheck = false
+    }
+
     // 番番ゾーン終了時のボイス
     let ratioVoiceOver2: [Double] = [0,0.1,0.1,0.1,0.1,0.1,]   // コパンダ（voiceCount9）
     let ratioVoiceOver4: [Double] = [0,0,0,0.1,0.1,0.1,]   // 操（voiceCount11）
@@ -67,6 +104,7 @@ class BanchoBanduke: ObservableObject {
     }
 
     func resetNormal() {
+        resetCard()
         resetVoice()
         minusCheck = false
     }
@@ -327,6 +365,14 @@ class BanchoBandukeMemory1: ObservableObject {
     @AppStorage("banchoBandukeVoiceCount11Memory1") var voiceCount11: Int = 0
     @AppStorage("banchoBandukeVoiceCount12Memory1") var voiceCount12: Int = 0
     @AppStorage("banchoBandukeVoiceCountSumMemory1") var voiceCountSum: Int = 0
+    @AppStorage("banchoBandukeCardCount1Memory1") var cardCount1: Int = 0
+    @AppStorage("banchoBandukeCardCount2Memory1") var cardCount2: Int = 0
+    @AppStorage("banchoBandukeCardCount3Memory1") var cardCount3: Int = 0
+    @AppStorage("banchoBandukeCardCount4Memory1") var cardCount4: Int = 0
+    @AppStorage("banchoBandukeCardCount5Memory1") var cardCount5: Int = 0
+    @AppStorage("banchoBandukeCardCount6Memory1") var cardCount6: Int = 0
+    @AppStorage("banchoBandukeCardCount7Memory1") var cardCount7: Int = 0
+    @AppStorage("banchoBandukeCardCountSumMemory1") var cardCountSum: Int = 0
     @AppStorage("banchoBandukeHistoryKindArrayKeyMemory1") var kindArrayData: Data?
     @AppStorage("banchoBandukeHistoryValueArrayKeyMemory1") var valueArrayData: Data?
     @AppStorage("banchoBandukeHistoryCzKindArrayKeyMemory1") var czKindArrayData: Data?
@@ -376,6 +422,14 @@ class BanchoBandukeMemory2: ObservableObject {
     @AppStorage("banchoBandukeVoiceCount11Memory2") var voiceCount11: Int = 0
     @AppStorage("banchoBandukeVoiceCount12Memory2") var voiceCount12: Int = 0
     @AppStorage("banchoBandukeVoiceCountSumMemory2") var voiceCountSum: Int = 0
+    @AppStorage("banchoBandukeCardCount1Memory2") var cardCount1: Int = 0
+    @AppStorage("banchoBandukeCardCount2Memory2") var cardCount2: Int = 0
+    @AppStorage("banchoBandukeCardCount3Memory2") var cardCount3: Int = 0
+    @AppStorage("banchoBandukeCardCount4Memory2") var cardCount4: Int = 0
+    @AppStorage("banchoBandukeCardCount5Memory2") var cardCount5: Int = 0
+    @AppStorage("banchoBandukeCardCount6Memory2") var cardCount6: Int = 0
+    @AppStorage("banchoBandukeCardCount7Memory2") var cardCount7: Int = 0
+    @AppStorage("banchoBandukeCardCountSumMemory2") var cardCountSum: Int = 0
     @AppStorage("banchoBandukeHistoryKindArrayKeyMemory2") var kindArrayData: Data?
     @AppStorage("banchoBandukeHistoryValueArrayKeyMemory2") var valueArrayData: Data?
     @AppStorage("banchoBandukeHistoryCzKindArrayKeyMemory2") var czKindArrayData: Data?
@@ -425,6 +479,14 @@ class BanchoBandukeMemory3: ObservableObject {
     @AppStorage("banchoBandukeVoiceCount11Memory3") var voiceCount11: Int = 0
     @AppStorage("banchoBandukeVoiceCount12Memory3") var voiceCount12: Int = 0
     @AppStorage("banchoBandukeVoiceCountSumMemory3") var voiceCountSum: Int = 0
+    @AppStorage("banchoBandukeCardCount1Memory3") var cardCount1: Int = 0
+    @AppStorage("banchoBandukeCardCount2Memory3") var cardCount2: Int = 0
+    @AppStorage("banchoBandukeCardCount3Memory3") var cardCount3: Int = 0
+    @AppStorage("banchoBandukeCardCount4Memory3") var cardCount4: Int = 0
+    @AppStorage("banchoBandukeCardCount5Memory3") var cardCount5: Int = 0
+    @AppStorage("banchoBandukeCardCount6Memory3") var cardCount6: Int = 0
+    @AppStorage("banchoBandukeCardCount7Memory3") var cardCount7: Int = 0
+    @AppStorage("banchoBandukeCardCountSumMemory3") var cardCountSum: Int = 0
     @AppStorage("banchoBandukeHistoryKindArrayKeyMemory3") var kindArrayData: Data?
     @AppStorage("banchoBandukeHistoryValueArrayKeyMemory3") var valueArrayData: Data?
     @AppStorage("banchoBandukeHistoryCzKindArrayKeyMemory3") var czKindArrayData: Data?

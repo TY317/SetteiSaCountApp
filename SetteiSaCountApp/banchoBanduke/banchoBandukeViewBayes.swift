@@ -29,6 +29,7 @@ struct banchoBandukeViewBayes: View {
     @State var over5Check: Bool = false   // 5以上濃厚
     @State var over6Check: Bool = false   // 6以上濃厚
     @State var selectedBeforeGuessPattern: String = "デフォルト"
+    @State var cardEnable: Bool = true
     @State var voiceEnable: Bool = true
     @State var firstHitCzEnable: Bool = true
     @State var firstHitAtEnable: Bool = true
@@ -47,6 +48,13 @@ struct banchoBandukeViewBayes: View {
 
             // //// STEP2
             bayesSubStep2Section {
+                // 番長カード
+                unitToggleWithQuestion(enable: self.$cardEnable, title: "番長カード") {
+                    unitExView5body2image(
+                        title: "番長カード",
+                        textBody1: "・確定系のみ反映させます"
+                    )
+                }
                 // 番番ゾーン終了時のボイス
                 unitToggleWithQuestion(enable: self.$voiceEnable, title: "番番ゾーン終了時のボイス") {
                     unitExView5body2image(
@@ -135,6 +143,25 @@ struct banchoBandukeViewBayes: View {
     }
     // //// 事後確率の算出
     private func bayesRatio() -> [Double] {
+        // 番長カード
+        // 確定系（設定4以上・5以上・6濃厚）のみ渡し、示唆系は残余バケットに吸収させる
+        var logPostCard: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.cardEnable {
+            logPostCard = logPostPercentMulti(
+                countList: [
+                    banchoBanduke.cardCount5,
+                    banchoBanduke.cardCount6,
+                    banchoBanduke.cardCount7,
+                ],
+                ratioList: [
+                    banchoBanduke.ratioCardOver4,
+                    banchoBanduke.ratioCardOver5,
+                    banchoBanduke.ratioCardOver6,
+                ],
+                bigNumber: banchoBanduke.cardCountSum
+            )
+        }
+
         // 番番ゾーン終了時のボイス
         // 確定系（設定2以上・4以上・6濃厚）のみ渡し、示唆系は残余バケットに吸収させる
         var logPostVoice: [Double] = [Double](repeating: 0, count: self.settingList.count)
@@ -229,6 +256,7 @@ struct banchoBandukeViewBayes: View {
 
         // 判別要素の尤度合算
         let logPostSum: [Double] = arraySumDouble([
+            logPostCard,
             logPostVoice,
             logPostFirstHitCz,
             logPostFirstHitAt,
