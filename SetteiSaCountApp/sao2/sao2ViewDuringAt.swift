@@ -114,7 +114,7 @@ struct sao2ViewDuringAt: View {
                     title: "絶剣 選択率",
                     count: $sao2.zekkenCountHit,
                     bigNumber: $sao2.zekkenCountSum,
-                    numberofDicimal: 1
+                    numberofDicimal: 0
                 )
 
                 // 参考情報）絶剣の選択率
