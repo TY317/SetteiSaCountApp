@@ -252,6 +252,24 @@ struct sao2View95Ci: View {
                 )
             )
             .tag(13)
+
+            // 絶剣の選択率
+            unitListSection95Ci(
+                grafTitle: "絶剣の選択率",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.zekkenCountHit,
+                        bigNumber: $sao2.zekkenCountSum,
+                        setting1Percent: sao2.ratioZekken[0],
+                        setting2Percent: sao2.ratioZekken[1],
+                        setting3Percent: sao2.ratioZekken[2],
+                        setting4Percent: sao2.ratioZekken[3],
+                        setting5Percent: sao2.ratioZekken[4],
+                        setting6Percent: sao2.ratioZekken[5]
+                    )
+                )
+            )
+            .tag(14)
             
 //            // 炎炎ループ初当り回数
 //            unitListSection95Ci(

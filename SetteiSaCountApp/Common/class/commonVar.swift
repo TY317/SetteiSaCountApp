@@ -937,6 +937,7 @@ class commonVar: ObservableObject {
                 streetFighter6MenuNormalBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
                 sao2MenuNormalBadge = "update"
+                sao2MenuDuringAtBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5073", newStatus: "update")
                 ggoMenuDuringHighStBadge = "update"
                 machines.updateMachineBadgeStatus(id: "5127", newStatus: "new")

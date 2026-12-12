@@ -75,6 +75,22 @@ struct tipVer4130Sao2Tanshuku: Tip {
 
 
 //////////////////
+// Tip：sao2 絶剣の選択率
+//////////////////
+struct tipVer4130Sao2Zekken: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("デスガン成功後の絶剣選択率のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
+
+
+//////////////////
 // Tip：ggo 上位ST中 セット開始画面
 //////////////////
 struct tipVer4130GgoSetStart: Tip {
