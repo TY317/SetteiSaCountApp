@@ -286,6 +286,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory1.highKyoCherryCount = sao2.highKyoCherryCount
         sao2Memory1.highKyoCherryCountCzHit = sao2.highKyoCherryCountCzHit
         sao2Memory1.kyoChanceBCount = sao2.kyoChanceBCount
+        sao2Memory1.tanshukuCountMiss = sao2.tanshukuCountMiss
+        sao2Memory1.tanshukuCountHit = sao2.tanshukuCountHit
+        sao2Memory1.tanshukuCountSum = sao2.tanshukuCountSum
         sao2Memory1.gameNumberStart = sao2.gameNumberStart
         sao2Memory1.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory1.gameNumberPlay = sao2.gameNumberPlay
@@ -339,6 +342,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory1.atSetContinueCountMiss = sao2.atSetContinueCountMiss
         sao2Memory1.atSetContinueCountHit = sao2.atSetContinueCountHit
         sao2Memory1.atSetContinueCountSum = sao2.atSetContinueCountSum
+        sao2Memory1.zekkenCountMiss = sao2.zekkenCountMiss
+        sao2Memory1.zekkenCountHit = sao2.zekkenCountHit
+        sao2Memory1.zekkenCountSum = sao2.zekkenCountSum
     }
     func saveMemory2() {
         sao2Memory2.ggoKiritoCountMiss = sao2.ggoKiritoCountMiss
@@ -351,6 +357,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory2.highKyoCherryCount = sao2.highKyoCherryCount
         sao2Memory2.highKyoCherryCountCzHit = sao2.highKyoCherryCountCzHit
         sao2Memory2.kyoChanceBCount = sao2.kyoChanceBCount
+        sao2Memory2.tanshukuCountMiss = sao2.tanshukuCountMiss
+        sao2Memory2.tanshukuCountHit = sao2.tanshukuCountHit
+        sao2Memory2.tanshukuCountSum = sao2.tanshukuCountSum
         sao2Memory2.gameNumberStart = sao2.gameNumberStart
         sao2Memory2.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory2.gameNumberPlay = sao2.gameNumberPlay
@@ -404,6 +413,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory2.atSetContinueCountMiss = sao2.atSetContinueCountMiss
         sao2Memory2.atSetContinueCountHit = sao2.atSetContinueCountHit
         sao2Memory2.atSetContinueCountSum = sao2.atSetContinueCountSum
+        sao2Memory2.zekkenCountMiss = sao2.zekkenCountMiss
+        sao2Memory2.zekkenCountHit = sao2.zekkenCountHit
+        sao2Memory2.zekkenCountSum = sao2.zekkenCountSum
     }
     func saveMemory3() {
         sao2Memory3.ggoKiritoCountMiss = sao2.ggoKiritoCountMiss
@@ -416,6 +428,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory3.highKyoCherryCount = sao2.highKyoCherryCount
         sao2Memory3.highKyoCherryCountCzHit = sao2.highKyoCherryCountCzHit
         sao2Memory3.kyoChanceBCount = sao2.kyoChanceBCount
+        sao2Memory3.tanshukuCountMiss = sao2.tanshukuCountMiss
+        sao2Memory3.tanshukuCountHit = sao2.tanshukuCountHit
+        sao2Memory3.tanshukuCountSum = sao2.tanshukuCountSum
         sao2Memory3.gameNumberStart = sao2.gameNumberStart
         sao2Memory3.gameNumberCurrent = sao2.gameNumberCurrent
         sao2Memory3.gameNumberPlay = sao2.gameNumberPlay
@@ -469,6 +484,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory3.atSetContinueCountMiss = sao2.atSetContinueCountMiss
         sao2Memory3.atSetContinueCountHit = sao2.atSetContinueCountHit
         sao2Memory3.atSetContinueCountSum = sao2.atSetContinueCountSum
+        sao2Memory3.zekkenCountMiss = sao2.zekkenCountMiss
+        sao2Memory3.zekkenCountHit = sao2.zekkenCountHit
+        sao2Memory3.zekkenCountSum = sao2.zekkenCountSum
     }
 }
 
@@ -510,6 +528,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.highKyoCherryCount = sao2Memory1.highKyoCherryCount
         sao2.highKyoCherryCountCzHit = sao2Memory1.highKyoCherryCountCzHit
         sao2.kyoChanceBCount = sao2Memory1.kyoChanceBCount
+        sao2.tanshukuCountMiss = sao2Memory1.tanshukuCountMiss
+        sao2.tanshukuCountHit = sao2Memory1.tanshukuCountHit
+        sao2.tanshukuCountSum = sao2Memory1.tanshukuCountSum
         sao2.gameNumberStart = sao2Memory1.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory1.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory1.gameNumberPlay
@@ -563,6 +584,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.atSetContinueCountMiss = sao2Memory1.atSetContinueCountMiss
         sao2.atSetContinueCountHit = sao2Memory1.atSetContinueCountHit
         sao2.atSetContinueCountSum = sao2Memory1.atSetContinueCountSum
+        sao2.zekkenCountMiss = sao2Memory1.zekkenCountMiss
+        sao2.zekkenCountHit = sao2Memory1.zekkenCountHit
+        sao2.zekkenCountSum = sao2Memory1.zekkenCountSum
     }
     func loadMemory2() {
         sao2.ggoKiritoCountMiss = sao2Memory2.ggoKiritoCountMiss
@@ -575,6 +599,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.highKyoCherryCount = sao2Memory2.highKyoCherryCount
         sao2.highKyoCherryCountCzHit = sao2Memory2.highKyoCherryCountCzHit
         sao2.kyoChanceBCount = sao2Memory2.kyoChanceBCount
+        sao2.tanshukuCountMiss = sao2Memory2.tanshukuCountMiss
+        sao2.tanshukuCountHit = sao2Memory2.tanshukuCountHit
+        sao2.tanshukuCountSum = sao2Memory2.tanshukuCountSum
         sao2.gameNumberStart = sao2Memory2.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory2.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory2.gameNumberPlay
@@ -628,6 +655,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.atSetContinueCountMiss = sao2Memory2.atSetContinueCountMiss
         sao2.atSetContinueCountHit = sao2Memory2.atSetContinueCountHit
         sao2.atSetContinueCountSum = sao2Memory2.atSetContinueCountSum
+        sao2.zekkenCountMiss = sao2Memory2.zekkenCountMiss
+        sao2.zekkenCountHit = sao2Memory2.zekkenCountHit
+        sao2.zekkenCountSum = sao2Memory2.zekkenCountSum
     }
     func loadMemory3() {
         sao2.ggoKiritoCountMiss = sao2Memory3.ggoKiritoCountMiss
@@ -640,6 +670,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.highKyoCherryCount = sao2Memory3.highKyoCherryCount
         sao2.highKyoCherryCountCzHit = sao2Memory3.highKyoCherryCountCzHit
         sao2.kyoChanceBCount = sao2Memory3.kyoChanceBCount
+        sao2.tanshukuCountMiss = sao2Memory3.tanshukuCountMiss
+        sao2.tanshukuCountHit = sao2Memory3.tanshukuCountHit
+        sao2.tanshukuCountSum = sao2Memory3.tanshukuCountSum
         sao2.gameNumberStart = sao2Memory3.gameNumberStart
         sao2.gameNumberCurrent = sao2Memory3.gameNumberCurrent
         sao2.gameNumberPlay = sao2Memory3.gameNumberPlay
@@ -693,6 +726,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.atSetContinueCountMiss = sao2Memory3.atSetContinueCountMiss
         sao2.atSetContinueCountHit = sao2Memory3.atSetContinueCountHit
         sao2.atSetContinueCountSum = sao2Memory3.atSetContinueCountSum
+        sao2.zekkenCountMiss = sao2Memory3.zekkenCountMiss
+        sao2.zekkenCountHit = sao2Memory3.zekkenCountHit
+        sao2.zekkenCountSum = sao2Memory3.zekkenCountSum
     }
 }
 

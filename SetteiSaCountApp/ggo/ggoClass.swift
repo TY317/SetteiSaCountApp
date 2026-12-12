@@ -159,6 +159,42 @@ class Ggo: ObservableObject {
         }
     }
 
+    // --------
+    // 上位ST中
+    // --------
+    // セット開始画面の出現率
+    let ratioSetStartRen: [Double] = [99.7,99.7,99.7,95.8,94.5,94.5]
+    let ratioSetStartPitohui: [Double] = [0.3,0.3,0.3,2.4,2.4,2.4]
+    let ratioSetStartKaren: [Double] = [0,0,0,1.8,1.6,1.6]
+    let ratioSetStartFuka: [Double] = [0,0,0,0,1.5,1.0]
+    let ratioSetStartElsa: [Double] = [0,0,0,0,0,0.5]
+    @AppStorage("ggoSetStartCount1") var setStartCount1: Int = 0
+    @AppStorage("ggoSetStartCount2") var setStartCount2: Int = 0
+    @AppStorage("ggoSetStartCount3") var setStartCount3: Int = 0
+    @AppStorage("ggoSetStartCount4") var setStartCount4: Int = 0
+    @AppStorage("ggoSetStartCount5") var setStartCount5: Int = 0
+    @AppStorage("ggoSetStartCountSum") var setStartCountSum: Int = 0
+
+    func setStartSumFunc() {
+        setStartCountSum = countSum(
+            setStartCount1,
+            setStartCount2,
+            setStartCount3,
+            setStartCount4,
+            setStartCount5,
+        )
+    }
+
+    func resetDuringHighSt() {
+        setStartCount1 = 0
+        setStartCount2 = 0
+        setStartCount3 = 0
+        setStartCount4 = 0
+        setStartCount5 = 0
+        setStartCountSum = 0
+        minusCheck = false
+    }
+
     // -----------
     // 共通
     // -----------
@@ -169,6 +205,7 @@ class Ggo: ObservableObject {
     func resetAll() {
         resetNormal()
         resetFirstHit()
+        resetDuringHighSt()
     }
 }
 
@@ -193,6 +230,12 @@ class GgoMemory1: ObservableObject {
     @AppStorage("ggoGrenadeCountYesMamMemory1") var grenadeCountYesMam: Int = 0
     @AppStorage("ggoGrenadeCountOtherMemory1") var grenadeCountOther: Int = 0
     @AppStorage("ggoGrenadeCountSumMemory1") var grenadeCountSum: Int = 0
+    @AppStorage("ggoSetStartCount1Memory1") var setStartCount1: Int = 0
+    @AppStorage("ggoSetStartCount2Memory1") var setStartCount2: Int = 0
+    @AppStorage("ggoSetStartCount3Memory1") var setStartCount3: Int = 0
+    @AppStorage("ggoSetStartCount4Memory1") var setStartCount4: Int = 0
+    @AppStorage("ggoSetStartCount5Memory1") var setStartCount5: Int = 0
+    @AppStorage("ggoSetStartCountSumMemory1") var setStartCountSum: Int = 0
     @AppStorage("ggoMemoMemory1") var memo = ""
     @AppStorage("ggoDateMemory1") var dateDouble = 0.0
 }
@@ -218,6 +261,12 @@ class GgoMemory2: ObservableObject {
     @AppStorage("ggoGrenadeCountYesMamMemory2") var grenadeCountYesMam: Int = 0
     @AppStorage("ggoGrenadeCountOtherMemory2") var grenadeCountOther: Int = 0
     @AppStorage("ggoGrenadeCountSumMemory2") var grenadeCountSum: Int = 0
+    @AppStorage("ggoSetStartCount1Memory2") var setStartCount1: Int = 0
+    @AppStorage("ggoSetStartCount2Memory2") var setStartCount2: Int = 0
+    @AppStorage("ggoSetStartCount3Memory2") var setStartCount3: Int = 0
+    @AppStorage("ggoSetStartCount4Memory2") var setStartCount4: Int = 0
+    @AppStorage("ggoSetStartCount5Memory2") var setStartCount5: Int = 0
+    @AppStorage("ggoSetStartCountSumMemory2") var setStartCountSum: Int = 0
     @AppStorage("ggoMemoMemory2") var memo = ""
     @AppStorage("ggoDateMemory2") var dateDouble = 0.0
 }
@@ -243,6 +292,12 @@ class GgoMemory3: ObservableObject {
     @AppStorage("ggoGrenadeCountYesMamMemory3") var grenadeCountYesMam: Int = 0
     @AppStorage("ggoGrenadeCountOtherMemory3") var grenadeCountOther: Int = 0
     @AppStorage("ggoGrenadeCountSumMemory3") var grenadeCountSum: Int = 0
+    @AppStorage("ggoSetStartCount1Memory3") var setStartCount1: Int = 0
+    @AppStorage("ggoSetStartCount2Memory3") var setStartCount2: Int = 0
+    @AppStorage("ggoSetStartCount3Memory3") var setStartCount3: Int = 0
+    @AppStorage("ggoSetStartCount4Memory3") var setStartCount4: Int = 0
+    @AppStorage("ggoSetStartCount5Memory3") var setStartCount5: Int = 0
+    @AppStorage("ggoSetStartCountSumMemory3") var setStartCountSum: Int = 0
     @AppStorage("ggoMemoMemory3") var memo = ""
     @AppStorage("ggoDateMemory3") var dateDouble = 0.0
 }

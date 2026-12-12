@@ -86,7 +86,6 @@ struct funky2Ver2ViewTop: View {
                             textBody: "実戦カウント"
                         )
                     }
-                    .popoverTip(tipVer470JuglerCherry())
                     // トータル結果確認
                     NavigationLink(destination: funky2Ver2ViewJissenTotalDataCheck(
                         funky2: funky2,

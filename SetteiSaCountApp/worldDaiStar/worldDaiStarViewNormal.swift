@@ -76,7 +76,6 @@ struct worldDaiStarViewNormal: View {
                         }
                     }
                 }
-                .popoverTip(tipVer470WorldDaiStarLuckyMode())
             } header: {
                 Text("規定G数、モード")
             }

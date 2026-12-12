@@ -107,6 +107,77 @@ struct sao2ViewDuringAt: View {
                 Text("デスガン選択率")
             }
 
+            // ---- 絶剣の選択率
+            Section {
+                // 絶剣の選択率
+                unitResultRatioPercent2Line(
+                    title: "絶剣 選択率",
+                    count: $sao2.zekkenCountHit,
+                    bigNumber: $sao2.zekkenCountSum,
+                    numberofDicimal: 0
+                )
+
+                // 参考情報）絶剣の選択率
+                unitLinkButtonViewBuilder(sheetTitle: "デスガン成功後の絶剣選択率") {
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "絶剣の選択率",
+                            percentList: sao2.ratioZekken,
+                            numberofDicimal: 1,
+                        )
+                    }
+                }
+                .popoverTip(tipVer4130Sao2Zekken())
+
+                // カウント
+                DisclosureGroup {
+                    // カウントボタン横並び
+                    HStack {
+                        // 絶剣なし
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "絶剣なし",
+                            count: $sao2.zekkenCountMiss,
+                            color: .personalSummerLightBlue,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.zekkenSumFunc()
+                            }
+                        // 絶剣
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "絶剣",
+                            count: $sao2.zekkenCountHit,
+                            color: .personalSummerLightRed,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.zekkenSumFunc()
+                            }
+                    }
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            sao2View95Ci(
+                                sao2: sao2,
+                                selection: 14,
+                            )
+                        )
+                    )
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        sao2ViewBayes(
+                            sao2: sao2,
+                            bayes: bayes,
+                            viewModel: viewModel,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("デスガン成功後の絶剣")
+            }
+
             // ---- AT終了時のセット継続率
             Section {
                 // セット継続率
@@ -130,7 +201,7 @@ struct sao2ViewDuringAt: View {
                         )
                     }
                 }
-                .popoverTip(tipVer4110Sao2AtSetContinue())
+//                .popoverTip(tipVer4110Sao2AtSetContinue())
 
                 // カウント
                 DisclosureGroup {

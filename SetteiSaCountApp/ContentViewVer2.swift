@@ -45,6 +45,10 @@ struct ContentViewVer2: View {
     @State private var isShowingFavoriteSheet = false // シート表示用フラグ
     @State private var isShowInfoSheet = false // インフォメーション（バージョン情報・おすすめアプリ）シート表示用フラグ
     @State private var homeTab = 0   // 0:ホーム 1:アプリライブラリ
+    // iOS 17 サポート終了のお知らせ
+    @StateObject private var remoteConfig = RemoteConfigManager.shared
+    @State private var isShowIos17Notice = false
+    @State private var isIos17NoticeChecked = false   // 起動中に1回だけ判定する
     
     // ライト・ダークモードの切り替え用
     @AppStorage("appearanceMode") private var appearanceModeRaw: Int = AppearanceMode.system.rawValue
@@ -75,7 +79,7 @@ struct ContentViewVer2: View {
     var body: some View {
         VStack(spacing: 0) {
             NavigationStack {
-                TipView(tipVer4120UpdateInfo())
+                TipView(tipVer4130UpdateInfo())
                 TabView(selection: $homeTab) {
                 // ホーム画面（1ページ目）
     //            NavigationStack {
@@ -312,6 +316,25 @@ struct ContentViewVer2: View {
             }
             common.trackingRequested = true
         }
+        // iOS 17 サポート終了のお知らせ（トラッキング許可と重ならないよう少し遅らせる）
+        .onAppear {
+            guard !isIos17NoticeChecked else { return }
+            isIos17NoticeChecked = true
+            if common.shouldShowIos17Notice(
+                enabled: remoteConfig.ios17NoticeEnabled,
+                revision: remoteConfig.ios17NoticeRevision
+            ) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    isShowIos17Notice = true
+                    Analytics.logEvent("ios17_notice_shown", parameters: nil)
+                }
+            }
+        }
+        .sheet(isPresented: $isShowIos17Notice, onDismiss: {
+            common.markIos17NoticeDismissed(revision: remoteConfig.ios17NoticeRevision)
+        }) {
+            commonViewIos17Notice()
+        }
         .onDisappear {
             NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillShowNotification, object: nil)
             NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillHideNotification, object: nil)
@@ -535,6 +558,7 @@ struct ContentViewVer2: View {
 
     func getLinkView(for id: String) -> AnyView {
         switch id {
+        case "5127": return AnyView(banchoBandukeViewTop())
         case "5079": return AnyView(ragnadorViewTop())
         case "5120": return AnyView(vivyViewTop())
         case "5073": return AnyView(ggoViewTop())

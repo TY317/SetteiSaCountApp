@@ -27,6 +27,7 @@ struct sao2ViewBayes: View {
     @State var endingEnable: Bool = true
     @State var mothersEnable: Bool = true
     @State var startStageEnable: Bool = true
+    @State var zekkenEnable: Bool = true
     @State var atSetContinueEnable: Bool = true
 
     
@@ -75,6 +76,7 @@ struct sao2ViewBayes: View {
 
                 // AT開始時のステージ
                 unitToggleWithQuestion(enable: self.$startStageEnable, title: "AT開始時のステージ")
+                unitToggleWithQuestion(enable: self.$zekkenEnable, title: "絶剣の選択率")
                 unitToggleWithQuestion(enable: self.$atSetContinueEnable, title: "AT終了時のセット継続率")
                 // 終了画面
                 unitToggleWithQuestion(enable: self.$screenEnable, title: "終了画面") {
@@ -317,6 +319,15 @@ struct sao2ViewBayes: View {
                 bigNumber: sao2.startStageCountSum
             )
         }
+        // 絶剣の選択率
+        var logPostZekken: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.zekkenEnable {
+            logPostZekken = logPostPercentBino(
+                ratio: sao2.ratioZekken,
+                Count: sao2.zekkenCountHit,
+                bigNumber: sao2.zekkenCountSum
+            )
+        }
         // AT終了時のセット継続率
         var logPostAtSetContinue: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.atSetContinueEnable {
@@ -380,6 +391,7 @@ struct sao2ViewBayes: View {
             logPostMothers,
 
             logPostStartStage,
+            logPostZekken,
             logPostAtSetContinue,
             logPostTrophy,
             logPostBefore,

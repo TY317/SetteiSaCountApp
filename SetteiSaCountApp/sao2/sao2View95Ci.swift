@@ -234,6 +234,42 @@ struct sao2View95Ci: View {
                 )
             )
             .tag(12)
+
+            // 規定ゲーム数の短縮抽選
+            unitListSection95Ci(
+                grafTitle: "AT終了後\n350G当選回数",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.tanshukuCountHit,
+                        bigNumber: $sao2.tanshukuCountSum,
+                        setting1Percent: sao2.ratioTanshuku[0],
+                        setting2Percent: sao2.ratioTanshuku[1],
+                        setting3Percent: sao2.ratioTanshuku[2],
+                        setting4Percent: sao2.ratioTanshuku[3],
+                        setting5Percent: sao2.ratioTanshuku[4],
+                        setting6Percent: sao2.ratioTanshuku[5]
+                    )
+                )
+            )
+            .tag(13)
+
+            // 絶剣の選択率
+            unitListSection95Ci(
+                grafTitle: "絶剣の選択率",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.zekkenCountHit,
+                        bigNumber: $sao2.zekkenCountSum,
+                        setting1Percent: sao2.ratioZekken[0],
+                        setting2Percent: sao2.ratioZekken[1],
+                        setting3Percent: sao2.ratioZekken[2],
+                        setting4Percent: sao2.ratioZekken[3],
+                        setting5Percent: sao2.ratioZekken[4],
+                        setting6Percent: sao2.ratioZekken[5]
+                    )
+                )
+            )
+            .tag(14)
             
 //            // 炎炎ループ初当り回数
 //            unitListSection95Ci(

@@ -88,7 +88,6 @@ struct girlsSSViewTop: View {
                             textBody: "実戦カウント"
                         )
                     }
-                    .popoverTip(tipVer470JuglerCherry())
                     // トータル結果確認
                     NavigationLink(destination: girlsSSVer2ViewJissenTotalDataCheck(
 //                        ver391: ver391,

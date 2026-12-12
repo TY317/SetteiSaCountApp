@@ -475,7 +475,6 @@ struct myJug5Ver2ViewTop: View {
                             textBody: "実戦カウント"
                         )
                     }
-                    .popoverTip(tipVer470JuglerCherry())
                     // トータル結果確認
                     NavigationLink(destination: myJug5Ver2ViewJissenTotalDataCheck(
 //                        ver370: ver370,

@@ -17,13 +17,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // --- 260215 LINE広告のテストモード設定 ---
         // 開発中のみ有効にし、リリース時はコメントアウトまたは削除します
-//        GADMediationAdapterLine.testMode = true
+        GADMediationAdapterLine.testMode = true
         
         // Google Mobile Ads SDK の初期化
         MobileAds.shared.start(completionHandler: nil)
         
         // 250518追加、Firebaseの初期化
         FirebaseApp.configure()
+        
+        // 261205追加、Remote Config の取得
+        RemoteConfigManager.shared.fetchAndActivate()
         
         return true
     }

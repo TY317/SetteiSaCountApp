@@ -268,6 +268,81 @@ struct sao2ViewNormal: View {
                 Text("強チャンス目B確率")
             }
             
+            // ---- 規定ゲーム数の短縮抽選
+            Section {
+                // 350G当選率
+                unitResultRatioPercent2Line(
+                    title: "350G当選率",
+                    count: $sao2.tanshukuCountHit,
+                    bigNumber: $sao2.tanshukuCountSum,
+                    numberofDicimal: 1
+                )
+                .popoverTip(tipVer4130Sao2Tanshuku())
+                
+                // 参考情報）規定ゲーム数の短縮抽選
+                unitLinkButtonViewBuilder(sheetTitle: "規定ゲーム数の短縮抽選") {
+                    VStack(alignment: .leading) {
+                        Text("・AT終了時に液晶G数天井（規定ゲーム数）が350G以上なら、液晶350Gに短縮する抽選を行う")
+                        Text("・短縮率は偶数設定が優遇")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "短縮率",
+                            percentList: sao2.ratioTanshuku,
+                            numberofDicimal: 1,
+                        )
+                    }
+                }
+                
+                // カウント
+                DisclosureGroup {
+                    // 注意書き
+                    VStack(alignment: .leading) {
+                        Text("・AT終了後、液晶350Gで当選したかをカウント（350G到達前の当選は数えない）")
+                        Text("・通常モードの350Gゾーンでの当選も含むため、短縮率より高めの値になります")
+                    }
+                    .foregroundStyle(Color.secondary)
+                    .font(.footnote)
+                    
+                    // カウントボタン横並び
+                    HStack {
+                        // スルー
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "スルー",
+                            count: $sao2.tanshukuCountMiss,
+                            color: .personalSummerLightBlue,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.tanshukuSumFunc()
+                            }
+                        // 当選
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "当選",
+                            count: $sao2.tanshukuCountHit,
+                            color: .personalSummerLightRed,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.tanshukuSumFunc()
+                            }
+                    }
+                    
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            sao2View95Ci(
+                                sao2: sao2,
+                                selection: 13,
+                            )
+                        )
+                    )
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("規定ゲーム数の短縮抽選")
+            }
+            
             // ---- 通常モード
             Section {
                 // 規定G数モード
@@ -287,7 +362,7 @@ struct sao2ViewNormal: View {
                     bigNumber: $sao2.ggoKiritoCountSum,
                     numberofDicimal: 0
                 )
-                .popoverTip(tipVer490Sao2GgoKirito())
+//                .popoverTip(tipVer490Sao2GgoKirito())
 
                 // 参考情報）キリトモード移行率
                 unitLinkButtonViewBuilder(sheetTitle: "キリトモード移行率") {

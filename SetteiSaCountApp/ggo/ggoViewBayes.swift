@@ -27,6 +27,7 @@ struct ggoViewBayes: View {
     @State var grenadeEnable: Bool = true
     @State var firstHitBonusEnable: Bool = true
     @State var firstHitStEnable: Bool = true
+    @State var setStartEnable: Bool = true
     @State var over2Check: Bool = false   // 2以上濃厚
     @State var over3Check: Bool = false   // 3以上濃厚
     @State var over4Check: Bool = false   // 4以上濃厚
@@ -55,6 +56,8 @@ struct ggoViewBayes: View {
                 // 初当り
                 unitToggleWithQuestion(enable: self.$firstHitBonusEnable, title: "ボーナス合算確率")
                 unitToggleWithQuestion(enable: self.$firstHitStEnable, title: "ST初当り確率")
+                // 上位ST中
+                unitToggleWithQuestion(enable: self.$setStartEnable, title: "上位ST中 セット開始画面")
 
                 // トロフィー
                 DisclosureGroup("玉ちゃんトロフィー") {
@@ -170,6 +173,27 @@ struct ggoViewBayes: View {
             )
         }
 
+        // 上位ST中 セット開始画面
+        // レン以外の4画面を渡し、レン（デフォルト）は残余バケット＝レンの出現率そのものとして扱う
+        var logPostSetStart: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.setStartEnable {
+            logPostSetStart = logPostPercentMulti(
+                countList: [
+                    ggo.setStartCount2,
+                    ggo.setStartCount3,
+                    ggo.setStartCount4,
+                    ggo.setStartCount5,
+                ],
+                ratioList: [
+                    ggo.ratioSetStartPitohui,
+                    ggo.ratioSetStartKaren,
+                    ggo.ratioSetStartFuka,
+                    ggo.ratioSetStartElsa,
+                ],
+                bigNumber: ggo.setStartCountSum
+            )
+        }
+
         // トロフィー
         var logPostTrophy: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.over2Check {
@@ -211,6 +235,7 @@ struct ggoViewBayes: View {
             logPostGrenade,
             logPostFirstHitBonus,
             logPostFirstHitSt,
+            logPostSetStart,
             logPostTrophy,
             logPostBefore,
         ])

@@ -77,7 +77,6 @@ struct index2ViewFirstHit: View {
                 bigNumber: $index2.normalGame,
                 numberofDicimal: 0
             )
-            .popoverTip(tipVer470Index2Cz())
 
             // 参考情報）初当り確率
             unitLinkButtonViewBuilder(sheetTitle: "初当り確率") {

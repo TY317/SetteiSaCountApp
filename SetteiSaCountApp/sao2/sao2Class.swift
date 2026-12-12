@@ -25,6 +25,15 @@ class Sao2: ObservableObject {
     // 強チャンス目B
     let ratioKyoChanceB: [Double] = [1057,993,936.2,885.6,840.2,799.2]
     @AppStorage("sao2KyoChanceBCount") var kyoChanceBCount: Int = 0
+    // 規定ゲーム数の短縮抽選（AT終了後の液晶350G当選）
+    let ratioTanshuku: [Double] = [8.2,10.2,8.6,15.2,9.4,20.3]
+    @AppStorage("sao2TanshukuCountMiss") var tanshukuCountMiss: Int = 0
+    @AppStorage("sao2TanshukuCountHit") var tanshukuCountHit: Int = 0
+    @AppStorage("sao2TanshukuCountSum") var tanshukuCountSum: Int = 0
+    
+    func tanshukuSumFunc() {
+        tanshukuCountSum = tanshukuCountMiss + tanshukuCountHit
+    }
     // ゲーム数（通常時ページ専用。初当りページの normalGame とは別管理）
     @AppStorage("sao2GameNumberStart") var gameNumberStart: Int = 0
     @AppStorage("sao2GameNumberCurrent") var gameNumberCurrent: Int = 0
@@ -38,6 +47,9 @@ class Sao2: ObservableObject {
         highKyoCherryCount = 0
         highKyoCherryCountCzHit = 0
         kyoChanceBCount = 0
+        tanshukuCountMiss = 0
+        tanshukuCountHit = 0
+        tanshukuCountSum = 0
         gameNumberStart = 0
         gameNumberCurrent = 0
         gameNumberPlay = 0
@@ -215,6 +227,16 @@ class Sao2: ObservableObject {
         atSetContinueCountSum = atSetContinueCountHit + atSetContinueCountMiss
     }
 
+    // 絶剣の選択率（上位CZ成功時）
+    let ratioZekken: [Double] = [5.0,5.2,5.4,5.9,8.2,12.5]
+    @AppStorage("sao2ZekkenCountMiss") var zekkenCountMiss: Int = 0
+    @AppStorage("sao2ZekkenCountHit") var zekkenCountHit: Int = 0
+    @AppStorage("sao2ZekkenCountSum") var zekkenCountSum: Int = 0
+
+    func zekkenSumFunc() {
+        zekkenCountSum = zekkenCountHit + zekkenCountMiss
+    }
+
     func resetDuringAt() {
         startStageCountHit = 0
         startStageCountMiss = 0
@@ -222,6 +244,9 @@ class Sao2: ObservableObject {
         atSetContinueCountMiss = 0
         atSetContinueCountHit = 0
         atSetContinueCountSum = 0
+        zekkenCountMiss = 0
+        zekkenCountHit = 0
+        zekkenCountSum = 0
         minusCheck = false
     }
 
@@ -381,9 +406,15 @@ class Sao2Memory1: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory1") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory1") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory1") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2ZekkenCountMissMemory1") var zekkenCountMiss: Int = 0
+    @AppStorage("sao2ZekkenCountHitMemory1") var zekkenCountHit: Int = 0
+    @AppStorage("sao2ZekkenCountSumMemory1") var zekkenCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory1") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory1") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory1") var czGyakutenCountSum: Int = 0
+    @AppStorage("sao2TanshukuCountMissMemory1") var tanshukuCountMiss: Int = 0
+    @AppStorage("sao2TanshukuCountHitMemory1") var tanshukuCountHit: Int = 0
+    @AppStorage("sao2TanshukuCountSumMemory1") var tanshukuCountSum: Int = 0
     @AppStorage("sao2MemoMemory1") var memo = ""
     @AppStorage("sao2DateMemory1") var dateDouble = 0.0
 }
@@ -450,9 +481,15 @@ class Sao2Memory2: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory2") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory2") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory2") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2ZekkenCountMissMemory2") var zekkenCountMiss: Int = 0
+    @AppStorage("sao2ZekkenCountHitMemory2") var zekkenCountHit: Int = 0
+    @AppStorage("sao2ZekkenCountSumMemory2") var zekkenCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory2") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory2") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory2") var czGyakutenCountSum: Int = 0
+    @AppStorage("sao2TanshukuCountMissMemory2") var tanshukuCountMiss: Int = 0
+    @AppStorage("sao2TanshukuCountHitMemory2") var tanshukuCountHit: Int = 0
+    @AppStorage("sao2TanshukuCountSumMemory2") var tanshukuCountSum: Int = 0
     @AppStorage("sao2MemoMemory2") var memo = ""
     @AppStorage("sao2DateMemory2") var dateDouble = 0.0
 }
@@ -519,9 +556,15 @@ class Sao2Memory3: ObservableObject {
     @AppStorage("sao2AtSetContinueCountMissMemory3") var atSetContinueCountMiss: Int = 0
     @AppStorage("sao2AtSetContinueCountHitMemory3") var atSetContinueCountHit: Int = 0
     @AppStorage("sao2AtSetContinueCountSumMemory3") var atSetContinueCountSum: Int = 0
+    @AppStorage("sao2ZekkenCountMissMemory3") var zekkenCountMiss: Int = 0
+    @AppStorage("sao2ZekkenCountHitMemory3") var zekkenCountHit: Int = 0
+    @AppStorage("sao2ZekkenCountSumMemory3") var zekkenCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory3") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory3") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory3") var czGyakutenCountSum: Int = 0
+    @AppStorage("sao2TanshukuCountMissMemory3") var tanshukuCountMiss: Int = 0
+    @AppStorage("sao2TanshukuCountHitMemory3") var tanshukuCountHit: Int = 0
+    @AppStorage("sao2TanshukuCountSumMemory3") var tanshukuCountSum: Int = 0
     @AppStorage("sao2MemoMemory3") var memo = ""
     @AppStorage("sao2DateMemory3") var dateDouble = 0.0
 }

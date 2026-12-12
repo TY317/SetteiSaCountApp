@@ -38,7 +38,6 @@ struct streetFighter6ViewContinue: View {
                     bigNumber: $streetFighter6.continueBellReplayCountSum,
                     numberofDicimal: 0
                 )
-                .popoverTip(tipVer470StreetFighter6Continue())
 
                 // 参考情報）ベル・リプレイでの成功率
                 unitLinkButtonViewBuilder(sheetTitle: "ベル・リプレイでの成功率") {
