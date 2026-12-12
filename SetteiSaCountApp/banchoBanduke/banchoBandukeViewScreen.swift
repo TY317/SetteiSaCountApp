@@ -118,13 +118,6 @@ struct banchoBandukeViewScreen: View {
                         )
                     }
                 }
-
-                // //// 設定期待値へのリンク
-                unitNaviLinkBayes {
-                    banchoBandukeViewBayes(
-                        banchoBanduke: banchoBanduke,
-                    )
-                }
             } header: {
                 unitLabelHeaderScreenCount()
             }

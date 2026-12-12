@@ -42,13 +42,8 @@ struct banchoBandukeViewDuringHighAt: View {
                 // 参考情報）鏡対決の発生率
                 unitLinkButtonViewBuilder(sheetTitle: "鏡対決の発生率") {
                     VStack(alignment: .leading) {
-                        Text("・上位AT中の鏡対決の選択率に設定差あり")
                         Text("・奇数設定ほど選ばれやすく、設定5が最も選ばれやすい")
-                        Text("[数えるときの注意点]")
-                            .font(.title3)
-                            .fontWeight(.bold)
-                            .padding(.top)
-                        Text("・上位AT突入時の初戦は必ず鏡対決になるので除いて数える")
+                        Text("・上位AT突入時の初戦は必ず鏡対決になるのでカウント除外")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom)
@@ -111,7 +106,6 @@ struct banchoBandukeViewDuringHighAt: View {
                     VStack(alignment: .leading) {
                         Text("・ビクトリーチャージエクスタシー中の絶拳インパクトの発生率に設定差あり")
                         Text("・奇数設定ほど発生しやすく、設定5が最も発生しやすい")
-                        Text("・設定別の数値は未判明")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

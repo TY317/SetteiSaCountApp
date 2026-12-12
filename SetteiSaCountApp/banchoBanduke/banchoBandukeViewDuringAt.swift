@@ -64,7 +64,6 @@ struct banchoBandukeViewDuringAt: View {
                 unitLinkButtonViewBuilder(sheetTitle: "伍王像の継続率") {
                     VStack(alignment: .leading) {
                         Text("・継続率に設定差あり")
-                        Text("・設定1以外の数値は未判明")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom)

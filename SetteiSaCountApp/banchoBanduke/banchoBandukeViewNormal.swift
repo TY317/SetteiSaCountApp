@@ -68,7 +68,7 @@ struct banchoBandukeViewNormal: View {
     ]
     let cardSisaList: [String] = [
         "デフォルト",
-        "偶数設定示唆",
+        "偶数示唆",
         "設定5 示唆",
         "高設定示唆",
         "設定4 以上濃厚",
@@ -182,13 +182,6 @@ struct banchoBandukeViewNormal: View {
                             flashColor: flushColor(item: item),
                             bigNumber: $banchoBanduke.voiceCountSum,
                             titleFont: .subheadline,
-                        )
-                    }
-
-                    // //// 設定期待値へのリンク
-                    unitNaviLinkBayes {
-                        banchoBandukeViewBayes(
-                            banchoBanduke: banchoBanduke,
                         )
                     }
                 } label: {
@@ -396,7 +389,7 @@ struct banchoBandukeTableBanchoCard: View {
                         "200・400・600pt示唆",
                         "900pt（天井）否定",
                         "デフォルト",
-                        "偶数設定示唆",
+                        "偶数示唆",
                         "設定5 示唆",
                         "高設定示唆",
                         "設定4 以上濃厚",
