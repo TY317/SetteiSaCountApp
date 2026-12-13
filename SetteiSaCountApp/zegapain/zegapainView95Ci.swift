@@ -14,60 +14,59 @@ struct zegapainView95Ci: View {
 
     var body: some View {
         TabView(selection: self.$selection) {
-            // 回数
-//            unitListSection95Ci(
-//                grafTitle: "回数",
-//                titleFont: .title2,
-//                grafView: AnyView(
-//                    unitChart95CiPercent(
-//                        currentCount: $zegapain.otomeAttackHit,
-//                        bigNumber: $zegapain.otomeAttackSum,
-//                        setting1Percent: zegapain.ratioOtomeAttack[0],
-//                        setting2Percent: zegapain.ratioOtomeAttack[1],
-//                        setting3Percent: zegapain.ratioOtomeAttack[2],
-//                        setting4Percent: zegapain.ratioOtomeAttack[3],
-//                        setting5Percent: zegapain.ratioOtomeAttack[4],
-//                        setting6Percent: zegapain.ratioOtomeAttack[5]
-//                    )
-//                )
-//            )
-//            .tag(1)
-//
-//            // CZ初当り回数
-//            unitListSection95Ci(
-//                grafTitle: "CZ初当り回数",
-//                grafView: AnyView(
-//                    unitChart95CiDenominate(
-//                        currentCount: $zegapain.firstHitCountCz,
-//                        bigNumber: $zegapain.normalGame,
-//                        setting1Denominate: zegapain.ratioFirstHitCz[0],
-//                        setting2Denominate: zegapain.ratioFirstHitCz[1],
-//                        setting3Denominate: zegapain.ratioFirstHitCz[2],
-//                        setting4Denominate: zegapain.ratioFirstHitCz[3],
-//                        setting5Denominate: zegapain.ratioFirstHitCz[4],
-//                        setting6Denominate: zegapain.ratioFirstHitCz[5]
-//                    )
-//                )
-//            )
-//            .tag(2)
-//
-//            // AT初当り回数
-//            unitListSection95Ci(
-//                grafTitle: "AT初当り回数",
-//                grafView: AnyView(
-//                    unitChart95CiDenominate(
-//                        currentCount: $zegapain.firstHitCountAt,
-//                        bigNumber: $zegapain.normalGame,
-//                        setting1Denominate: zegapain.ratioFirstHitAt[0],
-//                        setting2Denominate: zegapain.ratioFirstHitAt[1],
-//                        setting3Denominate: zegapain.ratioFirstHitAt[2],
-//                        setting4Denominate: zegapain.ratioFirstHitAt[3],
-//                        setting5Denominate: zegapain.ratioFirstHitAt[4],
-//                        setting6Denominate: zegapain.ratioFirstHitAt[5]
-//                    )
-//                )
-//            )
-//            .tag(3)
+            // CZ失敗時のシステム移行率
+            unitListSection95Ci(
+                grafTitle: "CZ失敗時のシステム移行率",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $zegapain.czFailSystemCountHit,
+                        bigNumber: $zegapain.czFailSystemCountSum,
+                        setting1Percent: zegapain.ratioCzFailSystem[0],
+                        setting2Percent: zegapain.ratioCzFailSystem[1],
+                        setting3Percent: zegapain.ratioCzFailSystem[2],
+                        setting4Percent: zegapain.ratioCzFailSystem[3],
+                        setting5Percent: zegapain.ratioCzFailSystem[4],
+                        setting6Percent: zegapain.ratioCzFailSystem[5]
+                    )
+                )
+            )
+            .tag(1)
+
+            // CZ初当り回数
+            unitListSection95Ci(
+                grafTitle: "CZ初当り回数",
+                grafView: AnyView(
+                    unitChart95CiDenominate(
+                        currentCount: $zegapain.activeFirstHitCountCz,
+                        bigNumber: $zegapain.activeNormalGame,
+                        setting1Denominate: zegapain.ratioFirstHitCz[0],
+                        setting2Denominate: zegapain.ratioFirstHitCz[1],
+                        setting3Denominate: zegapain.ratioFirstHitCz[2],
+                        setting4Denominate: zegapain.ratioFirstHitCz[3],
+                        setting5Denominate: zegapain.ratioFirstHitCz[4],
+                        setting6Denominate: zegapain.ratioFirstHitCz[5]
+                    )
+                )
+            )
+            .tag(2)
+
+            // ボーナス初当り回数
+            unitListSection95Ci(
+                grafTitle: "ボーナス初当り回数",
+                grafView: AnyView(
+                    unitChart95CiDenominate(
+                        currentCount: $zegapain.activeFirstHitCountBonus,
+                        bigNumber: $zegapain.activeNormalGame,
+                        setting1Denominate: zegapain.ratioFirstHitBonus[0],
+                        setting2Denominate: zegapain.ratioFirstHitBonus[1],
+                        setting3Denominate: zegapain.ratioFirstHitBonus[2],
+                        setting4Denominate: zegapain.ratioFirstHitBonus[3],
+                        setting5Denominate: zegapain.ratioFirstHitBonus[4],
+                        setting6Denominate: zegapain.ratioFirstHitBonus[5]
+                    )
+                )
+            )
+            .tag(3)
         }
         // //// firebaseログ
         .onAppear {
