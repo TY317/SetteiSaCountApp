@@ -1860,6 +1860,12 @@
 		C6C5440395424711B6CD5E65 /* mhrsbViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F867A2733E4C48BE6C2BED /* mhrsbViewBayes.swift */; };
 		CBF3D71F81CA494497BE05FC /* worldDaiStarViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F65BF2F457A42DAA6F70F9A /* worldDaiStarViewScreen.swift */; };
 		CC904D1AE62946EAAFE6CB42 /* banchoBandukeViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8239CACE34404FA398FC3F83 /* banchoBandukeViewTop.swift */; };
+		C7143CFF85ED438CB9C4F65D /* zegapainViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EFA690DA2C49139720A6ED /* zegapainViewTop.swift */; };
+		450A139BD3E840778D769655 /* zegapainClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2FFDB5AED94998A530A601 /* zegapainClass.swift */; };
+		CF6701CFFE764179916EF364 /* zegapainViewNormal.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE55E05921DE4B74B6D5D177 /* zegapainViewNormal.swift */; };
+		E528E1F7E1244E6A910F729F /* zegapainViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFAD03D880404E90863CEDB2 /* zegapainViewFirstHit.swift */; };
+		F18F24C03F714072B7766AEA /* zegapainView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45EFC1925C8D4D0A82A3CA6A /* zegapainView95Ci.swift */; };
+		FA39EE952D164E38B2ECE6E5 /* zegapainAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FFC95D43D65345849304912E /* zegapainAssets.xcassets */; };
 		CCBC3AAB974A4BAE917C8047 /* takosloViewBayes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946EBE4BE5D34C65A3279382 /* takosloViewBayes.swift */; };
 		CE0B0F032565447294A71917 /* ggoViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E660CDF54824DF89AC6925D /* ggoViewScreen.swift */; };
 		CE0D22BC7AA446C68FB0E433 /* unitTablePercentVer2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76ADB1B8EA0D4D3CA6057B92 /* unitTablePercentVer2.swift */; };
@@ -3501,6 +3507,12 @@
 		7F60BD585E74493E9AC277EE /* worldDaiStarViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = worldDaiStarViewEnding.swift; sourceTree = "<group>"; };
 		816A6C51CB134D30B3DDDEA2 /* kerottoViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kerottoViewFirstHit.swift; sourceTree = "<group>"; };
 		8239CACE34404FA398FC3F83 /* banchoBandukeViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = banchoBandukeViewTop.swift; sourceTree = "<group>"; };
+		06EFA690DA2C49139720A6ED /* zegapainViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = zegapainViewTop.swift; sourceTree = "<group>"; };
+		7D2FFDB5AED94998A530A601 /* zegapainClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = zegapainClass.swift; sourceTree = "<group>"; };
+		EE55E05921DE4B74B6D5D177 /* zegapainViewNormal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = zegapainViewNormal.swift; sourceTree = "<group>"; };
+		DFAD03D880404E90863CEDB2 /* zegapainViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = zegapainViewFirstHit.swift; sourceTree = "<group>"; };
+		45EFC1925C8D4D0A82A3CA6A /* zegapainView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = zegapainView95Ci.swift; sourceTree = "<group>"; };
+		FFC95D43D65345849304912E /* zegapainAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = zegapainAssets.xcassets; sourceTree = "<group>"; };
 		82E753BBE250466BAE59451C /* ragnadorViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ragnadorViewEnding.swift; sourceTree = "<group>"; };
 		838BCEBA8AC2498D83E6354B /* gareiViewBonusScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gareiViewBonusScreen.swift; sourceTree = "<group>"; };
 		8451F82AB3E64D5284EF20AD /* juoView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = juoView95Ci.swift; sourceTree = "<group>"; };
@@ -4588,6 +4600,7 @@
 				0F9A79852E48AD1300D996CA /* InterstitialViewModelClass.swift */,
 				0F45A5E92F07CAD10022E355 /* rewardViewModelClass.swift */,
 				0F80310E2C625060001F008E /* Common */,
+				F4CF86E00A99442387C6CC45 /* zegapain */,
 				E5688CBB4BA0467E8282277D /* banchoBanduke */,
 				C885AD68900842D496BF91E5 /* ragnador */,
 				2C8C6CA36319448495DC56DD /* ggo */,
@@ -6570,6 +6583,19 @@
 			path = index2;
 			sourceTree = "<group>";
 		};
+		F4CF86E00A99442387C6CC45 /* zegapain */ = {
+			isa = PBXGroup;
+			children = (
+				06EFA690DA2C49139720A6ED /* zegapainViewTop.swift */,
+				7D2FFDB5AED94998A530A601 /* zegapainClass.swift */,
+				EE55E05921DE4B74B6D5D177 /* zegapainViewNormal.swift */,
+				DFAD03D880404E90863CEDB2 /* zegapainViewFirstHit.swift */,
+				45EFC1925C8D4D0A82A3CA6A /* zegapainView95Ci.swift */,
+				FFC95D43D65345849304912E /* zegapainAssets.xcassets */,
+			);
+			path = zegapain;
+			sourceTree = "<group>";
+		};
 		E5688CBB4BA0467E8282277D /* banchoBanduke */ = {
 			isa = PBXGroup;
 			children = (
@@ -6764,6 +6790,7 @@
 				9BDEB9E1808B4F5D892C8A74 /* mhrsbAssets.xcassets in Resources */,
 				DCFF353A26D843F2A98FA770 /* juoAssets.xcassets in Resources */,
 				E0E5926F6CB6449C9F1F1C7E /* banchoBandukeAssets.xcassets in Resources */,
+				FA39EE952D164E38B2ECE6E5 /* zegapainAssets.xcassets in Resources */,
 				7C838805F20B41AFA7798387 /* goeva2Assets.xcassets in Resources */,
 				D0DC0383874945F89A54ADDA /* seiyaAssets.xcassets in Resources */,
 				9116C5B36C2F481481FCC264 /* ggoAssets.xcassets in Resources */,
@@ -8265,6 +8292,11 @@
 				D2D23C4A63F3409F9DF4FA66 /* juoViewFirstHit.swift in Sources */,
 				E8E669077458451BB2258265 /* juoView95Ci.swift in Sources */,
 				CC904D1AE62946EAAFE6CB42 /* banchoBandukeViewTop.swift in Sources */,
+				C7143CFF85ED438CB9C4F65D /* zegapainViewTop.swift in Sources */,
+				450A139BD3E840778D769655 /* zegapainClass.swift in Sources */,
+				CF6701CFFE764179916EF364 /* zegapainViewNormal.swift in Sources */,
+				E528E1F7E1244E6A910F729F /* zegapainViewFirstHit.swift in Sources */,
+				F18F24C03F714072B7766AEA /* zegapainView95Ci.swift in Sources */,
 				A6E6825A578244E696A781CB /* banchoBandukeClass.swift in Sources */,
 				8F63DC0D6AED4A76B07E3355 /* banchoBandukeViewNormal.swift in Sources */,
 				1BBC37B67B764ECD80E177B0 /* banchoBandukeViewScreen.swift in Sources */,

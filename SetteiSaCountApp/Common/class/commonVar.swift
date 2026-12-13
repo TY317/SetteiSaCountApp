@@ -121,6 +121,7 @@ class commonVar: ObservableObject {
     // 新トップページ用
     // ----------
     let initMachine: [Machine] = [
+        Machine(id: "5109", name: "ゼーガペイン", fullName: "ゼーガペイン", iconName: "zegapainMachineIcon", btBadge: false, maker: "山佐"),
         Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
         Machine(id: "5079", name: "ラグナドール", fullName: "ラグナドール", iconName: "ragnadorMachineIcon", btBadge: false, maker: "UNIVERSAL"),
         Machine(id: "5120", name: "Vivy", fullName: "Vivy", iconName: "vivyMachineIcon", btBadge: false, maker: "大都技研"),
@@ -396,6 +397,12 @@ class commonVar: ObservableObject {
     @AppStorage("sencole6MenuBayesBadge") var sencole6MenuBayesBadge: String = "none"
     @AppStorage("sencole6MenuScreenBadge") var sencole6MenuScreenBadge: String = "none"
     @AppStorage("sencole6MenuDuringAtBadge") var sencole6MenuDuringAtBadge: String = "none"
+
+    // ---- ゼーガペイン
+    @AppStorage("zegapainMenuNormalBadge") var zegapainMenuNormalBadge: String = "none"
+    @AppStorage("zegapainMenuFirstHitBadge") var zegapainMenuFirstHitBadge: String = "none"
+    @AppStorage("zegapainMenuBayesBadge") var zegapainMenuBayesBadge: String = "none"
+    @AppStorage("zegapainMenuScreenBadge") var zegapainMenuScreenBadge: String = "none"
 
     // ---- 押忍！番長番付
     @AppStorage("banchoBandukeMenuNormalBadge") var banchoBandukeMenuNormalBadge: String = "none"
@@ -939,6 +946,8 @@ class commonVar: ObservableObject {
             if isVersionCompare(lastVersion, lessThan: targetVersion) {
                 print("\(targetVersion)未満からアップデートされました")
                 // ここに更新時のバッジ付与等を後で追記
+                machines.updateMachineBadgeStatus(id: "5109", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5109", isUnlocked: false)
             }
             else {
                 print("\(targetVersion)以上です")
