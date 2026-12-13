@@ -155,7 +155,6 @@ struct tonskillViewNormal: View {
                     bigNumber: $tonskill.megami333GCountSum,
                     numberofDicimal: 0
                 )
-                .popoverTip(tipVer480TonskillMegami333G())
 
                 // 参考情報）333G 女神の舞移行率
                 unitLinkButtonViewBuilder(sheetTitle: "333G 女神の舞移行率") {

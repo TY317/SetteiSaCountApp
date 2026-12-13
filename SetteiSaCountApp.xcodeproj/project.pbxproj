@@ -134,7 +134,6 @@
 		0F1B31FA2FDCF2D800DEEF8C /* bioRe3TableKoyakuHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1B31F92FDCF2D800DEEF8C /* bioRe3TableKoyakuHit.swift */; };
 		0F1B31FB2FDCF2DD00DEEF8C /* bioRe3TableKoyakuHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1B31F92FDCF2D800DEEF8C /* bioRe3TableKoyakuHit.swift */; };
 		0F1B31FC2FDCF5BB00DEEF8C /* bioRe3Class.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7568E22FA6ECAD00A66336 /* bioRe3Class.swift */; };
-		0F1BB8F63084B02200D4DBB5 /* ver491.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1BB8F53084B02200D4DBB5 /* ver491.swift */; };
 		0F1E11EA2DC853A400F69AFF /* gundamSeedViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1E11E92DC853A400F69AFF /* gundamSeedViewTop.swift */; };
 		0F1E11EC2DC853B300F69AFF /* gundamSeedAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0F1E11EB2DC853B300F69AFF /* gundamSeedAssets.xcassets */; };
 		0F1E11EE2DC853BD00F69AFF /* gundamSeedClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1E11ED2DC853BD00F69AFF /* gundamSeedClass.swift */; };
@@ -904,7 +903,6 @@
 		0F93863A30C38CEB00C90410 /* remoteConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93863930C38CEB00C90410 /* remoteConfigManager.swift */; };
 		0F93863C30C38D0000C90410 /* commonViewIos17Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93863B30C38D0000C90410 /* commonViewIos17Notice.swift */; };
 		0F93863D30C38D0000C90410 /* commonViewIos17Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F93863B30C38D0000C90410 /* commonViewIos17Notice.swift */; };
-		0F9407FF3072346000D30285 /* ver490.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9407FE3072346000D30285 /* ver490.swift */; };
 		0F973F4D2F9454D900818DD9 /* enen2ViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */; };
 		0F973F502F9455E300818DD9 /* enen2TableEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */; };
 		0F973F512F9455E300818DD9 /* enen2TableEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */; };
@@ -1193,7 +1191,6 @@
 		0FB9CAB02DE1AB0A009FC6AF /* ResetBadgeOnAppear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB9CAAF2DE1AB0A009FC6AF /* ResetBadgeOnAppear.swift */; };
 		0FB9CAB22DE1AFF6009FC6AF /* FirebaseScreenLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB9CAB12DE1AFF6009FC6AF /* FirebaseScreenLogger.swift */; };
 		0FB9CAB42DE1B620009FC6AF /* logEventFirebaseScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB9CAB32DE1B620009FC6AF /* logEventFirebaseScreen.swift */; };
-		0FBA31FD3061EC300088936F /* ver480.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBA31FC3061EC300088936F /* ver480.swift */; };
 		0FBED79C2E989C4000AA3751 /* toreveTableRevengeZenya.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBED79B2E989C4000AA3751 /* toreveTableRevengeZenya.swift */; };
 		0FBED79E2E989E4300AA3751 /* toreveTableRevengeChance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBED79D2E989E4300AA3751 /* toreveTableRevengeChance.swift */; };
 		0FBED7A02E9A3A1E00AA3751 /* newOni3ViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBED79F2E9A3A1E00AA3751 /* newOni3ViewFirstHit.swift */; };
@@ -2036,7 +2033,6 @@
 		0F1B31682FDCD2BA00DEEF8C /* otome5ViewAtScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = otome5ViewAtScreen.swift; sourceTree = "<group>"; };
 		0F1B316C2FDCD36500DEEF8C /* otome5TableAtScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = otome5TableAtScreen.swift; sourceTree = "<group>"; };
 		0F1B31F92FDCF2D800DEEF8C /* bioRe3TableKoyakuHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = bioRe3TableKoyakuHit.swift; sourceTree = "<group>"; };
-		0F1BB8F53084B02200D4DBB5 /* ver491.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver491.swift; sourceTree = "<group>"; };
 		0F1E11E92DC853A400F69AFF /* gundamSeedViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gundamSeedViewTop.swift; sourceTree = "<group>"; };
 		0F1E11EB2DC853B300F69AFF /* gundamSeedAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = gundamSeedAssets.xcassets; sourceTree = "<group>"; };
 		0F1E11ED2DC853BD00F69AFF /* gundamSeedClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gundamSeedClass.swift; sourceTree = "<group>"; };
@@ -2713,7 +2709,6 @@
 		0F93863430C04EC100C90410 /* ver4130.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver4130.swift; sourceTree = "<group>"; };
 		0F93863930C38CEB00C90410 /* remoteConfigManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = remoteConfigManager.swift; sourceTree = "<group>"; };
 		0F93863B30C38D0000C90410 /* commonViewIos17Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = commonViewIos17Notice.swift; sourceTree = "<group>"; };
-		0F9407FE3072346000D30285 /* ver490.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver490.swift; sourceTree = "<group>"; };
 		0F973F4C2F9454D900818DD9 /* enen2ViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2ViewEnding.swift; sourceTree = "<group>"; };
 		0F973F4F2F9455E300818DD9 /* enen2TableEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2TableEnding.swift; sourceTree = "<group>"; };
 		0F973F522F94571C00818DD9 /* enen2TableEndingRatio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = enen2TableEndingRatio.swift; sourceTree = "<group>"; };
@@ -2960,7 +2955,6 @@
 		0FB9CAAF2DE1AB0A009FC6AF /* ResetBadgeOnAppear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetBadgeOnAppear.swift; sourceTree = "<group>"; };
 		0FB9CAB12DE1AFF6009FC6AF /* FirebaseScreenLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseScreenLogger.swift; sourceTree = "<group>"; };
 		0FB9CAB32DE1B620009FC6AF /* logEventFirebaseScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = logEventFirebaseScreen.swift; sourceTree = "<group>"; };
-		0FBA31FC3061EC300088936F /* ver480.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ver480.swift; sourceTree = "<group>"; };
 		0FBED79B2E989C4000AA3751 /* toreveTableRevengeZenya.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = toreveTableRevengeZenya.swift; sourceTree = "<group>"; };
 		0FBED79D2E989E4300AA3751 /* toreveTableRevengeChance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = toreveTableRevengeChance.swift; sourceTree = "<group>"; };
 		0FBED79F2E9A3A1E00AA3751 /* newOni3ViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newOni3ViewFirstHit.swift; sourceTree = "<group>"; };
@@ -5196,9 +5190,6 @@
 				0FB9CA7B2DD97641009FC6AF /* ver320Class.swift */,
 				0F8955252E7EDBE000539050 /* commonVar.swift */,
 				0FA63D502F8D0BA60006E8F7 /* ver3240.swift */,
-				0FBA31FC3061EC300088936F /* ver480.swift */,
-				0F9407FE3072346000D30285 /* ver490.swift */,
-				0F1BB8F53084B02200D4DBB5 /* ver491.swift */,
 				0FC0AD6330971C4D00A71728 /* ver4100.swift */,
 				0F0C2FA530A1F45C001E1115 /* ver4110.swift */,
 				0F2F809330A9C376000BB3FF /* ver4120.swift */,
@@ -7396,7 +7387,6 @@
 				0F6B59BA2DFD2F6400DB1A2B /* unitMachinListLink.swift in Sources */,
 				0F8689DC2D3BD26800D952D9 /* unitButtonRecordKenToStart.swift in Sources */,
 				0F815FCE2E3B8B120086127D /* reSwordViewTop.swift in Sources */,
-				0F9407FF3072346000D30285 /* ver490.swift in Sources */,
 				0F461F9F2F93687900F6B6A1 /* godKisekiTableModeOkure.swift in Sources */,
 				0F64DDCC2DC6F07A0027315D /* midoriDonTableFirstHit.swift in Sources */,
 				0F6B59ED2E08185400DB1A2B /* mt5TableMode.swift in Sources */,
@@ -7817,7 +7807,6 @@
 				0FD3575C2DA291700069BD1A /* magiaTableSuikaCz.swift in Sources */,
 				0FF1562E2D6B4F9200B17F83 /* shamanKingClass.swift in Sources */,
 				0F6B59C82DFE705300DB1A2B /* kaguyaTableEnding.swift in Sources */,
-				0FBA31FD3061EC300088936F /* ver480.swift in Sources */,
 				0FF155FE2D60323300B17F83 /* starHanaClass.swift in Sources */,
 				0F6B59C02DFD857E00DB1A2B /* kaguyaSamaTableFujiwaraComment.swift in Sources */,
 				0F6B59B42DFD274E00DB1A2B /* evaYakusokuClass.swift in Sources */,
@@ -8484,7 +8473,6 @@
 				0F93863A30C38CEB00C90410 /* remoteConfigManager.swift in Sources */,
 				0F375A0E2F81426900982F7A /* kabaneriUnatoTableChara.swift in Sources */,
 				0FEC579C2D8ED48800FF1024 /* arifureSubViewTableEnding.swift in Sources */,
-				0F1BB8F63084B02200D4DBB5 /* ver491.swift in Sources */,
 				0F7202FB2C8F1505001A8AF2 /* godeaterViewTop.swift in Sources */,
 				0F93188D2DEAA9E700511BEF /* izaBanchoViewAtGift.swift in Sources */,
 				0F03BD2A2F0B88B300222339 /* shakeViewTop.swift in Sources */,

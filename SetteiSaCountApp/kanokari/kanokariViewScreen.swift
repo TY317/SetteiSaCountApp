@@ -138,7 +138,6 @@ struct kanokariViewScreen: View {
                         }
                     }
                 }
-                .popoverTip(tipVer491KanokariScreen())
 
                 // //// 95%信頼区間グラフへのリンク
                 unitNaviLink95Ci(

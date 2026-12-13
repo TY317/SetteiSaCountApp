@@ -54,7 +54,6 @@ struct juoViewNormal: View {
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
-                .popoverTip(tipVer491JuoScHigh())
 
                 // 参考情報）レア役成立時のSC高確移行率
                 unitLinkButtonViewBuilder(sheetTitle: "レア役成立時のSC高確移行率") {

@@ -123,7 +123,6 @@ struct kanokariViewFirstHit: View {
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
-                .popoverTip(tipVer491KanokariRegTenjo())
 
 //                unitLinkButtonViewBuilder(sheetTitle: "REG連続天井について") {
 //                    VStack(alignment: .leading) {

@@ -901,6 +901,12 @@ class commonVar: ObservableObject {
         machines.updateMachineIsUnlocked(id: "5033", isUnlocked: true)
         // ver4.7.0 の移行処理から引き継ぎ
         machines.updateMachineIsUnlocked(id: "5064", isUnlocked: true)
+        // ver4.8.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5065", isUnlocked: true)
+        machines.updateMachineIsUnlocked(id: "5049", isUnlocked: true)
+        // ver4.9.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5095", isUnlocked: true)
+        machines.updateMachineIsUnlocked(id: "5061", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -1043,90 +1049,6 @@ class commonVar: ObservableObject {
                 // モンハンSB 通常時にレア役からのBZ当選率を追加
                 machines.updateMachineBadgeStatus(id: "5095", newStatus: "update")
                 mhrsbMenuNormalBadge = "update"
-            } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver491FirstLaunch() {
-        let targetVersion: String = "4.9.1"
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5061", newStatus: "update")
-                juoMenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5065", newStatus: "update")
-                kanokariMenuScreenBadge = "update"
-                kanokariMenuDuringRbBadge = "update"
-                kanokariMenuRenChanceBadge = "update"
-                kanokariMenuEndingBadge = "update"
-                kanokariMenuComebackBadge = "update"
-                kanokariMenuFirstHitBadge = "update"
-                kanokariMenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "4930", newStatus: "update")
-                kabaneriUnatoMenuMumeiCzBadge = "new"
-                machines.updateMachineBadgeStatus(id: "5095", newStatus: "update")
-                mhrsbMenuFirstHitBadge = "update"
-                mhrsbMenuBzScenarioBadge = "new"
-            } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver490FirstLaunch() {
-        let targetVersion: String = "4.9.0"
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5095", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5095", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5061", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5061", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
-                sao2MenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5068", newStatus: "update")
-                streetFighter6MenuNormalBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5033", newStatus: "update")
-                ricoricoMenuNormalBadge = "update"
-            } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-    
-    func ver480FirstLaunch() {
-        let targetVersion: String = "4.8.0"
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5049", newStatus: "new")
-                machines.updateMachineBadgeStatus(id: "5065", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5065", isUnlocked: false)
-                machines.updateMachineIsUnlocked(id: "5049", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5053", newStatus: "update")
-                index2MenuScreenBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5010", newStatus: "update")
-                sencole6MenuDuringAtBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5033", newStatus: "update")
-                ricoricoMenuNormalBadge = "update"
-                ricoricoMenuDuringAtBadge = "update"
-                ricoricoMenuFirstHitBadge = "update"
-                machines.updateMachineBadgeStatus(id: "5030", newStatus: "update")
-                tonskillMenuNormalBadge = "update"
             } else {
                 print("\(targetVersion)以上です")
             }

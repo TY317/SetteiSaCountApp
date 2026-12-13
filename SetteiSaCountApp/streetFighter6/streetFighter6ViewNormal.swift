@@ -44,7 +44,6 @@ struct streetFighter6ViewNormal: View {
                 unitLinkButtonViewBuilder(sheetTitle: "通常時のモード") {
                     streetFighter6TableMode()
                 }
-//                .popoverTip(tipVer490Sf6Mode())
 
                 // モード移行率
                 unitLinkButtonViewBuilder(sheetTitle: "モード移行率") {

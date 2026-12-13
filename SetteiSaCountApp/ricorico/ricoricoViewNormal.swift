@@ -181,7 +181,6 @@ struct ricoricoViewNormal: View {
             } header: {
                 Text("弱リコリス目の変換高確移行率")
             }
-            .popoverTip(tipVer490RicoricoTanshuku())
 
             // ---- 150G 変換高確移行
             Section {
@@ -192,7 +191,6 @@ struct ricoricoViewNormal: View {
                     bigNumber: $ricorico.henkan150GCountSum,
                     numberofDicimal: 0
                 )
-//                .popoverTip(tipVer480RicoricoHenkan150G())
 
                 // 参考情報）150G 変換高確移行
                 unitLinkButtonViewBuilder(sheetTitle: "150G 変換高確移行") {
@@ -262,7 +260,6 @@ struct ricoricoViewNormal: View {
                     bigNumber: $ricorico.cz400GCountSum,
                     numberofDicimal: 0
                 )
-//                .popoverTip(tipVer480RicoricoCz400G())
 
                 // 参考情報）400G到達時のCZ当選率
                 unitLinkButtonViewBuilder(sheetTitle: "400G到達時のCZ当選率") {

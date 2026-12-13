@@ -362,7 +362,6 @@ struct sao2ViewNormal: View {
                     bigNumber: $sao2.ggoKiritoCountSum,
                     numberofDicimal: 0
                 )
-//                .popoverTip(tipVer490Sao2GgoKirito())
 
                 // 参考情報）キリトモード移行率
                 unitLinkButtonViewBuilder(sheetTitle: "キリトモード移行率") {
