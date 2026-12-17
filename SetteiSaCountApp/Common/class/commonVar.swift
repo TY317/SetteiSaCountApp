@@ -959,6 +959,9 @@ class commonVar: ObservableObject {
                 machines.updateMachineIsUnlocked(id: "5109", isUnlocked: false)
                 machines.updateMachineBadgeStatus(id: "5147", newStatus: "new")
                 machines.updateMachineIsUnlocked(id: "5147", isUnlocked: false)
+                // SAO2 デスガン選択率
+                machines.updateMachineBadgeStatus(id: "5025", newStatus: "update")
+                sao2MenuDuringAtBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")
