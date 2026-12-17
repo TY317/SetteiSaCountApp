@@ -121,6 +121,7 @@ class commonVar: ObservableObject {
     // 新トップページ用
     // ----------
     let initMachine: [Machine] = [
+        Machine(id: "5147", name: "アサルトリリィ", fullName: "アサルトリリィ", iconName: "assaultLilyMachineIcon", btBadge: false, maker: "Spiky"),
         Machine(id: "5109", name: "ゼーガペイン", fullName: "ゼーガペイン", iconName: "zegapainMachineIcon", btBadge: false, maker: "山佐"),
         Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
         Machine(id: "5079", name: "ラグナドール", fullName: "ラグナドール", iconName: "ragnadorMachineIcon", btBadge: false, maker: "UNIVERSAL"),
@@ -398,6 +399,14 @@ class commonVar: ObservableObject {
     @AppStorage("sencole6MenuScreenBadge") var sencole6MenuScreenBadge: String = "none"
     @AppStorage("sencole6MenuDuringAtBadge") var sencole6MenuDuringAtBadge: String = "none"
 
+    // ---- アサルトリリィ
+    @AppStorage("assaultLilyMenuNormalBadge") var assaultLilyMenuNormalBadge: String = "none"
+    @AppStorage("assaultLilyMenuFirstHitBadge") var assaultLilyMenuFirstHitBadge: String = "none"
+    @AppStorage("assaultLilyMenuBayesBadge") var assaultLilyMenuBayesBadge: String = "none"
+    @AppStorage("assaultLilyMenuScreenBadge") var assaultLilyMenuScreenBadge: String = "none"
+    @AppStorage("assaultLilyMenuBonusDuringBadge") var assaultLilyMenuBonusDuringBadge: String = "none"
+    @AppStorage("assaultLilyMenuBonusScreenBadge") var assaultLilyMenuBonusScreenBadge: String = "none"
+    @AppStorage("assaultLilyMenuEndingBadge") var assaultLilyMenuEndingBadge: String = "none"
     // ---- ゼーガペイン
     @AppStorage("zegapainMenuNormalBadge") var zegapainMenuNormalBadge: String = "none"
     @AppStorage("zegapainMenuFirstHitBadge") var zegapainMenuFirstHitBadge: String = "none"
@@ -948,6 +957,8 @@ class commonVar: ObservableObject {
                 // ここに更新時のバッジ付与等を後で追記
                 machines.updateMachineBadgeStatus(id: "5109", newStatus: "new")
                 machines.updateMachineIsUnlocked(id: "5109", isUnlocked: false)
+                machines.updateMachineBadgeStatus(id: "5147", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5147", isUnlocked: false)
             }
             else {
                 print("\(targetVersion)以上です")
