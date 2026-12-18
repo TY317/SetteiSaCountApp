@@ -70,7 +70,6 @@ struct kanokariViewNormal: View {
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
-                .popoverTip(tipVer491KanokariZone())
 
                 // 参考情報）ゾーンでのCZ当選率（独自算出）
                 unitLinkButtonViewBuilder(sheetTitle: "ゾーンでのCZ当選率（独自算出）") {

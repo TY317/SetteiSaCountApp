@@ -103,7 +103,6 @@ struct ricoricoViewFirstHit: View {
                     )
                 }
             }
-            .popoverTip(tipVer480RicoricoFirstHit())
             
             // 参考情報）AT直撃確率
             unitLinkButtonViewBuilder(sheetTitle: "AT直撃確率") {

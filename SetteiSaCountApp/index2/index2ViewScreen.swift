@@ -196,7 +196,6 @@ struct index2ViewScreen: View {
                         }
                     }
                 }
-                .popoverTip(tipVer480Index2Screen())
                 
                 // //// 設定期待値へのリンク
                 unitNaviLinkBayes {

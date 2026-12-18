@@ -345,6 +345,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory1.zekkenCountMiss = sao2.zekkenCountMiss
         sao2Memory1.zekkenCountHit = sao2.zekkenCountHit
         sao2Memory1.zekkenCountSum = sao2.zekkenCountSum
+        sao2Memory1.deathGunCountMiss = sao2.deathGunCountMiss
+        sao2Memory1.deathGunCountHit = sao2.deathGunCountHit
+        sao2Memory1.deathGunCountSum = sao2.deathGunCountSum
     }
     func saveMemory2() {
         sao2Memory2.ggoKiritoCountMiss = sao2.ggoKiritoCountMiss
@@ -416,6 +419,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory2.zekkenCountMiss = sao2.zekkenCountMiss
         sao2Memory2.zekkenCountHit = sao2.zekkenCountHit
         sao2Memory2.zekkenCountSum = sao2.zekkenCountSum
+        sao2Memory2.deathGunCountMiss = sao2.deathGunCountMiss
+        sao2Memory2.deathGunCountHit = sao2.deathGunCountHit
+        sao2Memory2.deathGunCountSum = sao2.deathGunCountSum
     }
     func saveMemory3() {
         sao2Memory3.ggoKiritoCountMiss = sao2.ggoKiritoCountMiss
@@ -487,6 +493,9 @@ struct sao2SubViewSaveMemory: View {
         sao2Memory3.zekkenCountMiss = sao2.zekkenCountMiss
         sao2Memory3.zekkenCountHit = sao2.zekkenCountHit
         sao2Memory3.zekkenCountSum = sao2.zekkenCountSum
+        sao2Memory3.deathGunCountMiss = sao2.deathGunCountMiss
+        sao2Memory3.deathGunCountHit = sao2.deathGunCountHit
+        sao2Memory3.deathGunCountSum = sao2.deathGunCountSum
     }
 }
 
@@ -587,6 +596,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.zekkenCountMiss = sao2Memory1.zekkenCountMiss
         sao2.zekkenCountHit = sao2Memory1.zekkenCountHit
         sao2.zekkenCountSum = sao2Memory1.zekkenCountSum
+        sao2.deathGunCountMiss = sao2Memory1.deathGunCountMiss
+        sao2.deathGunCountHit = sao2Memory1.deathGunCountHit
+        sao2.deathGunCountSum = sao2Memory1.deathGunCountSum
     }
     func loadMemory2() {
         sao2.ggoKiritoCountMiss = sao2Memory2.ggoKiritoCountMiss
@@ -658,6 +670,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.zekkenCountMiss = sao2Memory2.zekkenCountMiss
         sao2.zekkenCountHit = sao2Memory2.zekkenCountHit
         sao2.zekkenCountSum = sao2Memory2.zekkenCountSum
+        sao2.deathGunCountMiss = sao2Memory2.deathGunCountMiss
+        sao2.deathGunCountHit = sao2Memory2.deathGunCountHit
+        sao2.deathGunCountSum = sao2Memory2.deathGunCountSum
     }
     func loadMemory3() {
         sao2.ggoKiritoCountMiss = sao2Memory3.ggoKiritoCountMiss
@@ -729,6 +744,9 @@ struct sao2SubViewLoadMemory: View {
         sao2.zekkenCountMiss = sao2Memory3.zekkenCountMiss
         sao2.zekkenCountHit = sao2Memory3.zekkenCountHit
         sao2.zekkenCountSum = sao2Memory3.zekkenCountSum
+        sao2.deathGunCountMiss = sao2Memory3.deathGunCountMiss
+        sao2.deathGunCountHit = sao2Memory3.deathGunCountHit
+        sao2.deathGunCountSum = sao2Memory3.deathGunCountSum
     }
 }
 

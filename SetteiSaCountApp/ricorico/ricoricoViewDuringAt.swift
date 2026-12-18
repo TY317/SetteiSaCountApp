@@ -84,7 +84,6 @@ struct ricoricoViewDuringAt: View {
                     // モードを切り替えたら画面の選択状態を解除する
                     self.selectedImageName = ""
                 }
-                .popoverTip(tipVer480RicoricoEpisode())
 
                 VStack {
                     // カウントボタン

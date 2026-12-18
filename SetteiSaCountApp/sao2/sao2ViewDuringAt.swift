@@ -102,7 +102,77 @@ struct sao2ViewDuringAt: View {
             
             // ---- デスガン選択率
             Section {
-                Text("・スナイパーチャンス１・２戦目でのデスガン選択率は設定5優遇")
+                // デスガン選択率
+                unitResultRatioPercent2Line(
+                    title: "デスガン選択率",
+                    count: $sao2.deathGunCountHit,
+                    bigNumber: $sao2.deathGunCountSum,
+                    numberofDicimal: 1
+                )
+
+                // 参考情報）デスガン選択率
+                unitLinkButtonViewBuilder(sheetTitle: "デスガン選択率") {
+                    Text("・スナイパーチャンス1戦目と2戦目の合算での選択率")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.bottom)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "デスガン選択率",
+                            percentList: sao2.ratioDeathGun,
+                            numberofDicimal: 1,
+                        )
+                    }
+                }
+                .popoverTip(tipVer4140Sao2DeathGun())
+
+                // カウント
+                DisclosureGroup {
+                    Text("・スナイパーチャンス2戦目まで消化した時点で、デスガンのあり・なしをカウントしてください")
+                        .foregroundStyle(Color.secondary)
+                        .font(.footnote)
+                    // カウントボタン横並び
+                    HStack {
+                        // デスガンなし
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "デスガンなし",
+                            count: $sao2.deathGunCountMiss,
+                            color: .personalSummerLightBlue,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.deathGunSumFunc()
+                            }
+                        // デスガンあり
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "デスガンあり",
+                            count: $sao2.deathGunCountHit,
+                            color: .personalSummerLightRed,
+                            minusBool: $sao2.minusCheck) {
+                                sao2.deathGunSumFunc()
+                            }
+                    }
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            sao2View95Ci(
+                                sao2: sao2,
+                                selection: 15,
+                            )
+                        )
+                    )
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        sao2ViewBayes(
+                            sao2: sao2,
+                            bayes: bayes,
+                            viewModel: viewModel,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
             } header: {
                 Text("デスガン選択率")
             }
@@ -128,7 +198,7 @@ struct sao2ViewDuringAt: View {
                         )
                     }
                 }
-                .popoverTip(tipVer4130Sao2Zekken())
+//                .popoverTip(tipVer4130Sao2Zekken())
 
                 // カウント
                 DisclosureGroup {

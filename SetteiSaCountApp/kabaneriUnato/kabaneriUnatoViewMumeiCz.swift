@@ -62,7 +62,6 @@ struct kabaneriUnatoViewMumeiCz: View {
                     )
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
-                .popoverTip(tipVer491KabaneriUnatoMumeiCz())
 
                 // 参考情報）撃破数別ボーナス期待度
                 unitLinkButtonViewBuilder(sheetTitle: "撃破数別ボーナス期待度") {

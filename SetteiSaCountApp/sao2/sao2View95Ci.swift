@@ -270,6 +270,24 @@ struct sao2View95Ci: View {
                 )
             )
             .tag(14)
+
+            // デスガン選択率
+            unitListSection95Ci(
+                grafTitle: "デスガン選択率",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $sao2.deathGunCountHit,
+                        bigNumber: $sao2.deathGunCountSum,
+                        setting1Percent: sao2.ratioDeathGun[0],
+                        setting2Percent: sao2.ratioDeathGun[1],
+                        setting3Percent: sao2.ratioDeathGun[2],
+                        setting4Percent: sao2.ratioDeathGun[3],
+                        setting5Percent: sao2.ratioDeathGun[4],
+                        setting6Percent: sao2.ratioDeathGun[5]
+                    )
+                )
+            )
+            .tag(15)
             
 //            // 炎炎ループ初当り回数
 //            unitListSection95Ci(

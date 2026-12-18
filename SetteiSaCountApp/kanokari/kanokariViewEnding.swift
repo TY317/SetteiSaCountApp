@@ -151,7 +151,6 @@ struct kanokariViewEnding: View {
                         }
                     }
                 }
-                .popoverTip(tipVer491KanokariEnding())
             } header: {
                 Text("カウント結果")
             }

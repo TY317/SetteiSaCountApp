@@ -66,7 +66,6 @@ struct mhrsbViewFirstHit: View {
                     minusBool: $mhrsb.minusCheck
                 )
             }
-            .popoverTip(tipVer491MhrsbFirstHit())
 
             // 参考情報）初当り確率
             unitLinkButtonViewBuilder(sheetTitle: "初当り確率") {

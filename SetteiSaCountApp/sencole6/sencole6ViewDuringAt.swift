@@ -60,7 +60,6 @@ struct sencole6ViewDuringAt: View {
                         numberofDicimal: 0,
                         spacerBool: false,
                     )
-                    .popoverTip(tipVer480Sencole6TenmaIssen())
 
                     // 550枚
                     unitResultRatioPercent2Line(

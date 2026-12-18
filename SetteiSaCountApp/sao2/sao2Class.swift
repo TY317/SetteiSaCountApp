@@ -227,6 +227,16 @@ class Sao2: ObservableObject {
         atSetContinueCountSum = atSetContinueCountHit + atSetContinueCountMiss
     }
 
+    // デスガン選択率（スナイパーチャンス1・2戦目の合算）
+    let ratioDeathGun: [Double] = [12.5,7.5,15.0,8.0,25.0,12.0]
+    @AppStorage("sao2DeathGunCountMiss") var deathGunCountMiss: Int = 0
+    @AppStorage("sao2DeathGunCountHit") var deathGunCountHit: Int = 0
+    @AppStorage("sao2DeathGunCountSum") var deathGunCountSum: Int = 0
+
+    func deathGunSumFunc() {
+        deathGunCountSum = deathGunCountHit + deathGunCountMiss
+    }
+
     // 絶剣の選択率（上位CZ成功時）
     let ratioZekken: [Double] = [5.0,5.2,5.4,5.9,8.2,12.5]
     @AppStorage("sao2ZekkenCountMiss") var zekkenCountMiss: Int = 0
@@ -247,6 +257,9 @@ class Sao2: ObservableObject {
         zekkenCountMiss = 0
         zekkenCountHit = 0
         zekkenCountSum = 0
+        deathGunCountMiss = 0
+        deathGunCountHit = 0
+        deathGunCountSum = 0
         minusCheck = false
     }
 
@@ -409,6 +422,9 @@ class Sao2Memory1: ObservableObject {
     @AppStorage("sao2ZekkenCountMissMemory1") var zekkenCountMiss: Int = 0
     @AppStorage("sao2ZekkenCountHitMemory1") var zekkenCountHit: Int = 0
     @AppStorage("sao2ZekkenCountSumMemory1") var zekkenCountSum: Int = 0
+    @AppStorage("sao2DeathGunCountMissMemory1") var deathGunCountMiss: Int = 0
+    @AppStorage("sao2DeathGunCountHitMemory1") var deathGunCountHit: Int = 0
+    @AppStorage("sao2DeathGunCountSumMemory1") var deathGunCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory1") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory1") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory1") var czGyakutenCountSum: Int = 0
@@ -484,6 +500,9 @@ class Sao2Memory2: ObservableObject {
     @AppStorage("sao2ZekkenCountMissMemory2") var zekkenCountMiss: Int = 0
     @AppStorage("sao2ZekkenCountHitMemory2") var zekkenCountHit: Int = 0
     @AppStorage("sao2ZekkenCountSumMemory2") var zekkenCountSum: Int = 0
+    @AppStorage("sao2DeathGunCountMissMemory2") var deathGunCountMiss: Int = 0
+    @AppStorage("sao2DeathGunCountHitMemory2") var deathGunCountHit: Int = 0
+    @AppStorage("sao2DeathGunCountSumMemory2") var deathGunCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory2") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory2") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory2") var czGyakutenCountSum: Int = 0
@@ -559,6 +578,9 @@ class Sao2Memory3: ObservableObject {
     @AppStorage("sao2ZekkenCountMissMemory3") var zekkenCountMiss: Int = 0
     @AppStorage("sao2ZekkenCountHitMemory3") var zekkenCountHit: Int = 0
     @AppStorage("sao2ZekkenCountSumMemory3") var zekkenCountSum: Int = 0
+    @AppStorage("sao2DeathGunCountMissMemory3") var deathGunCountMiss: Int = 0
+    @AppStorage("sao2DeathGunCountHitMemory3") var deathGunCountHit: Int = 0
+    @AppStorage("sao2DeathGunCountSumMemory3") var deathGunCountSum: Int = 0
     @AppStorage("sao2CzGyakutenCountMissMemory3") var czGyakutenCountMiss: Int = 0
     @AppStorage("sao2CzGyakutenCountHitMemory3") var czGyakutenCountHit: Int = 0
     @AppStorage("sao2CzGyakutenCountSumMemory3") var czGyakutenCountSum: Int = 0

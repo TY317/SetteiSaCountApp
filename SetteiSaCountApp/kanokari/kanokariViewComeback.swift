@@ -50,7 +50,6 @@ struct kanokariViewComeback: View {
                     bigNumber: $kanokari.comebackYumekanoCountSum,
                     numberofDicimal: 0
                 )
-                .popoverTip(tipVer491KanokariComeback())
 
                 // 参考情報）引き戻し期待度
                 unitLinkButtonViewBuilder(sheetTitle: "引き戻し期待度") {
