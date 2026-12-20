@@ -44,7 +44,6 @@ struct mhrsbViewNormal: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .popoverTip(tipVer4100MhrsbRareBz())
 
                 // 確率横並び
                 HStack {

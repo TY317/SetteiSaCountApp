@@ -923,6 +923,9 @@ class commonVar: ObservableObject {
         // ver4.9.0 の移行処理から引き継ぎ
         machines.updateMachineIsUnlocked(id: "5095", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5061", isUnlocked: true)
+        // ver4.10.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5119", isUnlocked: true)
+        machines.updateMachineIsUnlocked(id: "5104", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -946,6 +949,24 @@ class commonVar: ObservableObject {
     // //////////////////////////////////////
     // バージョンごとの処理
     // //////////////////////////////////////
+    func ver4150FirstLaunch() {
+        // 比較対象となるバージョンを設定
+        let targetVersion: String = "4.15.0"
+
+        if firstLaunchAppVersion != nil {
+            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
+            if isVersionCompare(lastVersion, lessThan: targetVersion) {
+                print("\(targetVersion)未満からアップデートされました")
+                // ここに更新時のバッジ付与等を後で追記
+            }
+            else {
+                print("\(targetVersion)以上です")
+            }
+        } else {
+            print("初回起動です")
+        }
+    }
+
     func ver4140FirstLaunch() {
         // 比較対象となるバージョンを設定
         let targetVersion: String = "4.14.0"
@@ -1068,28 +1089,6 @@ class commonVar: ObservableObject {
                 // ゴジエヴァ2 初当りに月蝕変異の発生率を追加
                 machines.updateMachineBadgeStatus(id: "5119", newStatus: "update")
                 goeva2MenuFirstHitBadge = "update"
-            } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver4100FirstLaunch() {
-        let targetVersion: String = "4.10.0"
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5119", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5119", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5104", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5104", isUnlocked: false)
-                // モンハンSB 通常時にレア役からのBZ当選率を追加
-                machines.updateMachineBadgeStatus(id: "5095", newStatus: "update")
-                mhrsbMenuNormalBadge = "update"
             } else {
                 print("\(targetVersion)以上です")
             }
