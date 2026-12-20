@@ -1,0 +1,495 @@
+//
+//  basilisk4ViewNormal.swift
+//  SetteiSaCountApp
+//
+//  Created by 横田徹.
+//
+
+import SwiftUI
+
+struct basilisk4ViewNormal: View {
+    @EnvironmentObject var common: commonVar
+    @EnvironmentObject var bayes: Bayes
+    @EnvironmentObject var viewModel: InterstitialViewModel
+    @ObservedObject var basilisk4: Basilisk4
+    @State var isShowDestination: Bool = false
+    @State var isShowAlert: Bool = false
+    @FocusState var isFocused: Bool
+    @State private var orientation: UIDeviceOrientation = UIDevice.current.orientation
+    @State private var lastOrientation: UIDeviceOrientation = .portrait // 直前の向き
+    let scrollViewHeightPortrait = 250.0
+    let scrollViewHeightLandscape = 150.0
+    @State var scrollViewHeight = 250.0
+    let spaceHeightPortrait = 250.0
+    let spaceHeightLandscape = 0.0
+    @State var spaceHeight = 250.0
+    let lazyVGridCountPortrait: Int = 3
+    let lazyVGridCountLandscape: Int = 5
+    @State var lazyVGridCount: Int = 3
+
+    // レア役からのCZ・BT当選率
+    let rareRoleItems: [String] = ["強🍒", "巻物", "強ベル"]
+    @State var selectedRareRole: String = "強🍒"
+    let kyoCherryStateItems: [String] = ["通常", "高確A・B"]
+    @State var selectedKyoCherryState: String = "通常"
+    let kyoBellStateItems: [String] = ["通常", "高確A", "高確B"]
+    @State var selectedKyoBellState: String = "通常"
+
+    var body: some View {
+        List {
+            // ---- レア役からのCZ・BT当選率
+            Section {
+                // 確率結果（1段目：CZ当選率／2段目：BT直撃率）
+                VStack {
+                    Text("[CZ当選率]")
+                    HStack {
+                        unitResultRatioPercent2Line(
+                            title: "巻物",
+                            count: $basilisk4.makimonoCzCount,
+                            bigNumber: $basilisk4.makimonoCount,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                        )
+                        unitResultRatioPercent2Line(
+                            title: "強ベル",
+                            count: $basilisk4.kyoBellCzCountForCz,
+                            bigNumber: $basilisk4.kyoBellCountForCz,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                        )
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+                VStack {
+                    Text("[BT直撃率]")
+                    HStack {
+                        VStack(spacing: 3) {
+                            unitResultRatioPercent2Line(
+                                title: "強🍒",
+                                count: $basilisk4.kyoCherryBtCountNormal,
+                                bigNumber: $basilisk4.kyoCherryCountNormal,
+                                numberofDicimal: 0,
+                                spacerBool: false,
+                            )
+                            Text("通常時")
+                                .font(.caption)
+                                .foregroundStyle(Color.secondary)
+                        }
+                        VStack(spacing: 3) {
+                            unitResultRatioPercent2Line(
+                                title: "強ベル",
+                                count: $basilisk4.kyoBellBtCountNormal,
+                                bigNumber: $basilisk4.kyoBellCountNormal,
+                                numberofDicimal: 0,
+                                spacerBool: false,
+                            )
+                            Text("通常時")
+                                .font(.caption)
+                                .foregroundStyle(Color.secondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+
+                // 参考情報）レア役からのCZ・BT当選率
+                unitLinkButtonViewBuilder(sheetTitle: "レア役からのCZ・BT当選率") {
+                    Text("[巻物・強ベルからのCZ当選率]")
+                        .font(.headline)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "通常・高確A",
+                            percentList: basilisk4.ratioRareCz,
+                            numberofDicimal: 0,
+                        )
+                        unitTablePercent(
+                            columTitle: "高確B",
+                            percentList: basilisk4.ratioRareCzHighB,
+                            numberofDicimal: 0,
+                            lineList: [6],
+                        )
+                    }
+                    .padding(.bottom)
+                    Text("[強🍒・強ベルからのBT直撃率]")
+                        .font(.headline)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "通常",
+                            percentList: basilisk4.ratioRareBtNormal,
+                            numberofDicimal: 0,
+                        )
+                        unitTablePercent(
+                            columTitle: "高確A・B",
+                            percentList: basilisk4.ratioRareBtHigh,
+                            numberofDicimal: 0,
+                        )
+                    }
+                }
+
+                // カウント
+                DisclosureGroup {
+                    // 役の選択
+                    Picker("", selection: self.$selectedRareRole) {
+                        ForEach(self.rareRoleItems, id: \.self) { item in
+                            Text(item)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    // 状態の選択（巻物は無し）
+                    if self.selectedRareRole == self.rareRoleItems[0] {
+                        Picker("", selection: self.$selectedKyoCherryState) {
+                            ForEach(self.kyoCherryStateItems, id: \.self) { item in
+                                Text(item)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    } else if self.selectedRareRole == self.rareRoleItems[2] {
+                        Picker("", selection: self.$selectedKyoBellState) {
+                            ForEach(self.kyoBellStateItems, id: \.self) { item in
+                                Text(item)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    // 注意書き
+                    if self.selectedRareRole == self.rareRoleItems[1] {
+                        Text("※高確B中は設定差がないため、カウントから除外してください")
+                            .foregroundStyle(Color.secondary)
+                            .font(.footnote)
+                    } else if self.selectedRareRole == self.rareRoleItems[2] && self.selectedKyoBellState == self.kyoBellStateItems[2] {
+                        Text("※高確B中のCZ当選は設定差がないため、CZ当選率の計算には含みません")
+                            .foregroundStyle(Color.secondary)
+                            .font(.footnote)
+                    }
+
+                    // カウントボタン横並び
+                    HStack {
+                        // 成立
+                        if let count = self.rareBinding(kind: 0) {
+                            unitCountButtonWithoutRatioWithFunc(
+                                title: "\(self.selectedRareRole)成立",
+                                count: count,
+                                color: .personalSummerLightBlue,
+                                minusBool: $basilisk4.minusCheck) {
+                                }
+                        }
+                        // CZ当選
+                        if let count = self.rareBinding(kind: 1) {
+                            unitCountButtonWithoutRatioWithFunc(
+                                title: "CZ当選",
+                                count: count,
+                                color: .personalSummerLightGreen,
+                                minusBool: $basilisk4.minusCheck) {
+                                }
+                        }
+                        // BT直撃
+                        if let count = self.rareBinding(kind: 2) {
+                            unitCountButtonWithoutRatioWithFunc(
+                                title: "BT直撃",
+                                count: count,
+                                color: .personalSummerLightRed,
+                                minusBool: $basilisk4.minusCheck) {
+                                }
+                        }
+                    }
+                    // 役・状態の切替でボタンを作り直す
+                    .id(self.selectedRareRole + self.selectedRareState())
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            basilisk4View95Ci(
+                                basilisk4: basilisk4,
+                                selection: self.rare95CiTag(),
+                            )
+                        )
+                    )
+                    // Ci95viewは@Stateで初回の値を保持するので、選択が変わったら作り直す
+                    .id(self.rare95CiTag())
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("レア役からのCZ・BT当選率")
+            }
+
+            // ---- 小役
+            Section {
+                // メインリール
+                unitLinkButtonViewBuilder(sheetTitle: "レア役停止系（メインリール）") {
+                    basilisk4TableKoyakuPattern()
+                }
+                // 液晶リール
+                unitLinkButtonViewBuilder(sheetTitle: "レア役停止系（液晶リール）") {
+                    basilisk4TableKoyakuLcd()
+                }
+            } header: {
+                Text("小役")
+            }
+
+            // ---- 状態・モード
+            Section {
+                // 状態
+                unitLinkButtonViewBuilder(sheetTitle: "通常・高確A・高確Bについて") {
+                    basilisk4TableState()
+                }
+                // 開眼モード
+                unitLinkButtonViewBuilder(sheetTitle: "開眼モードについて") {
+                    basilisk4TableKaiganMode()
+                }
+            } header: {
+                Text("状態・モード")
+            }
+
+            unitClearScrollSectionBinding(spaceHeight: self.$spaceHeight)
+        }
+        // //// バッジのリセット
+        .resetBadgeOnAppear($common.basilisk4MenuNormalBadge)
+        // //// firebaseログ
+        .onAppear {
+            let screenClass = String(describing: Self.self)
+            logEventFirebaseScreen(
+                screenName: basilisk4.machineName,
+                screenClass: screenClass
+            )
+        }
+        .navigationTitle("通常時")
+        .navigationBarTitleDisplayMode(.inline)
+        // //// 画面の向き情報の取得部分
+        .applyOrientationHandling(
+            orientation: self.$orientation,
+            lastOrientation: self.$lastOrientation,
+            scrollViewHeight: self.$scrollViewHeight,
+            spaceHeight: self.$spaceHeight,
+            lazyVGridCount: self.$lazyVGridCount,
+            scrollViewHeightPortrait: self.scrollViewHeightPortrait,
+            scrollViewHeightLandscape: self.scrollViewHeightLandscape,
+            spaceHeightPortrait: self.spaceHeightPortrait,
+            spaceHeightLandscape: self.spaceHeightLandscape,
+            lazyVGridCountPortrait: self.lazyVGridCountPortrait,
+            lazyVGridCountLandscape: self.lazyVGridCountLandscape
+        )
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                // //// マイナスチェック
+                unitButtonMinusCheck(minusCheck: $basilisk4.minusCheck)
+            }
+            ToolbarItem(placement: .automatic) {
+                // /// リセット
+                unitButtonReset(isShowAlert: $isShowAlert, action: basilisk4.resetNormal)
+            }
+        }
+    }
+
+    // //// 選択中の役の状態（巻物は状態を分けない）
+    private func selectedRareState() -> String {
+        switch self.selectedRareRole {
+        case self.rareRoleItems[0]: return self.selectedKyoCherryState
+        case self.rareRoleItems[2]: return self.selectedKyoBellState
+        default: return ""
+        }
+    }
+
+    // //// 選択中の役・状態のカウント変数（kind 0:成立 1:CZ当選 2:BT直撃）。対象外は nil
+    private func rareBinding(kind: Int) -> Binding<Int>? {
+        switch (self.selectedRareRole, self.selectedRareState(), kind) {
+        case ("強🍒", "通常", 0): return $basilisk4.kyoCherryCountNormal
+        case ("強🍒", "通常", 2): return $basilisk4.kyoCherryBtCountNormal
+        case ("強🍒", "高確A・B", 0): return $basilisk4.kyoCherryCountHigh
+        case ("強🍒", "高確A・B", 2): return $basilisk4.kyoCherryBtCountHigh
+        case ("巻物", "", 0): return $basilisk4.makimonoCount
+        case ("巻物", "", 1): return $basilisk4.makimonoCzCount
+        case ("強ベル", "通常", 0): return $basilisk4.kyoBellCountNormal
+        case ("強ベル", "通常", 1): return $basilisk4.kyoBellCzCountNormal
+        case ("強ベル", "通常", 2): return $basilisk4.kyoBellBtCountNormal
+        case ("強ベル", "高確A", 0): return $basilisk4.kyoBellCountHighA
+        case ("強ベル", "高確A", 1): return $basilisk4.kyoBellCzCountHighA
+        case ("強ベル", "高確A", 2): return $basilisk4.kyoBellBtCountHighA
+        case ("強ベル", "高確B", 0): return $basilisk4.kyoBellCountHighB
+        case ("強ベル", "高確B", 1): return $basilisk4.kyoBellCzCountHighB
+        case ("強ベル", "高確B", 2): return $basilisk4.kyoBellBtCountHighB
+        default: return nil
+        }
+    }
+
+    // //// 選択中の役・状態の95Ciタグ（CZの設定差があればCZ、無ければBT直撃）
+    private func rare95CiTag() -> Int {
+        switch (self.selectedRareRole, self.selectedRareState()) {
+        case ("強🍒", "通常"): return 5
+        case ("強🍒", "高確A・B"): return 6
+        case ("巻物", _): return 3
+        case ("強ベル", "高確B"): return 8
+        case ("強ベル", _): return 4
+        default: return 3
+        }
+    }
+}
+
+
+// ///////////////////////
+// 参考情報）レア役停止系（液晶リール）
+// ///////////////////////
+struct basilisk4TableKoyakuLcd: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            unitTableString(
+                columTitle: "小役",
+                stringList: ["弱🍒", "強🍒", "チャンスベル", "強ベル", "巻物", "ﾁｬﾝｽ目", "同色リプレイ"],
+                maxWidth: 120,
+                lineList: [1,1,2,1,1,3,2],
+            )
+            unitTableString(
+                columTitle: "液晶リール",
+                stringList: [
+                    "🍒が1・2個停止",
+                    "🍒が3個停止",
+                    "ベル揃い＋赤ベル\n（炎のベル）1・2個",
+                    "赤ベル3個揃い",
+                    "メインリールで判別",
+                    "ベル・🍒非入賞\n＋メインリール\n中リール中段「滅」",
+                    "「伊」か「甲」だけの\nリプレイ揃い",
+                ],
+                maxWidth: 220,
+                lineList: [1,1,2,1,1,3,2],
+            )
+        }
+    }
+}
+
+
+// ///////////////////////
+// 参考情報）状態
+// ///////////////////////
+struct basilisk4TableState: View {
+    var body: some View {
+        VStack(spacing: 15) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("・CZ・BTの抽選に関わる3種類の状態がある")
+                Text("・高確Aは弱🍒、チャンスベル、強🍒、強ベルで移行を抽選")
+                Text("・高確Bはリプレイ、ハズレで移行を抽選。開眼モードが高いほど当選しやすい")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            // 状態ごとの特徴
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "状態",
+                    stringList: ["通常", "高確A", "高確B"],
+                    maxWidth: 70,
+                    lineList: [1,2,3],
+                )
+                unitTableString(
+                    columTitle: "特徴",
+                    stringList: [
+                        "基本の状態",
+                        "BT当選率アップ",
+                        "BT・CZ当選率アップ\nレア役以外でも\nCZを抽選",
+                    ],
+                    maxWidth: 190,
+                    lineList: [1,2,3],
+                )
+                unitTableString(
+                    columTitle: "継続G数",
+                    stringList: ["-", "15G以上", "5G以上"],
+                    maxWidth: 90,
+                    lineList: [1,2,3],
+                )
+            }
+
+            // 示唆
+            Text("[示唆]")
+                .font(.headline)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "ステージ・出目",
+                    stringList: ["甲賀卍谷", "伊賀鍔隠れ", "土岐峠", "弾正屋敷", "駿府城", "液晶リールの\n同色リプレイ"],
+                    maxWidth: 150,
+                    lineList: [1,1,1,2,1,2],
+                )
+                unitTableString(
+                    columTitle: "示唆",
+                    stringList: [
+                        "基本ステージ",
+                        "基本ステージ",
+                        "高確A示唆",
+                        "BT前兆示唆\n赤月ならチャンス",
+                        "本前兆の大チャンス",
+                        "高確B当選示唆",
+                    ],
+                    maxWidth: 200,
+                    lineList: [1,1,1,2,1,2],
+                )
+            }
+            Text("※土岐峠は前兆中に移行することもある")
+                .foregroundStyle(Color.secondary)
+                .font(.footnote)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+
+// ///////////////////////
+// 参考情報）開眼モード
+// ///////////////////////
+struct basilisk4TableKaiganMode: View {
+    var body: some View {
+        VStack(spacing: 15) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("・高確Bの抽選に関わるモードで、A〜Eの5種類")
+                Text("・高いモードほど、リプレイ・ハズレでの高確B当選に期待できる")
+                Text("・リプレイ、ﾁｬﾝｽ目で昇格を抽選。CZ・BT当選まで転落しない")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            // CZ・BT後のモード
+            Text("[CZ・BT後のモード]")
+                .font(.headline)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "状況",
+                    stringList: ["強ベル・巻物からの\nCZ終了", "その他のCZ・BT終了", "BT単発終了"],
+                    maxWidth: 200,
+                    lineList: [2,1,1],
+                )
+                unitTableString(
+                    columTitle: "モード",
+                    stringList: ["維持", "再セット", "50%でモードE"],
+                    maxWidth: 150,
+                    lineList: [2,1,1],
+                )
+            }
+
+            // 示唆
+            Text("[示唆]")
+                .font(.headline)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "液晶リールの出目",
+                    stringList: ["リプレイハサミ目\n（例：伊・甲・伊）"],
+                    maxWidth: 180,
+                    lineList: [2],
+                )
+                unitTableString(
+                    columTitle: "示唆",
+                    stringList: ["モードアップ・\n高モード示唆"],
+                    maxWidth: 170,
+                    lineList: [2],
+                )
+            }
+        }
+    }
+}
+
+#Preview {
+    basilisk4ViewNormal(
+        basilisk4: Basilisk4(),
+    )
+    .environmentObject(commonVar())
+    .environmentObject(Bayes())
+    .environmentObject(InterstitialViewModel())
+}

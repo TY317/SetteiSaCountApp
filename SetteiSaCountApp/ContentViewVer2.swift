@@ -79,7 +79,7 @@ struct ContentViewVer2: View {
     var body: some View {
         VStack(spacing: 0) {
             NavigationStack {
-                TipView(tipVer4140UpdateInfo())
+                TipView(tipVer4150UpdateInfo())
                 TabView(selection: $homeTab) {
                 // ホーム画面（1ページ目）
     //            NavigationStack {
@@ -558,6 +558,7 @@ struct ContentViewVer2: View {
 
     func getLinkView(for id: String) -> AnyView {
         switch id {
+        case "5100": return AnyView(basilisk4ViewTop())
         case "5147": return AnyView(assaultLilyViewTop())
         case "5109": return AnyView(zegapainViewTop())
         case "5127": return AnyView(banchoBandukeViewTop())

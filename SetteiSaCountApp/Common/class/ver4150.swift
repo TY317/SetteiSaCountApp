@@ -18,7 +18,7 @@ struct tipVer4150UpdateInfo: Tip {
 //        Text("機能追加！")
     }
     var message: Text? {
-        Text("")
+        Text("・バジリスクⅣ")
     }
     var image: Image? {
         Image(systemName: "star")

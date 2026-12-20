@@ -121,6 +121,7 @@ class commonVar: ObservableObject {
     // 新トップページ用
     // ----------
     let initMachine: [Machine] = [
+        Machine(id: "5100", name: "バジリスク4", fullName: "バジリスクⅣ", iconName: "basilisk4MachineIcon", btBadge: false, maker: "UNIVERSAL"),
         Machine(id: "5147", name: "アサルトリリィ", fullName: "アサルトリリィ", iconName: "assaultLilyMachineIcon", btBadge: false, maker: "Spiky"),
         Machine(id: "5109", name: "ゼーガペイン", fullName: "ゼーガペイン", iconName: "zegapainMachineIcon", btBadge: false, maker: "山佐"),
         Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
@@ -407,6 +408,11 @@ class commonVar: ObservableObject {
     @AppStorage("assaultLilyMenuBonusDuringBadge") var assaultLilyMenuBonusDuringBadge: String = "none"
     @AppStorage("assaultLilyMenuBonusScreenBadge") var assaultLilyMenuBonusScreenBadge: String = "none"
     @AppStorage("assaultLilyMenuEndingBadge") var assaultLilyMenuEndingBadge: String = "none"
+    // ---- バジリスクⅣ
+    @AppStorage("basilisk4MenuNormalBadge") var basilisk4MenuNormalBadge: String = "none"
+    @AppStorage("basilisk4MenuFirstHitBadge") var basilisk4MenuFirstHitBadge: String = "none"
+    @AppStorage("basilisk4MenuBayesBadge") var basilisk4MenuBayesBadge: String = "none"
+    @AppStorage("basilisk4MenuScreenBadge") var basilisk4MenuScreenBadge: String = "none"
     // ---- ゼーガペイン
     @AppStorage("zegapainMenuNormalBadge") var zegapainMenuNormalBadge: String = "none"
     @AppStorage("zegapainMenuFirstHitBadge") var zegapainMenuFirstHitBadge: String = "none"
@@ -957,7 +963,9 @@ class commonVar: ObservableObject {
             let lastVersion = lastLaunchAppVersion ?? "0.0.0"
             if isVersionCompare(lastVersion, lessThan: targetVersion) {
                 print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
+                // バジリスクⅣ
+                machines.updateMachineBadgeStatus(id: "5100", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5100", isUnlocked: false)
             }
             else {
                 print("\(targetVersion)以上です")
