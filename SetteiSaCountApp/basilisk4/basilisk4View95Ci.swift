@@ -50,13 +50,13 @@ struct basilisk4View95Ci: View {
             )
             .tag(2)
 
-            // 巻物からのCZ当選率
+            // CZ当選率（巻物＋強🔔）
             unitListSection95Ci(
-                grafTitle: "巻物からのCZ当選率",
+                grafTitle: "巻物・強🔔からのCZ当選率\n(通常・高確A)",
                 grafView: AnyView(
                     unitChart95CiPercent(
-                        currentCount: $basilisk4.makimonoCzCount,
-                        bigNumber: $basilisk4.makimonoCount,
+                        currentCount: $basilisk4.rareCzCount,
+                        bigNumber: $basilisk4.rareCountForCz,
                         setting1Percent: basilisk4.ratioRareCz[0],
                         setting2Percent: basilisk4.ratioRareCz[1],
                         setting3Percent: basilisk4.ratioRareCz[2],
@@ -68,95 +68,41 @@ struct basilisk4View95Ci: View {
             )
             .tag(3)
 
-            // 強ベルからのCZ当選率(通常・高確A)
+            // BT直撃率 通常（強🍒＋強🔔）
             unitListSection95Ci(
-                grafTitle: "強ベルからのCZ当選率\n(通常・高確A)",
+                grafTitle: "強🍒・強🔔からのBT直撃率\n(通常)",
                 grafView: AnyView(
                     unitChart95CiPercent(
-                        currentCount: $basilisk4.kyoBellCzCountForCz,
-                        bigNumber: $basilisk4.kyoBellCountForCz,
-                        setting1Percent: basilisk4.ratioRareCz[0],
-                        setting2Percent: basilisk4.ratioRareCz[1],
-                        setting3Percent: basilisk4.ratioRareCz[2],
-                        setting4Percent: basilisk4.ratioRareCz[3],
-                        setting5Percent: basilisk4.ratioRareCz[4],
-                        setting6Percent: basilisk4.ratioRareCz[5]
+                        currentCount: $basilisk4.rareBtCountNormal,
+                        bigNumber: $basilisk4.rareCountForBtNormal,
+                        setting1Percent: basilisk4.ratioRareBtNormal[0],
+                        setting2Percent: basilisk4.ratioRareBtNormal[1],
+                        setting3Percent: basilisk4.ratioRareBtNormal[2],
+                        setting4Percent: basilisk4.ratioRareBtNormal[3],
+                        setting5Percent: basilisk4.ratioRareBtNormal[4],
+                        setting6Percent: basilisk4.ratioRareBtNormal[5]
                     )
                 )
             )
             .tag(4)
 
-            // 強🍒からのBT直撃率(通常)
+            // BT直撃率 高確A・B（強🍒＋強🔔）
             unitListSection95Ci(
-                grafTitle: "強🍒からのBT直撃率\n(通常)",
+                grafTitle: "強🍒・強🔔からのBT直撃率\n(高確A・B)",
                 grafView: AnyView(
                     unitChart95CiPercent(
-                        currentCount: $basilisk4.kyoCherryBtCountNormal,
-                        bigNumber: $basilisk4.kyoCherryCountNormal,
-                        setting1Percent: basilisk4.ratioRareBtNormal[0],
-                        setting2Percent: basilisk4.ratioRareBtNormal[1],
-                        setting3Percent: basilisk4.ratioRareBtNormal[2],
-                        setting4Percent: basilisk4.ratioRareBtNormal[3],
-                        setting5Percent: basilisk4.ratioRareBtNormal[4],
-                        setting6Percent: basilisk4.ratioRareBtNormal[5]
+                        currentCount: $basilisk4.rareBtCountHigh,
+                        bigNumber: $basilisk4.rareCountForBtHigh,
+                        setting1Percent: basilisk4.ratioRareBtHigh[0],
+                        setting2Percent: basilisk4.ratioRareBtHigh[1],
+                        setting3Percent: basilisk4.ratioRareBtHigh[2],
+                        setting4Percent: basilisk4.ratioRareBtHigh[3],
+                        setting5Percent: basilisk4.ratioRareBtHigh[4],
+                        setting6Percent: basilisk4.ratioRareBtHigh[5]
                     )
                 )
             )
             .tag(5)
-
-            // 強🍒からのBT直撃率(高確A・B)
-            unitListSection95Ci(
-                grafTitle: "強🍒からのBT直撃率\n(高確A・B)",
-                grafView: AnyView(
-                    unitChart95CiPercent(
-                        currentCount: $basilisk4.kyoCherryBtCountHigh,
-                        bigNumber: $basilisk4.kyoCherryCountHigh,
-                        setting1Percent: basilisk4.ratioRareBtHigh[0],
-                        setting2Percent: basilisk4.ratioRareBtHigh[1],
-                        setting3Percent: basilisk4.ratioRareBtHigh[2],
-                        setting4Percent: basilisk4.ratioRareBtHigh[3],
-                        setting5Percent: basilisk4.ratioRareBtHigh[4],
-                        setting6Percent: basilisk4.ratioRareBtHigh[5]
-                    )
-                )
-            )
-            .tag(6)
-
-            // 強ベルからのBT直撃率(通常)
-            unitListSection95Ci(
-                grafTitle: "強ベルからのBT直撃率\n(通常)",
-                grafView: AnyView(
-                    unitChart95CiPercent(
-                        currentCount: $basilisk4.kyoBellBtCountNormal,
-                        bigNumber: $basilisk4.kyoBellCountNormal,
-                        setting1Percent: basilisk4.ratioRareBtNormal[0],
-                        setting2Percent: basilisk4.ratioRareBtNormal[1],
-                        setting3Percent: basilisk4.ratioRareBtNormal[2],
-                        setting4Percent: basilisk4.ratioRareBtNormal[3],
-                        setting5Percent: basilisk4.ratioRareBtNormal[4],
-                        setting6Percent: basilisk4.ratioRareBtNormal[5]
-                    )
-                )
-            )
-            .tag(7)
-
-            // 強ベルからのBT直撃率(高確A・B)
-            unitListSection95Ci(
-                grafTitle: "強ベルからのBT直撃率\n(高確A・B)",
-                grafView: AnyView(
-                    unitChart95CiPercent(
-                        currentCount: $basilisk4.kyoBellBtCountHigh,
-                        bigNumber: $basilisk4.kyoBellCountHigh,
-                        setting1Percent: basilisk4.ratioRareBtHigh[0],
-                        setting2Percent: basilisk4.ratioRareBtHigh[1],
-                        setting3Percent: basilisk4.ratioRareBtHigh[2],
-                        setting4Percent: basilisk4.ratioRareBtHigh[3],
-                        setting5Percent: basilisk4.ratioRareBtHigh[4],
-                        setting6Percent: basilisk4.ratioRareBtHigh[5]
-                    )
-                )
-            )
-            .tag(8)
         }
         // //// firebaseログ
         .onAppear {

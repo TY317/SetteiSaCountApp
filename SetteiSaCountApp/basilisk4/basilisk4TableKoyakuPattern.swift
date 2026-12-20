@@ -32,9 +32,9 @@ struct basilisk4TableKoyakuPattern: View {
                         lower: unitReelDefault()
                     ),
                 )
-                // 強ベル
+                // 強🔔
                 unitReelPattern(
-                    titleText: "強ベル",
+                    titleText: "強🔔",
                     leftReel: unitReelAny(),
                     centerReel: unitReelAny(),
                     rightReel: unitReelColumn(
@@ -46,107 +46,129 @@ struct basilisk4TableKoyakuPattern: View {
             }
 
             // //// 2段目
-            HStack(spacing: 15) {
-                // 強🍒①
-                unitReelPattern(
-                    titleText: "強🍒①",
-                    leftReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(xmarkBool: true),
-                        lower: unitReelDefault()
-                    ),
-                    centerReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                    rightReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                )
-                // 強🍒②
-                unitReelPattern(
-                    titleText: "強🍒②",
-                    leftReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                    centerReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                    rightReel: unitReelColumn(
-                        upper: unitReelBasilisk4Metsu(),
-                        middle: unitReelDefault(),
-                        lower: unitReelDefault()
-                    ),
-                )
+            VStack(spacing: 7) {
+                unitReelLongTitle(titleText: "強🍒")
+                HStack(spacing: 15) {
+                    // 強🍒①
+                    unitReelPattern(
+                        leftReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(xmarkBool: true),
+                            lower: unitReelDefault()
+                        ),
+                        centerReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                        rightReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                    // 強🍒②
+                    unitReelPattern(
+                        leftReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                        centerReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                        rightReel: unitReelColumn(
+                            upper: unitReelBasilisk4Metsu(),
+                            middle: unitReelDefault(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                }
             }
 
             // //// 3段目
             HStack(spacing: 15) {
                 // 巻物
-                unitReelPattern(
-                    titleText: "巻物",
-                    leftReel: unitReelAny(),
-                    centerReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(xmarkBool: true),
-                        lower: unitReelDefault()
-                    ),
-                    rightReel: unitReelColumn(
-                        upper: unitReelBasilisk4Metsu(),
-                        middle: unitReelDefault(),
-                        lower: unitReelDefault()
-                    ),
-                )
-                unitReelSpacer()
+                VStack {
+                    unitReelPattern(
+                        titleText: "巻物",
+                        leftReel: unitReelAny(),
+                        centerReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(xmarkBool: true),
+                            lower: unitReelDefault()
+                        ),
+                        rightReel: unitReelColumn(
+                            upper: unitReelBasilisk4Metsu(),
+                            middle: unitReelDefault(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                    Text("※弱🍒の停止形を除く")
+                        .foregroundStyle(Color.clear)
+                        .font(.footnote)
+                }
+                // 青🍒
+                VStack {
+                    unitReelPattern(
+                        titleText: "青🍒",
+                        leftReel: unitReelHazure(),
+                        centerReel: unitReelHazure(),
+                        rightReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                    Text("※弱🍒の停止形を除く")
+                        .foregroundStyle(Color.secondary)
+                        .font(.footnote)
+                }
             }
 
             // //// 4段目
-            HStack(spacing: 15) {
-                // ﾁｬﾝｽ目①
-                unitReelPattern(
-                    titleText: "ﾁｬﾝｽ目①",
-                    leftReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Un(),
-                        lower: unitReelDefault()
-                    ),
-                    centerReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                    rightReel: unitReelColumn(
-                        upper: unitReelBasilisk4Metsu(),
-                        middle: unitReelDefault(),
-                        lower: unitReelDefault()
-                    ),
-                )
-                // ﾁｬﾝｽ目②
-                unitReelPattern(
-                    titleText: "ﾁｬﾝｽ目②",
-                    leftReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Un(),
-                        lower: unitReelDefault()
-                    ),
-                    centerReel: unitReelColumn(
-                        upper: unitReelDefault(),
-                        middle: unitReelBasilisk4Metsu(),
-                        lower: unitReelDefault()
-                    ),
-                    rightReel: unitReelColumn(
-                        upper: unitReelBasilisk4Un(),
-                        middle: unitReelDefault(),
-                        lower: unitReelDefault()
-                    ),
-                )
+            VStack(spacing: 7) {
+                unitReelLongTitle(titleText: "チャンス目")
+                HStack(spacing: 15) {
+                    // ﾁｬﾝｽ目①
+                    unitReelPattern(
+                        leftReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Un(),
+                            lower: unitReelDefault()
+                        ),
+                        centerReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                        rightReel: unitReelColumn(
+                            upper: unitReelBasilisk4Metsu(),
+                            middle: unitReelDefault(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                    // ﾁｬﾝｽ目②
+                    unitReelPattern(
+                        leftReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Un(),
+                            lower: unitReelDefault()
+                        ),
+                        centerReel: unitReelColumn(
+                            upper: unitReelDefault(),
+                            middle: unitReelBasilisk4Metsu(),
+                            lower: unitReelDefault()
+                        ),
+                        rightReel: unitReelColumn(
+                            upper: unitReelBasilisk4Un(),
+                            middle: unitReelDefault(),
+                            lower: unitReelDefault()
+                        ),
+                    )
+                }
             }
         }
     }

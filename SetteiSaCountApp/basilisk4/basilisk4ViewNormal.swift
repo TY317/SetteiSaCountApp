@@ -28,7 +28,7 @@ struct basilisk4ViewNormal: View {
     @State var lazyVGridCount: Int = 3
 
     // レア役からのCZ・BT当選率
-    let rareRoleItems: [String] = ["強🍒", "巻物", "強ベル"]
+    let rareRoleItems: [String] = ["強🍒", "巻物", "強🔔"]
     @State var selectedRareRole: String = "強🍒"
     let kyoCherryStateItems: [String] = ["通常", "高確A・B"]
     @State var selectedKyoCherryState: String = "通常"
@@ -39,61 +39,53 @@ struct basilisk4ViewNormal: View {
         List {
             // ---- レア役からのCZ・BT当選率
             Section {
-                // 確率結果（1段目：CZ当選率／2段目：BT直撃率）
-                VStack {
-                    Text("[CZ当選率]")
-                    HStack {
+                // 確率結果（同じ確率の役は合算。CZ：巻物＋強🔔／BT：強🍒＋強🔔）
+                HStack {
+                    VStack(spacing: 3) {
                         unitResultRatioPercent2Line(
-                            title: "巻物",
-                            count: $basilisk4.makimonoCzCount,
-                            bigNumber: $basilisk4.makimonoCount,
+                            title: "巻物・強🔔→CZ",
+                            count: $basilisk4.rareCzCount,
+                            bigNumber: $basilisk4.rareCountForCz,
                             numberofDicimal: 0,
                             spacerBool: false,
+                            titelFont: .subheadline,
                         )
-                        unitResultRatioPercent2Line(
-                            title: "強ベル",
-                            count: $basilisk4.kyoBellCzCountForCz,
-                            bigNumber: $basilisk4.kyoBellCountForCz,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
+                        Text("通常・高確A")
+                            .font(.caption)
+                            .foregroundStyle(Color.secondary)
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-                VStack {
-                    Text("[BT直撃率]")
-                    HStack {
-                        VStack(spacing: 3) {
-                            unitResultRatioPercent2Line(
-                                title: "強🍒",
-                                count: $basilisk4.kyoCherryBtCountNormal,
-                                bigNumber: $basilisk4.kyoCherryCountNormal,
-                                numberofDicimal: 0,
-                                spacerBool: false,
-                            )
-                            Text("通常時")
-                                .font(.caption)
-                                .foregroundStyle(Color.secondary)
-                        }
-                        VStack(spacing: 3) {
-                            unitResultRatioPercent2Line(
-                                title: "強ベル",
-                                count: $basilisk4.kyoBellBtCountNormal,
-                                bigNumber: $basilisk4.kyoBellCountNormal,
-                                numberofDicimal: 0,
-                                spacerBool: false,
-                            )
-                            Text("通常時")
-                                .font(.caption)
-                                .foregroundStyle(Color.secondary)
-                        }
+                    VStack(spacing: 3) {
+                        unitResultRatioPercent2Line(
+                            title: "強🍒・強🔔→BT",
+                            count: $basilisk4.rareBtCountNormal,
+                            bigNumber: $basilisk4.rareCountForBtNormal,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                            titelFont: .subheadline,
+                        )
+                        Text("通常")
+                            .font(.caption)
+                            .foregroundStyle(Color.secondary)
+                    }
+                    VStack(spacing: 3) {
+                        unitResultRatioPercent2Line(
+                            title: "強🍒・強🔔→BT",
+                            count: $basilisk4.rareBtCountHigh,
+                            bigNumber: $basilisk4.rareCountForBtHigh,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                            titelFont: .subheadline,
+                        )
+                        Text("高確A・B")
+                            .font(.caption)
+                            .foregroundStyle(Color.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
 
                 // 参考情報）レア役からのCZ・BT当選率
                 unitLinkButtonViewBuilder(sheetTitle: "レア役からのCZ・BT当選率") {
-                    Text("[巻物・強ベルからのCZ当選率]")
+                    Text("[巻物・強🔔からのCZ当選率]")
                         .font(.headline)
                     HStack(spacing: 0) {
                         unitTableSettingIndex()
@@ -110,7 +102,7 @@ struct basilisk4ViewNormal: View {
                         )
                     }
                     .padding(.bottom)
-                    Text("[強🍒・強ベルからのBT直撃率]")
+                    Text("[強🍒・強🔔からのBT直撃率]")
                         .font(.headline)
                     HStack(spacing: 0) {
                         unitTableSettingIndex()
@@ -303,27 +295,25 @@ struct basilisk4ViewNormal: View {
         case ("強🍒", "高確A・B", 2): return $basilisk4.kyoCherryBtCountHigh
         case ("巻物", "", 0): return $basilisk4.makimonoCount
         case ("巻物", "", 1): return $basilisk4.makimonoCzCount
-        case ("強ベル", "通常", 0): return $basilisk4.kyoBellCountNormal
-        case ("強ベル", "通常", 1): return $basilisk4.kyoBellCzCountNormal
-        case ("強ベル", "通常", 2): return $basilisk4.kyoBellBtCountNormal
-        case ("強ベル", "高確A", 0): return $basilisk4.kyoBellCountHighA
-        case ("強ベル", "高確A", 1): return $basilisk4.kyoBellCzCountHighA
-        case ("強ベル", "高確A", 2): return $basilisk4.kyoBellBtCountHighA
-        case ("強ベル", "高確B", 0): return $basilisk4.kyoBellCountHighB
-        case ("強ベル", "高確B", 1): return $basilisk4.kyoBellCzCountHighB
-        case ("強ベル", "高確B", 2): return $basilisk4.kyoBellBtCountHighB
+        case ("強🔔", "通常", 0): return $basilisk4.kyoBellCountNormal
+        case ("強🔔", "通常", 1): return $basilisk4.kyoBellCzCountNormal
+        case ("強🔔", "通常", 2): return $basilisk4.kyoBellBtCountNormal
+        case ("強🔔", "高確A", 0): return $basilisk4.kyoBellCountHighA
+        case ("強🔔", "高確A", 1): return $basilisk4.kyoBellCzCountHighA
+        case ("強🔔", "高確A", 2): return $basilisk4.kyoBellBtCountHighA
+        case ("強🔔", "高確B", 0): return $basilisk4.kyoBellCountHighB
+        case ("強🔔", "高確B", 1): return $basilisk4.kyoBellCzCountHighB
+        case ("強🔔", "高確B", 2): return $basilisk4.kyoBellBtCountHighB
         default: return nil
         }
     }
 
-    // //// 選択中の役・状態の95Ciタグ（CZの設定差があればCZ、無ければBT直撃）
+    // //// 選択中の役・状態の95Ciタグ（3:CZ当選率 4:BT直撃率 通常 5:BT直撃率 高確A・B）
     private func rare95CiTag() -> Int {
         switch (self.selectedRareRole, self.selectedRareState()) {
-        case ("強🍒", "通常"): return 5
-        case ("強🍒", "高確A・B"): return 6
-        case ("巻物", _): return 3
-        case ("強ベル", "高確B"): return 8
-        case ("強ベル", _): return 4
+        case ("強🍒", "通常"): return 4
+        case ("強🍒", "高確A・B"): return 5
+        case ("強🔔", "高確B"): return 5
         default: return 3
         }
     }
@@ -338,7 +328,7 @@ struct basilisk4TableKoyakuLcd: View {
         HStack(spacing: 0) {
             unitTableString(
                 columTitle: "小役",
-                stringList: ["弱🍒", "強🍒", "チャンスベル", "強ベル", "巻物", "ﾁｬﾝｽ目", "同色リプレイ"],
+                stringList: ["弱🍒", "強🍒", "チャンス🔔", "強🔔", "巻物", "ﾁｬﾝｽ目", "同色リプレイ"],
                 maxWidth: 120,
                 lineList: [1,1,2,1,1,3,2],
             )
@@ -347,10 +337,10 @@ struct basilisk4TableKoyakuLcd: View {
                 stringList: [
                     "🍒が1・2個停止",
                     "🍒が3個停止",
-                    "ベル揃い＋赤ベル\n（炎のベル）1・2個",
-                    "赤ベル3個揃い",
-                    "メインリールで判別",
-                    "ベル・🍒非入賞\n＋メインリール\n中リール中段「滅」",
+                    "🔔揃い＋赤🔔\n（炎の🔔）1・2個",
+                    "赤🔔3個揃い",
+                    "巻物揃い",
+                    "🔔・🍒非入賞\n＋メインリール\n中リール中段「滅」",
                     "「伊」か「甲」だけの\nリプレイ揃い",
                 ],
                 maxWidth: 220,
@@ -367,9 +357,9 @@ struct basilisk4TableKoyakuLcd: View {
 struct basilisk4TableState: View {
     var body: some View {
         VStack(spacing: 15) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("・CZ・BTの抽選に関わる3種類の状態がある")
-                Text("・高確Aは弱🍒、チャンスベル、強🍒、強ベルで移行を抽選")
+            VStack(alignment: .leading) {
+                Text("・CZ・BTの抽選に関わる3種類の状態")
+                Text("・高確Aは弱🍒、チャンス🔔、強🍒、強🔔で移行を抽選")
                 Text("・高確Bはリプレイ、ハズレで移行を抽選。開眼モードが高いほど当選しやすい")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -439,20 +429,20 @@ struct basilisk4TableState: View {
 struct basilisk4TableKaiganMode: View {
     var body: some View {
         VStack(spacing: 15) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("・高確Bの抽選に関わるモードで、A〜Eの5種類")
-                Text("・高いモードほど、リプレイ・ハズレでの高確B当選に期待できる")
-                Text("・リプレイ、ﾁｬﾝｽ目で昇格を抽選。CZ・BT当選まで転落しない")
+            VStack(alignment: .leading) {
+                Text("・高確Bの抽選に関わるモードで、A〜Eの5種類。高モードほど高確B当選が優遇")
+                Text("・CZ,BT終了後に書庫モードをセットし、通常時のリプレイ,チャンス目で昇格抽選")
+                Text("・CZ・BT当選まで転落しない")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             // CZ・BT後のモード
-            Text("[CZ・BT後のモード]")
+            Text("[CZ・BT後のモード移行]")
                 .font(.headline)
             HStack(spacing: 0) {
                 unitTableString(
                     columTitle: "状況",
-                    stringList: ["強ベル・巻物からの\nCZ終了", "その他のCZ・BT終了", "BT単発終了"],
+                    stringList: ["強🔔・巻物からの\nCZ終了", "その他のCZ・BT終了", "BT単発終了"],
                     maxWidth: 200,
                     lineList: [2,1,1],
                 )

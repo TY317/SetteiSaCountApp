@@ -28,7 +28,7 @@ class Basilisk4: ObservableObject {
     // 巻物（高確B中は数えない）
     @AppStorage("basilisk4MakimonoCount") var makimonoCount: Int = 0
     @AppStorage("basilisk4MakimonoCzCount") var makimonoCzCount: Int = 0
-    // 強ベル
+    // 強🔔
     @AppStorage("basilisk4KyoBellCountNormal") var kyoBellCountNormal: Int = 0
     @AppStorage("basilisk4KyoBellCzCountNormal") var kyoBellCzCountNormal: Int = 0
     @AppStorage("basilisk4KyoBellBtCountNormal") var kyoBellBtCountNormal: Int = 0
@@ -38,21 +38,32 @@ class Basilisk4: ObservableObject {
     @AppStorage("basilisk4KyoBellCountHighB") var kyoBellCountHighB: Int = 0
     @AppStorage("basilisk4KyoBellCzCountHighB") var kyoBellCzCountHighB: Int = 0
     @AppStorage("basilisk4KyoBellBtCountHighB") var kyoBellBtCountHighB: Int = 0
-    // 強ベルの確率算出用（CZは通常＋高確A、BTの高確は高確A＋B）
-    var kyoBellCountForCz: Int {
-        get { kyoBellCountNormal + kyoBellCountHighA }
+    // 確率算出用（同じ確率の役・状態を合算する。高確B中のCZは設定差がないので含めない）
+    // CZ当選率：巻物＋強🔔（通常・高確A）
+    var rareCountForCz: Int {
+        get { makimonoCount + kyoBellCountNormal + kyoBellCountHighA }
         set { }
     }
-    var kyoBellCzCountForCz: Int {
-        get { kyoBellCzCountNormal + kyoBellCzCountHighA }
+    var rareCzCount: Int {
+        get { makimonoCzCount + kyoBellCzCountNormal + kyoBellCzCountHighA }
         set { }
     }
-    var kyoBellCountHigh: Int {
-        get { kyoBellCountHighA + kyoBellCountHighB }
+    // BT直撃率（通常）：強チェリー＋強🔔
+    var rareCountForBtNormal: Int {
+        get { kyoCherryCountNormal + kyoBellCountNormal }
         set { }
     }
-    var kyoBellBtCountHigh: Int {
-        get { kyoBellBtCountHighA + kyoBellBtCountHighB }
+    var rareBtCountNormal: Int {
+        get { kyoCherryBtCountNormal + kyoBellBtCountNormal }
+        set { }
+    }
+    // BT直撃率（高確A・B）：強チェリー＋強🔔
+    var rareCountForBtHigh: Int {
+        get { kyoCherryCountHigh + kyoBellCountHighA + kyoBellCountHighB }
+        set { }
+    }
+    var rareBtCountHigh: Int {
+        get { kyoCherryBtCountHigh + kyoBellBtCountHighA + kyoBellBtCountHighB }
         set { }
     }
 
