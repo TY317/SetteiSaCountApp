@@ -558,6 +558,7 @@ struct ContentViewVer2: View {
 
     func getLinkView(for id: String) -> AnyView {
         switch id {
+        case "5131": return AnyView(blueReflectionViewTop())
         case "5100": return AnyView(basilisk4ViewTop())
         case "5147": return AnyView(assaultLilyViewTop())
         case "5109": return AnyView(zegapainViewTop())
