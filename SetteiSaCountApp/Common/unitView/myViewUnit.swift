@@ -2646,13 +2646,25 @@ struct unitListSection95Ci: View {
     @State var titleFont: Font = .title
     @State var grafView: AnyView
     @Environment(\.requestReview) var requestReview
+    // タイトル欄の高さ（.title2 の2行分）。スワイプしてもグラフの位置が変わらないよう全ページ共通で固定
+    // 端末の文字サイズ設定に合わせて高さも変わる
+    @ScaledMetric(relativeTo: .title2) private var titleHeight: CGFloat = 58
     
     var body: some View {
         List {
             Section {
                 self.grafView
             } header: {
-                unitLabelMachineTopTitle(machineName: self.grafTitle, titleFont: self.titleFont)
+                // 2行・固定の高さに収まらないタイトルは自動で縮小（.title の2行は .title2 くらいになる）
+                Text(self.grafTitle)
+                    .font(self.titleFont)
+                    .fontWeight(.bold)
+                    .foregroundStyle(Color.primary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.5)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: self.titleHeight)
             }
             .onDisappear {
                 // //// レビューリクエストの実行（条件判定は共通関数）
