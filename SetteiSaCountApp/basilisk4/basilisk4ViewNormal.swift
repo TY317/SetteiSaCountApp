@@ -226,7 +226,7 @@ struct basilisk4ViewNormal: View {
             // ---- 状態・モード
             Section {
                 // 状態
-                unitLinkButtonViewBuilder(sheetTitle: "通常・高確A・高確Bについて") {
+                unitLinkButtonViewBuilder(sheetTitle: "通常時の状態について") {
                     basilisk4TableState()
                 }
                 // 開眼モード
@@ -378,7 +378,7 @@ struct basilisk4TableState: View {
             VStack(alignment: .leading) {
                 Text("・CZ・BTの抽選に関わる3種類の状態")
                 Text("・高確Aは弱🍒、チャンス🔔、強🍒、強🔔で移行を抽選")
-                Text("・高確Bはリプレイ、ハズレで移行を抽選。開眼モードが高いほど当選しやすい")
+                Text("・高確Bはリプレイ、ハズレで移行を抽選。開眼モードが高いほど移行しやすい")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -411,31 +411,32 @@ struct basilisk4TableState: View {
             // 示唆
             Text("[示唆]")
                 .font(.headline)
-            HStack(spacing: 0) {
-                unitTableString(
-                    columTitle: "ステージ・出目",
-                    stringList: ["甲賀卍谷", "伊賀鍔隠れ", "土岐峠", "弾正屋敷", "駿府城", "液晶リールの\n同色リプレイ"],
-                    maxWidth: 150,
-                    lineList: [1,1,1,2,1,2],
-                )
-                unitTableString(
-                    columTitle: "示唆",
-                    stringList: [
-                        "基本ステージ",
-                        "基本ステージ",
-                        "高確A示唆",
-                        "BT前兆示唆\n赤月ならチャンス",
-                        "本前兆の大チャンス",
-                        "高確B当選示唆",
-                    ],
-                    maxWidth: 200,
-                    lineList: [1,1,1,2,1,2],
-                )
+            VStack(alignment: .leading) {
+                HStack(spacing: 0) {
+                    unitTableString(
+                        columTitle: "ステージ・出目",
+                        stringList: ["甲賀卍谷", "伊賀鍔隠れ", "土岐峠", "弾正屋敷", "駿府城", "液晶リールの\n同色リプレイ"],
+                        maxWidth: 150,
+                        lineList: [1,1,1,2,1,2],
+                    )
+                    unitTableString(
+                        columTitle: "示唆",
+                        stringList: [
+                            "基本ステージ",
+                            "基本ステージ",
+                            "高確A示唆",
+                            "BT前兆示唆\n赤月ならチャンス",
+                            "本前兆の大チャンス",
+                            "高確B当選示唆",
+                        ],
+                        maxWidth: 200,
+                        lineList: [1,1,1,2,1,2],
+                    )
+                }
+                Text("※土岐峠は前兆中に移行することもある")
+                    .foregroundStyle(Color.secondary)
+                    .font(.caption)
             }
-            Text("※土岐峠は前兆中に移行することもある")
-                .foregroundStyle(Color.secondary)
-                .font(.footnote)
-                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
