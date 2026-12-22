@@ -93,7 +93,7 @@ struct basilisk4ViewFirstHit: View {
                                 title: "初当り登録",
                                 textBody1: "・CZ、BTに当選するごとに、ゲーム数と種類・契機を登録してください",
                                 textBody2: "・CZからBTに当選した時は、CZとBTをそれぞれ登録してください",
-                                textBody3: "・CZでもゲーム数が0に戻る前提で、全てのゲーム数を足して通常ゲーム数を算出します",
+                                textBody3: "・CZではゲーム数がリセットされないため、CZ後の当選はデータカウンターのゲーム数をそのまま入力してください",
                                 textBody4: "・BT終了後32G以内の当選は引き戻し（連チャン継続）となるため、登録しないでください",
                             )
                         }
@@ -113,9 +113,9 @@ struct basilisk4ViewFirstHit: View {
                                 let isCz = categoryArray[viewIndex] == basilisk4.categoryList[0]
                                 let kind = kindArray.indices.contains(viewIndex) ? kindArray[viewIndex] : "-"
                                 HStack {
-                                    // ゲーム数
+                                    // ゲーム数（CZはリセットされないため括弧付き）
                                     if gameArray.indices.contains(viewIndex) {
-                                        Text("\(gameArray[viewIndex])")
+                                        Text(isCz ? "(\(gameArray[viewIndex]))" : "\(gameArray[viewIndex])")
                                             .lineLimit(1)
                                             .frame(maxWidth: .infinity)
                                     }
@@ -130,7 +130,13 @@ struct basilisk4ViewFirstHit: View {
                                 }
                                 // CZの行はグレー
                                 .foregroundStyle(isCz ? Color.secondary : Color.primary)
-                                Divider()
+                                // BT区間は赤線で区切る（1つ古い履歴がBTなら、その間に赤線）
+                                if viewIndex > 0 && categoryArray[viewIndex - 1] == basilisk4.categoryList[1] {
+                                    Divider()
+                                        .overlay(Color.red)
+                                } else {
+                                    Divider()
+                                }
                             }
                         }
                         // //// 配列のデータ数が0なら履歴なしを表示

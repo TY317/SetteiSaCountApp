@@ -158,8 +158,12 @@ class Basilisk4: ObservableObject {
         addRemoveCommon()
     }
     func addRemoveCommon() {
-        // 通常ゲーム数：CZでもゲーム数が0に戻る前提で、全ての登録を足し合わせる
-        playGameSum = decodeIntArray(from: gameArrayData).reduce(0, +)
+        // 通常ゲーム数：CZではゲーム数がリセットされない
+        playGameSum = arraySumGameNotResetWordOne(
+            gameArrayData: gameArrayData,
+            bonusArrayData: categoryArrayData,
+            notResetWord: categoryList[0]
+        )
         let categoryArray = decodeStringArray(from: categoryArrayData)
         firstHitCountCz = categoryArray.filter { $0 == categoryList[0] }.count
         firstHitCountBt = categoryArray.filter { $0 == categoryList[1] }.count
