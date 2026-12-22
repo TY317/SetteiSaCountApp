@@ -153,8 +153,45 @@ struct basilisk4ViewFirstHit: View {
                         column4: "契機"
                     )
                 }
+
+                // ---- 集計結果
+                Section {
+                    // 通常ゲーム数
+                    HStack {
+                        Text("通常ゲーム数")
+                        Spacer()
+                        Text("\(basilisk4.playGameSum)    G")
+                            .foregroundStyle(Color.secondary)
+                    }
+
+                    // 確率横並び
+                    HStack {
+                        // CZ
+                        unitResultRatioDenomination2Line(
+                            title: "CZ",
+                            count: $basilisk4.activeFirstHitCountCz,
+                            bigNumber: $basilisk4.activeNormalGame,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                        )
+                        // BT
+                        unitResultRatioDenomination2Line(
+                            title: "BT",
+                            count: $basilisk4.activeFirstHitCountBt,
+                            bigNumber: $basilisk4.activeNormalGame,
+                            numberofDicimal: 0,
+                            spacerBool: false,
+                        )
+                    }
+                    .frame(maxWidth: .infinity, alignment: .center)
+
+                    // 参考情報・グラフ・設定期待値
+                    self.firstHitLinks
+                } header: {
+                    Text("集計結果")
+                }
             }
-            // カウント入力
+            // カウント入力（確率はボタン上に出るので集計結果セクションは無し）
             else {
                 Section {
                     // ゲーム数入力
@@ -186,82 +223,12 @@ struct basilisk4ViewFirstHit: View {
                             minusBool: $basilisk4.minusCheck
                         )
                     }
+
+                    // 参考情報・グラフ・設定期待値
+                    self.firstHitLinks
                 } header: {
                     Text("カウント")
                 }
-            }
-
-            // ---- 集計結果
-            Section {
-                // 通常ゲーム数（履歴入力のみ）
-                if basilisk4.isHistoryInputMode {
-                    HStack {
-                        Text("通常ゲーム数")
-                        Spacer()
-                        Text("\(basilisk4.playGameSum)    G")
-                            .foregroundStyle(Color.secondary)
-                    }
-                }
-
-                // 確率横並び
-                HStack {
-                    // CZ
-                    unitResultRatioDenomination2Line(
-                        title: "CZ",
-                        count: $basilisk4.activeFirstHitCountCz,
-                        bigNumber: $basilisk4.activeNormalGame,
-                        numberofDicimal: 0,
-                        spacerBool: false,
-                    )
-                    // BT
-                    unitResultRatioDenomination2Line(
-                        title: "BT",
-                        count: $basilisk4.activeFirstHitCountBt,
-                        bigNumber: $basilisk4.activeNormalGame,
-                        numberofDicimal: 0,
-                        spacerBool: false,
-                    )
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-
-                // 参考情報）初当り確率
-                unitLinkButtonViewBuilder(sheetTitle: "初当り確率") {
-                    Text("・CZは開眼チャレンジと破幻チャレンジの合算")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.bottom)
-                    HStack(spacing: 0) {
-                        unitTableSettingIndex()
-                        unitTableDenominate(
-                            columTitle: "CZ",
-                            denominateList: basilisk4.ratioFirstHitCz,
-                            numberofDicimal: 0,
-                        )
-                        unitTableDenominate(
-                            columTitle: "BT",
-                            denominateList: basilisk4.ratioFirstHitBt,
-                            numberofDicimal: 0,
-                        )
-                    }
-                }
-
-                // //// 95%信頼区間グラフへのリンク
-                unitNaviLink95Ci(
-                    Ci95view: AnyView(
-                        basilisk4View95Ci(
-                            basilisk4: basilisk4,
-                            selection: 1,
-                        )
-                    )
-                )
-
-                // //// 設定期待値へのリンク
-                unitNaviLinkBayes {
-                    basilisk4ViewBayes(
-                        basilisk4: basilisk4,
-                    )
-                }
-            } header: {
-                Text("集計結果")
             }
 
             // ---- CZ失敗時のボイス
@@ -323,6 +290,47 @@ struct basilisk4ViewFirstHit: View {
                     })
                 }
             }
+        }
+    }
+
+    // //// 参考情報・95%信頼区間グラフ・設定期待値へのリンク（履歴入力とカウント入力で共通）
+    @ViewBuilder
+    private var firstHitLinks: some View {
+        // 参考情報）初当り確率
+        unitLinkButtonViewBuilder(sheetTitle: "初当り確率") {
+            Text("・CZは開眼チャレンジと破幻チャレンジの合算")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom)
+            HStack(spacing: 0) {
+                unitTableSettingIndex()
+                unitTableDenominate(
+                    columTitle: "CZ",
+                    denominateList: basilisk4.ratioFirstHitCz,
+                    numberofDicimal: 0,
+                )
+                unitTableDenominate(
+                    columTitle: "BT",
+                    denominateList: basilisk4.ratioFirstHitBt,
+                    numberofDicimal: 0,
+                )
+            }
+        }
+
+        // //// 95%信頼区間グラフへのリンク
+        unitNaviLink95Ci(
+            Ci95view: AnyView(
+                basilisk4View95Ci(
+                    basilisk4: basilisk4,
+                    selection: 1,
+                )
+            )
+        )
+
+        // //// 設定期待値へのリンク
+        unitNaviLinkBayes {
+            basilisk4ViewBayes(
+                basilisk4: basilisk4,
+            )
         }
     }
 }

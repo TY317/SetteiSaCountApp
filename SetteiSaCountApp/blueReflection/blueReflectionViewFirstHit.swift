@@ -207,7 +207,7 @@ struct blueReflectionViewFirstHit: View {
                     Text("集計結果")
                 }
             }
-            // カウント入力
+            // カウント入力（確率はボタン上に出るので集計結果セクションは無し）
             else {
                 Section {
                     // ゲーム数入力
@@ -226,19 +226,6 @@ struct blueReflectionViewFirstHit: View {
                         bigNumber: $blueReflection.manualNormalGame,
                         numberofDicimal: 0,
                         minusBool: $blueReflection.minusCheck
-                    )
-                } header: {
-                    Text("カウント")
-                }
-
-                // ---- 集計結果
-                Section {
-                    // AT初当り確率
-                    unitResultRatioDenomination2Line(
-                        title: "AT初当り",
-                        count: $blueReflection.activeFirstHitCountAt,
-                        bigNumber: $blueReflection.activeNormalGame,
-                        numberofDicimal: 0,
                     )
 
                     // 参考情報）初当り確率
@@ -263,7 +250,7 @@ struct blueReflectionViewFirstHit: View {
                         )
                     }
                 } header: {
-                    Text("集計結果")
+                    Text("カウント")
                 }
             }
 

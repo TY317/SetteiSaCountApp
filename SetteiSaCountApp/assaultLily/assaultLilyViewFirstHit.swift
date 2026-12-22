@@ -275,7 +275,7 @@ struct assaultLilyViewFirstHit: View {
                     Text("集計結果")
                 }
             }
-            // カウント入力
+            // カウント入力（確率はボタン上に出るので集計結果セクションは無し）
             else {
                 Section {
                     // ゲーム数入力
@@ -316,40 +316,7 @@ struct assaultLilyViewFirstHit: View {
                             minusBool: $assaultLily.minusCheck
                         )
                     }
-                } header: {
-                    Text("カウント")
-                }
 
-                // ---- 集計結果
-                Section {
-                    // 確率横並び
-                    HStack {
-                        // CZ
-                        unitResultRatioDenomination2Line(
-                            title: "CZ",
-                            count: $assaultLily.activeFirstHitCountCz,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                        // ボーナス
-                        unitResultRatioDenomination2Line(
-                            title: "ボーナス",
-                            count: $assaultLily.activeFirstHitCountBonus,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                        // AT
-                        unitResultRatioDenomination2Line(
-                            title: "AT",
-                            count: $assaultLily.activeFirstHitCountAt,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                    }
-                    .frame(maxWidth: .infinity, alignment: .center)
                     // ボーナス＋AT合算
                     unitResultRatioDenomination2Line(
                         title: "ボーナス＋AT合算",
@@ -408,7 +375,7 @@ struct assaultLilyViewFirstHit: View {
                         )
                     }
                 } header: {
-                    Text("集計結果")
+                    Text("カウント")
                 }
             }
 
