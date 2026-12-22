@@ -35,6 +35,7 @@ struct blueReflectionView95Ci: View {
             // 引き戻し区間のココロトープ移行率\n(リプレイ)
             unitListSection95Ci(
                 grafTitle: "引き戻し区間のココロトープ移行率\n(リプレイ)",
+                titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.kokoroReplayCountHit,
@@ -53,6 +54,7 @@ struct blueReflectionView95Ci: View {
             // 引き戻し区間のココロトープ移行率\n(スイカ)
             unitListSection95Ci(
                 grafTitle: "引き戻し区間のココロトープ移行率\n(スイカ)",
+                titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.kokoroSuikaCountHit,

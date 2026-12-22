@@ -53,6 +53,7 @@ struct basilisk4View95Ci: View {
             // CZ当選率（巻物＋強🔔）
             unitListSection95Ci(
                 grafTitle: "巻物・強🔔からのCZ当選率\n(通常・高確A)",
+                titleFont: .title3,
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $basilisk4.rareCzCount,
@@ -71,6 +72,7 @@ struct basilisk4View95Ci: View {
             // BT直撃率 通常（強🍒＋強🔔）
             unitListSection95Ci(
                 grafTitle: "強🍒・強🔔からのBT直撃率\n(通常)",
+                titleFont: .title3,
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $basilisk4.rareBtCountNormal,
@@ -89,6 +91,7 @@ struct basilisk4View95Ci: View {
             // BT直撃率 高確A・B（強🍒＋強🔔）
             unitListSection95Ci(
                 grafTitle: "強🍒・強🔔からのBT直撃率\n(高確A・B)",
+                titleFont: .title3,
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $basilisk4.rareBtCountHigh,

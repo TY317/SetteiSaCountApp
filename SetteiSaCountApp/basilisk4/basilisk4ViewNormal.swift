@@ -28,8 +28,8 @@ struct basilisk4ViewNormal: View {
     @State var lazyVGridCount: Int = 3
 
     // レア役からのCZ・BT当選率
-    let rareRoleItems: [String] = ["強🍒", "巻物", "強🔔"]
-    @State var selectedRareRole: String = "強🍒"
+    let rareRoleItems: [String] = ["巻物", "強🍒", "強🔔"]
+    @State var selectedRareRole: String = "巻物"
     let kyoCherryStateItems: [String] = ["通常", "高確A・B"]
     @State var selectedKyoCherryState: String = "通常"
     let kyoBellStateItems: [String] = ["通常", "高確A", "高確B"]
@@ -130,7 +130,7 @@ struct basilisk4ViewNormal: View {
                     .pickerStyle(.segmented)
 
                     // 状態の選択（巻物は無し）
-                    if self.selectedRareRole == self.rareRoleItems[0] {
+                    if self.selectedRareRole == self.rareRoleItems[1] {
                         Picker("", selection: self.$selectedKyoCherryState) {
                             ForEach(self.kyoCherryStateItems, id: \.self) { item in
                                 Text(item)
@@ -147,7 +147,7 @@ struct basilisk4ViewNormal: View {
                     }
 
                     // 注意書き
-                    if self.selectedRareRole == self.rareRoleItems[1] {
+                    if self.selectedRareRole == self.rareRoleItems[0] {
                         Text("※高確B中は設定差がないため、カウントから除外してください")
                             .foregroundStyle(Color.secondary)
                             .font(.footnote)
@@ -164,7 +164,7 @@ struct basilisk4ViewNormal: View {
                             unitCountButtonWithoutRatioWithFunc(
                                 title: "\(self.selectedRareRole)成立",
                                 count: count,
-                                color: .personalSummerLightBlue,
+                                color: self.rareButtonColor(kind: 0),
                                 minusBool: $basilisk4.minusCheck) {
                                 }
                         }
@@ -173,7 +173,7 @@ struct basilisk4ViewNormal: View {
                             unitCountButtonWithoutRatioWithFunc(
                                 title: "CZ当選",
                                 count: count,
-                                color: .personalSummerLightGreen,
+                                color: self.rareButtonColor(kind: 1),
                                 minusBool: $basilisk4.minusCheck) {
                                 }
                         }
@@ -182,7 +182,7 @@ struct basilisk4ViewNormal: View {
                             unitCountButtonWithoutRatioWithFunc(
                                 title: "BT直撃",
                                 count: count,
-                                color: .personalSummerLightRed,
+                                color: self.rareButtonColor(kind: 2),
                                 minusBool: $basilisk4.minusCheck) {
                                 }
                         }
@@ -280,7 +280,7 @@ struct basilisk4ViewNormal: View {
     // //// 選択中の役の状態（巻物は状態を分けない）
     private func selectedRareState() -> String {
         switch self.selectedRareRole {
-        case self.rareRoleItems[0]: return self.selectedKyoCherryState
+        case self.rareRoleItems[1]: return self.selectedKyoCherryState
         case self.rareRoleItems[2]: return self.selectedKyoBellState
         default: return ""
         }
@@ -305,6 +305,24 @@ struct basilisk4ViewNormal: View {
         case ("強🔔", "高確B", 1): return $basilisk4.kyoBellCzCountHighB
         case ("強🔔", "高確B", 2): return $basilisk4.kyoBellBtCountHighB
         default: return nil
+        }
+    }
+
+    // //// ボタンの色（kind 0:成立 1:CZ当選 2:BT直撃）
+    // 成立は役ごとに色の系統を変え、状態の切替で 淡色→ソリッド→別のソリッド と変える
+    private func rareButtonColor(kind: Int) -> Color {
+        let stateIndex: Int
+        switch self.selectedRareState() {
+        case "高確A・B", "高確A": stateIndex = 1
+        case "高確B": stateIndex = 2
+        default: stateIndex = 0
+        }
+        switch (kind, self.selectedRareRole) {
+        case (0, "巻物"): return .personalSummerLightGreen
+        case (0, "強🍒"): return [.personalSummerLightRed, .red, .red][stateIndex]
+        case (0, _): return [.personalSpringLightYellow, .yellow, .orange][stateIndex]
+        case (1, _): return [.personalSummerLightBlue, .blue, .cyan][stateIndex]
+        default: return [.personalSummerLightPurple, .purple, .pink][stateIndex]
         }
     }
 
