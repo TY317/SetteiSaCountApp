@@ -56,7 +56,7 @@ struct blueReflectionViewScreen: View {
         "設定3 以上濃厚",
         "設定4 以上濃厚",
         "設定5 以上濃厚",
-        "設定6濃厚",
+        "設定6 濃厚",
     ]
     let flashColorList: [Color] = [
         .gray,
