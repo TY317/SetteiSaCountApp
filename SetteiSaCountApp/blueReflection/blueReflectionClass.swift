@@ -111,8 +111,8 @@ class BlueReflection: ObservableObject {
     let ratioReplayDirect: [Double] = [29393.1,22363.2,17024.0,13778.6,9315.3,8003.8]
     // 選択肢
     let categoryList: [String] = ["CZ", "AT"]
-    let czTriggerList: [String] = ["規定G数", "変身チャレンジ", "リールロック", "天井", "その他"]
-    let atTriggerList: [String] = ["CZ", "変身チャレンジ", "リプレイ直撃", "リールロック", "引き戻し", "その他"]
+    let czTriggerList: [String] = ["規定G数", "変身チャレンジ", "天井", "その他"]
+    let atTriggerList: [String] = ["CZ", "変身チャレンジ", "リプレイ直撃", "引き戻し", "その他"]
     // 選択結果
     @AppStorage("blueReflectionSelectedCategory") var selectedCategory: String = "CZ"
     @AppStorage("blueReflectionInputGame") var inputGame: Int = 0
