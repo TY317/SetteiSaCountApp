@@ -866,16 +866,31 @@ struct unitLabelMachineTopTitle: View {
     @State var titleFont: Font = .title
     
     var body: some View {
-        HStack {
-            Spacer()
-            Text(self.machineName)
-                .font(self.titleFont)
-                .fontWeight(.bold)
-//                .foregroundColor(.primary)
-                .foregroundStyle(Color.primary)
-                .multilineTextAlignment(.center)
-            Spacer()
+        Group {
+            // 改行入りの文言はそのまま表示
+            if self.machineName.contains("\n") {
+                self.titleText(font: self.titleFont)
+            }
+            // 1行に収まる最大の文字サイズを選ぶ。最小でも収まらない長い名称は元のサイズで折り返す
+            else {
+                ViewThatFits(in: .horizontal) {
+                    self.titleText(font: self.titleFont).lineLimit(1)
+                    self.titleText(font: .title2).lineLimit(1)
+                    self.titleText(font: .title3).lineLimit(1)
+                    self.titleText(font: .headline).lineLimit(1)
+                    self.titleText(font: self.titleFont)
+                }
+            }
         }
+        .frame(maxWidth: .infinity)
+    }
+    
+    private func titleText(font: Font) -> some View {
+        Text(self.machineName)
+            .font(font)
+            .fontWeight(.bold)
+            .foregroundStyle(Color.primary)
+            .multilineTextAlignment(.center)
     }
 }
 
