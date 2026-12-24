@@ -57,12 +57,12 @@ struct blueReflectionViewBayes: View {
                         textBody1: "・確定系のみ反映させます"
                     )
                 }
-                // スイカからの変身チャレンジ当選率
-                unitToggleWithQuestion(enable: self.$suikaHenshinEnable, title: "スイカからの変身チャレンジ当選率")
+                // 🍉からの変身チャレンジ当選率
+                unitToggleWithQuestion(enable: self.$suikaHenshinEnable, title: "🍉からの変身チャレンジ当選率")
                 // ココロトープ移行率（リプレイ）
                 unitToggleWithQuestion(enable: self.$kokoroReplayEnable, title: "ココロトープ移行率（リプレイ）")
-                // ココロトープ移行率（スイカ）
-                unitToggleWithQuestion(enable: self.$kokoroSuikaEnable, title: "ココロトープ移行率（スイカ）")
+                // ココロトープ移行率（🍉）
+                unitToggleWithQuestion(enable: self.$kokoroSuikaEnable, title: "ココロトープ移行率（🍉）")
                 // AT引き戻し
                 unitToggleWithQuestion(enable: self.$hikimodoshiEnable, title: "AT引き戻し")
                 // AT初当り確率
@@ -165,7 +165,7 @@ struct blueReflectionViewBayes: View {
             )
         }
 
-        // スイカからの変身チャレンジ当選率
+        // 🍉からの変身チャレンジ当選率
         var logPostSuikaHenshin: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.suikaHenshinEnable {
             logPostSuikaHenshin = logPostPercentBino(
@@ -185,7 +185,7 @@ struct blueReflectionViewBayes: View {
             )
         }
 
-        // ココロトープ移行率（スイカ）
+        // ココロトープ移行率（🍉）
         var logPostKokoroSuika: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.kokoroSuikaEnable {
             logPostKokoroSuika = logPostPercentBino(

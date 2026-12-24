@@ -20,9 +20,9 @@ struct blueReflectionTableKoyakuPattern: View {
             .font(.footnote)
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            // //// スイカ
+            // //// 🍉
             VStack(spacing: 7) {
-                unitReelLongTitle(titleText: "スイカ")
+                unitReelLongTitle(titleText: "🍉")
                 HStack(spacing: 15) {
                     // 右下がり
                     unitReelPattern(
@@ -67,7 +67,7 @@ struct blueReflectionTableKoyakuPattern: View {
             VStack(spacing: 7) {
                 unitReelLongTitle(titleText: "チャンス目")
                 VStack(spacing: 15) {
-                    // スイカの山型・V字
+                    // 🍉の山型・V字
                     HStack(spacing: 15) {
                         unitReelPattern(
                             leftReel: unitReelColumn(

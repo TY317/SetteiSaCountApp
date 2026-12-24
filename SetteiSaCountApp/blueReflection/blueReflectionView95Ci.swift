@@ -14,9 +14,9 @@ struct blueReflectionView95Ci: View {
 
     var body: some View {
         TabView(selection: self.$selection) {
-            // スイカからの変身チャレンジ当選率
+            // 🍉からの変身チャレンジ当選率
             unitListSection95Ci(
-                grafTitle: "スイカからの変身チャレンジ当選率",
+                grafTitle: "🍉からの変身チャレンジ当選率",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.suikaHenshinCountHit,
@@ -51,9 +51,9 @@ struct blueReflectionView95Ci: View {
             )
             .tag(2)
 
-            // 引き戻し区間のココロトープ移行率\n(スイカ)
+            // 引き戻し区間のココロトープ移行率\n(🍉)
             unitListSection95Ci(
-                grafTitle: "引き戻し区間のココロトープ移行率\n(スイカ)",
+                grafTitle: "引き戻し区間のココロトープ移行率\n(🍉)",
                 titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(

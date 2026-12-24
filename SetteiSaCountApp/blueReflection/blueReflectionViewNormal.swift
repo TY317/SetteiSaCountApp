@@ -49,7 +49,7 @@ struct blueReflectionViewNormal: View {
     ]
 
     // 引き戻し区間のココロトープ移行率
-    let kokoroRoleList: [String] = ["リプレイ", "スイカ"]
+    let kokoroRoleList: [String] = ["リプレイ", "🍉"]
     @State var selectedKokoroRole: String = "リプレイ"
 
     var body: some View {
@@ -59,10 +59,8 @@ struct blueReflectionViewNormal: View {
                 // 参考情報）フリスペ!メッセージ
                 unitLinkButtonViewBuilder(sheetTitle: "フリスペ!メッセージ") {
                     VStack(alignment: .leading) {
-                        Text("・リプレイでメーターが貯まり、MAX（10pt）でメッセージを1件獲得")
                         Text("・リフレクションチャンス失敗時やリフレクションチャージ終了後に開封")
-                        Text("・実機のメニューで見られるのは前回分のみ。打-WIN LITEなら全履歴を確認できる")
-                        Text("・設定6を示唆する「極」はメッセージには出現しない")
+                        Text("・打-WIN LITEで全履歴を確認可能")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom)
@@ -165,27 +163,27 @@ struct blueReflectionViewNormal: View {
                 Text("フリスペ!メッセージ")
             }
 
-            // ---- スイカからの変身チャレンジ当選率
+            // ---- 🍉からの変身チャレンジ当選率
             Section {
                 unitResultRatioPercent2Line(
-                    title: "変身チャレンジ当選率",
+                    title: "🍉→変身チャレンジ",
                     count: $blueReflection.suikaHenshinCountHit,
                     bigNumber: $blueReflection.suikaHenshinCountSum,
                     numberofDicimal: 1
                 )
 
-                // 参考情報）スイカからの変身チャレンジ当選率
-                unitLinkButtonViewBuilder(sheetTitle: "スイカからの変身チャレンジ当選率") {
+                // 参考情報）🍉からの変身チャレンジ当選率
+                unitLinkButtonViewBuilder(sheetTitle: "🍉からの変身チャレンジ当選率") {
                     VStack(alignment: .leading) {
-                        Text("・通常滞在時のスイカで変身チャレンジの当選率に設定差あり")
-                        Text("・高確中（ナイトプールなど）は全設定共通で19.9%のため、カウントから除外してください")
+                        Text("・通常滞在時の🍉で変身チャレンジの当選率に設定差あり")
+                        Text("・高確中（ナイトプールなど）は全設定共通で19.9%")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom)
                     HStack(spacing: 0) {
                         unitTableSettingIndex()
                         unitTablePercent(
-                            columTitle: "当選率",
+                            columTitle: "🍉→変身チャレンジ",
                             percentList: blueReflection.ratioSuikaHenshin,
                             numberofDicimal: 1,
                         )
@@ -194,13 +192,13 @@ struct blueReflectionViewNormal: View {
 
                 // カウント
                 DisclosureGroup {
-                    Text("※高確中（ナイトプールなど）のスイカはカウントから除外してください")
-                        .foregroundStyle(Color.secondary)
-                        .font(.footnote)
+                    unitLabelCautionText {
+                        Text("高確中（ナイトプールなど）の🍉はカウント除外")
+                    }
                     // カウントボタン横並び
                     HStack {
                         unitCountButtonWithoutRatioWithFunc(
-                            title: "スイカ",
+                            title: "🍉成立",
                             count: $blueReflection.suikaHenshinCountSum,
                             color: .personalSummerLightGreen,
                             minusBool: $blueReflection.minusCheck) {
@@ -234,7 +232,7 @@ struct blueReflectionViewNormal: View {
                         .foregroundStyle(Color.blue)
                 }
             } header: {
-                Text("スイカからの変身チャレンジ当選率")
+                Text("🍉からの変身チャレンジ当選率")
             }
 
             // ---- 引き戻し区間のココロトープ移行率
@@ -248,7 +246,7 @@ struct blueReflectionViewNormal: View {
                         spacerBool: false,
                     )
                     unitResultRatioPercent2Line(
-                        title: "スイカ",
+                        title: "🍉",
                         count: $blueReflection.kokoroSuikaCountHit,
                         bigNumber: $blueReflection.kokoroSuikaCountSum,
                         numberofDicimal: 1,
@@ -260,7 +258,7 @@ struct blueReflectionViewNormal: View {
                 // 参考情報）引き戻し区間のココロトープ移行率
                 unitLinkButtonViewBuilder(sheetTitle: "引き戻し区間のココロトープ移行率") {
                     VStack(alignment: .leading) {
-                        Text("・AT終了後60G間の引き戻し区間で、リプレイ・スイカ成立時のココロトープ（前兆）移行率に設定差あり")
+                        Text("・AT終了後60G間の引き戻し区間で、リプレイ・🍉成立時のココロトープ（前兆）移行率に設定差あり")
                         Text("・チャンス目は移行濃厚")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -273,7 +271,7 @@ struct blueReflectionViewNormal: View {
                             numberofDicimal: 1,
                         )
                         unitTablePercent(
-                            columTitle: "スイカ",
+                            columTitle: "🍉",
                             percentList: blueReflection.ratioKokoroSuika,
                             numberofDicimal: 1,
                         )
@@ -311,7 +309,7 @@ struct blueReflectionViewNormal: View {
                     } else {
                         HStack {
                             unitCountButtonWithoutRatioWithFunc(
-                                title: "スイカ",
+                                title: "🍉",
                                 count: $blueReflection.kokoroSuikaCountSum,
                                 color: .personalSummerLightGreen,
                                 minusBool: $blueReflection.minusCheck) {

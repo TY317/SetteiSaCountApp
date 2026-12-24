@@ -40,8 +40,8 @@ class BlueReflection: ObservableObject {
         )
     }
 
-    // スイカからの変身チャレンジ当選率（通常滞在時のみ）
-    // CountSum＝スイカ成立回数、CountHit＝変身チャレンジ当選回数
+    // 🍉からの変身チャレンジ当選率（通常滞在時のみ）
+    // CountSum＝🍉成立回数、CountHit＝変身チャレンジ当選回数
     let ratioSuikaHenshin: [Double] = [0.8,1.2,1.2,1.6,1.6,2.0]
     @AppStorage("blueReflectionSuikaHenshinCountHit") var suikaHenshinCountHit: Int = 0
     @AppStorage("blueReflectionSuikaHenshinCountSum") var suikaHenshinCountSum: Int = 0
