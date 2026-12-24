@@ -52,7 +52,7 @@ struct worldDaiStarView95Ci: View {
 
             // 引き戻しゾーン移行率
             unitListSection95Ci(
-                grafTitle: "引き戻しゾーン移行率",
+                grafTitle: "引き戻しゾーン移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $worldDaiStar.comeBackCountHit,

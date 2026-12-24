@@ -35,7 +35,7 @@ struct juoView95Ci: View {
 
             // チェリー成立時のSC高確移行率
             unitListSection95Ci(
-                grafTitle: "チェリー成立時\nSC高確移行率",
+                grafTitle: "チェリー成立時\nSC高確移行回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -55,7 +55,7 @@ struct juoView95Ci: View {
 
             // レアリプレイ成立時のSC高確移行率
             unitListSection95Ci(
-                grafTitle: "レアリプレイ成立時\nSC高確移行率",
+                grafTitle: "レアリプレイ成立時\nSC高確移行回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(

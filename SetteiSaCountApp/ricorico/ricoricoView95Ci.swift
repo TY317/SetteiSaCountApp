@@ -106,7 +106,7 @@ struct ricoricoView95Ci: View {
 
             // 400G到達時のCZ当選率
             unitListSection95Ci(
-                grafTitle: "400G到達時のCZ当選率",
+                grafTitle: "400G到達時のCZ当選回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $ricorico.cz400GCountHit,
@@ -178,7 +178,7 @@ struct ricoricoView95Ci: View {
 
             // 弱リコリス目の変換高確移行率
             unitListSection95Ci(
-                grafTitle: "弱リコリス目の変換高確移行率",
+                grafTitle: "弱リコリス目の変換高確移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $ricorico.jakuRicoHenkanCount,

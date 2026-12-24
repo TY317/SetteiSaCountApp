@@ -14,9 +14,9 @@ struct blueReflectionView95Ci: View {
 
     var body: some View {
         TabView(selection: self.$selection) {
-            // 🍉からの変身チャレンジ当選率
+            // 🍉からの変身チャレンジ当選回数
             unitListSection95Ci(
-                grafTitle: "🍉からの変身チャレンジ当選率",
+                grafTitle: "🍉からの変身チャレンジ当選回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.suikaHenshinCountHit,
@@ -32,9 +32,9 @@ struct blueReflectionView95Ci: View {
             )
             .tag(1)
 
-            // 引き戻し区間のココロトープ移行率\n(リプレイ)
+            // 引き戻し区間のココロトープ移行回数\n(リプレイ)
             unitListSection95Ci(
-                grafTitle: "引き戻し区間のココロトープ移行率\n(リプレイ)",
+                grafTitle: "引き戻し区間のココロトープ移行回数\n(リプレイ)",
                 titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -51,9 +51,9 @@ struct blueReflectionView95Ci: View {
             )
             .tag(2)
 
-            // 引き戻し区間のココロトープ移行率\n(🍉)
+            // 引き戻し区間のココロトープ移行回数\n(🍉)
             unitListSection95Ci(
-                grafTitle: "引き戻し区間のココロトープ移行率\n(🍉)",
+                grafTitle: "引き戻し区間のココロトープ移行回数\n(🍉)",
                 titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -70,9 +70,9 @@ struct blueReflectionView95Ci: View {
             )
             .tag(3)
 
-            // AT引き戻し率
+            // AT引き戻し回数
             unitListSection95Ci(
-                grafTitle: "AT引き戻し率",
+                grafTitle: "AT引き戻し回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.hikimodoshiCountHit,
@@ -88,9 +88,9 @@ struct blueReflectionView95Ci: View {
             )
             .tag(4)
 
-            // AT駆け抜け時の天国当選率
+            // AT駆け抜け時の天国当選回数
             unitListSection95Ci(
-                grafTitle: "AT駆け抜け時の天国当選率",
+                grafTitle: "AT駆け抜け時の天国当選回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $blueReflection.kakenukeCountHit,

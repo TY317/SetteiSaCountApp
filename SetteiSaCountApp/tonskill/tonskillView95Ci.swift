@@ -52,7 +52,7 @@ struct tonskillView95Ci: View {
 
             // 333G 女神の舞移行率
             unitListSection95Ci(
-                grafTitle: "333G 女神の舞移行率",
+                grafTitle: "333G 女神の舞移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $tonskill.megami333GCountHit,

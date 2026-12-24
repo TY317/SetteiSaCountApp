@@ -52,7 +52,7 @@ struct ggoView95Ci: View {
 
             // 天国選択率
             unitListSection95Ci(
-                grafTitle: "天国選択率",
+                grafTitle: "天国選択回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $ggo.modeHeavenCountHit,

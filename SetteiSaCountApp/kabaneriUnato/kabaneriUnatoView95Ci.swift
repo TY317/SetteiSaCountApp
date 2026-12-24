@@ -125,7 +125,7 @@ struct kabaneriUnatoView95Ci: View {
             
             // 成功時の裏突入率
             unitListSection95Ci(
-                grafTitle: "成功時の裏突入率",
+                grafTitle: "成功時の裏突入回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $kabaneriUnato.highAtCountHit,

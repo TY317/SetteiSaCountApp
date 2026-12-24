@@ -258,7 +258,7 @@ struct kokakukidotaiView95Ci: View {
 
             // 上位裏AT突入率
             unitListSection95Ci(
-                grafTitle: "上位裏AT突入率",
+                grafTitle: "上位裏AT突入回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $kokakukidotai.highAtCountHit,

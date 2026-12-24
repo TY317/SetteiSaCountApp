@@ -52,7 +52,7 @@ struct streetFighter6View95Ci: View {
 
             // ベル・リプレイでの成功率
             unitListSection95Ci(
-                grafTitle: "コンティニュー\nベル・リプレイ成功率",
+                grafTitle: "コンティニュー\nベル・リプレイ成功回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(

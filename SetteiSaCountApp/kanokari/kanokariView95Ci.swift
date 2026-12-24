@@ -142,7 +142,7 @@ struct kanokariView95Ci: View {
 
             // ななかりDREAM当選率（非ユメカノ）
             unitListSection95Ci(
-                grafTitle: "ななかりDREAM当選率（非ユメカノ）",
+                grafTitle: "ななかりDREAM当選回数（非ユメカノ）",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $kanokari.dreamNormalCountHit,
@@ -160,7 +160,7 @@ struct kanokariView95Ci: View {
 
             // ななかりDREAM当選率（ユメカノ）
             unitListSection95Ci(
-                grafTitle: "ななかりDREAM当選率（ユメカノ）",
+                grafTitle: "ななかりDREAM当選回数（ユメカノ）",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $kanokari.dreamYumekanoCountHit,

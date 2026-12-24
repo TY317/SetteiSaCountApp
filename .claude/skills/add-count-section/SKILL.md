@@ -15,7 +15,7 @@ description: 既存ページに判別要素のカウントセクションを1つ
 
 - **prefix** と **対象ページ**（`SetteiSaCountApp/<prefix>/<prefix>View<Page>.swift`）。既存セクションを読んで**挿入位置を確認**する。
 - **要素名 `<Element>`**（PascalCase。例 `CzRangeki` / `KyoCherryHit`）→ 変数名は `ratio<Element>` / `<element>Count*`。
-- **セクション名**（日本語。ヘッダー・参考情報シートのタイトル・95Ci のグラフ名に使う。例「乱撃突入率」）。
+- **セクション名**（日本語。ヘッダー・参考情報シートのタイトルに使う。例「乱撃突入率」。95Ci のグラフ名は「乱撃突入回数」のように回数で書く → 手順4）。
 - **カウント方式**（→ 手順2・3で分岐）：
 
   | 方式 | 内容 | 変数 | 結果表示 | 95Ciグラフ |
@@ -229,7 +229,7 @@ description: 既存ページに判別要素のカウントセクションを1つ
 
             // <セクション名>
             unitListSection95Ci(
-                grafTitle: "<セクション名>",
+                grafTitle: "<回数タイトル>",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $<prefix>.<element>CountHit,
@@ -242,6 +242,8 @@ description: 既存ページに判別要素のカウントセクションを1つ
             )
             .tag(<TAG>)
 ```
+
+**`<回数タイトル>` は「〇〇回数」で書く（「率」「確率」は使わない）。** グラフの縦軸は回数なので、セクション名が「〇〇率」でもそのまま流用しない。例：`変身チャレンジ当選率` → `変身チャレンジ当選回数`、`乱撃突入率` → `乱撃突入回数`、`強チャンス目B確率` → `強チャンス目B回数`。
 
 方式C は `unitChart95CiDenominate` ＋ `setting1Denominate:` 系、分母はゲーム数変数。
 
