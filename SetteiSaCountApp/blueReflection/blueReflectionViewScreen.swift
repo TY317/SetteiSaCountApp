@@ -50,12 +50,12 @@ struct blueReflectionViewScreen: View {
     ]
     let lowerBeltTextList: [String] = [
         "デフォルト",
-        "高設定示唆（弱）",
-        "高設定示唆（強）",
-        "設定2以上濃厚",
-        "設定3以上濃厚",
-        "設定4以上濃厚",
-        "設定5以上濃厚",
+        "高設定示唆 弱",
+        "高設定示唆 強",
+        "設定2 以上濃厚",
+        "設定3 以上濃厚",
+        "設定4 以上濃厚",
+        "設定5 以上濃厚",
         "設定6濃厚",
     ]
     let flashColorList: [Color] = [

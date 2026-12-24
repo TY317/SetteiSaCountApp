@@ -11,15 +11,6 @@ import SwiftUI
 struct blueReflectionTableKoyakuPattern: View {
     var body: some View {
         VStack(spacing: 20) {
-            VStack(alignment: .leading) {
-                Text("・チェリーは非搭載")
-                Text("・レア役の払い出しはすべてリプレイ")
-                Text("・BREAK!目は中押しナビ発生時のみ有効")
-            }
-            .foregroundStyle(Color.secondary)
-            .font(.footnote)
-            .frame(maxWidth: .infinity, alignment: .leading)
-
             // //// 🍉
             VStack(spacing: 7) {
                 unitReelLongTitle(titleText: "🍉")

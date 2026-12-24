@@ -186,6 +186,7 @@ struct blueReflectionViewNormal: View {
                             columTitle: "🍉→変身チャレンジ",
                             percentList: blueReflection.ratioSuikaHenshin,
                             numberofDicimal: 1,
+                            maxWidth: 200,
                         )
                     }
                 }
@@ -258,7 +259,7 @@ struct blueReflectionViewNormal: View {
                 // 参考情報）引き戻し区間のココロトープ移行率
                 unitLinkButtonViewBuilder(sheetTitle: "引き戻し区間のココロトープ移行率") {
                     VStack(alignment: .leading) {
-                        Text("・AT終了後60G間の引き戻し区間で、リプレイ・🍉成立時のココロトープ（前兆）移行率に設定差あり")
+                        Text("・AT終了後60G間の引き戻し区間で、リプレイ・🍉成立時のココロトープ移行率に設定差あり")
                         Text("・チャンス目は移行濃厚")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,7 +295,7 @@ struct blueReflectionViewNormal: View {
                     if self.selectedKokoroRole == self.kokoroRoleList[0] {
                         HStack {
                             unitCountButtonWithoutRatioWithFunc(
-                                title: "リプレイ",
+                                title: "リプレイ成立",
                                 count: $blueReflection.kokoroReplayCountSum,
                                 color: .personalSummerLightBlue,
                                 minusBool: $blueReflection.minusCheck) {
@@ -309,7 +310,7 @@ struct blueReflectionViewNormal: View {
                     } else {
                         HStack {
                             unitCountButtonWithoutRatioWithFunc(
-                                title: "🍉",
+                                title: "🍉成立",
                                 count: $blueReflection.kokoroSuikaCountSum,
                                 color: .personalSummerLightGreen,
                                 minusBool: $blueReflection.minusCheck) {
@@ -357,11 +358,11 @@ struct blueReflectionViewNormal: View {
                 )
 
                 // 参考情報）AT引き戻し
-                unitLinkButtonViewBuilder(sheetTitle: "AT引き戻し") {
+                unitLinkButtonViewBuilder(sheetTitle: "AT引き戻し期待度") {
                     VStack(alignment: .leading) {
                         Text("・AT終了後60G間の引き戻し区間で、リプレイ・レア役を契機にATの引き戻しを抽選")
                         Text("・引き戻し区間中は下パネルが明滅")
-                        Text("・期待度は平均値")
+                        Text("・下記期待度は平均値")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom)
@@ -451,9 +452,8 @@ struct blueReflectionViewNormal: View {
                 // カウント
                 DisclosureGroup {
                     VStack(alignment: .leading) {
-                        Text("天国：AT終了後100G＋α以内に当選")
-                        Text("引き戻し区間：AT終了後60G間")
                         Text("駆け抜け：帝を1回も獲得せずにAT終了")
+                        Text("天国：AT終了後100G＋α以内に当選")
                     }
                     .foregroundStyle(Color.secondary)
                     .font(.footnote)
