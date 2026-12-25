@@ -118,6 +118,19 @@ struct banchoBandukeViewScreen: View {
                         )
                     }
                 }
+
+                // 参考情報）ストレッチの出現率
+                unitLinkButtonViewBuilder(sheetTitle: "設定5 示唆の出現率") {
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "設定5 示唆",
+                            percentList: banchoBanduke.ratioScreenStretch,
+                            numberofDicimal: 0,
+                        )
+                    }
+                }
+                .popoverTip(tipVer4150BanchoBandukeStretch())
             } header: {
                 unitLabelHeaderScreenCount()
             }

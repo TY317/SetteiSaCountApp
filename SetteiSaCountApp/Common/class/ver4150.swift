@@ -104,3 +104,35 @@ struct tipVer4150AssaultLilyRefrain: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：番長番付 終了画面 ストレッチの出現率
+//////////////////
+struct tipVer4150BanchoBandukeStretch: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("終了画面「ストレッチ」の出現率を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
+
+
+//////////////////
+// Tip：番長番付 謎番番ゾーン
+//////////////////
+struct tipVer4150BanchoBandukeNazoZone: Tip {
+    var title: Text {
+        Text("情報更新")
+    }
+    var message: Text? {
+        Text("謎番番ゾーンの情報を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}

@@ -138,6 +138,20 @@ struct banchoBandukeViewNormal: View {
                 Text("番長カード")
             }
 
+            // ---- 番番ゾーン
+            Section {
+                // 参考情報）謎番番ゾーンについて
+                unitLinkButtonViewBuilder(sheetTitle: "謎番番ゾーンについて") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("・リプレイからの番番ゾーン当選\n　（＝謎番番ゾーン）の出現は、高設定ほど優遇")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .popoverTip(tipVer4150BanchoBandukeNazoZone())
+            } header: {
+                Text("番番ゾーン")
+            }
+
             // ---- 番番ゾーン終了時のボイス
             Section {
                 // 参考情報）ボイスの示唆
