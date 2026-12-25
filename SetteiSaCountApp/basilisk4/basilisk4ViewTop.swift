@@ -53,6 +53,17 @@ struct basilisk4ViewTop: View {
                         )
                     }
 
+                    // BT終了画面
+                    NavigationLink(destination: basilisk4ViewScreen(
+                        basilisk4: basilisk4,
+                    )) {
+                        unitLabelMenu(
+                            imageSystemName: "photo.on.rectangle.angled.fill",
+                            textBody: "BT終了画面",
+                            badgeStatus: common.basilisk4MenuScreenBadge,
+                        )
+                    }
+
                     // トロフィー
                     NavigationLink(destination: commonViewUniversalPlate()) {
                         unitLabelMenu(
@@ -196,6 +207,12 @@ struct basilisk4SubViewSaveMemory: View {
         basilisk4Memory1.gameArrayData = basilisk4.gameArrayData
         basilisk4Memory1.categoryArrayData = basilisk4.categoryArrayData
         basilisk4Memory1.kindArrayData = basilisk4.kindArrayData
+        basilisk4Memory1.screenCount1 = basilisk4.screenCount1
+        basilisk4Memory1.screenCount2 = basilisk4.screenCount2
+        basilisk4Memory1.screenCount3 = basilisk4.screenCount3
+        basilisk4Memory1.screenCount4 = basilisk4.screenCount4
+        basilisk4Memory1.screenCount5 = basilisk4.screenCount5
+        basilisk4Memory1.screenCountSum = basilisk4.screenCountSum
     }
     func saveMemory2() {
         basilisk4Memory2.kyoCherryCountNormal = basilisk4.kyoCherryCountNormal
@@ -223,6 +240,12 @@ struct basilisk4SubViewSaveMemory: View {
         basilisk4Memory2.gameArrayData = basilisk4.gameArrayData
         basilisk4Memory2.categoryArrayData = basilisk4.categoryArrayData
         basilisk4Memory2.kindArrayData = basilisk4.kindArrayData
+        basilisk4Memory2.screenCount1 = basilisk4.screenCount1
+        basilisk4Memory2.screenCount2 = basilisk4.screenCount2
+        basilisk4Memory2.screenCount3 = basilisk4.screenCount3
+        basilisk4Memory2.screenCount4 = basilisk4.screenCount4
+        basilisk4Memory2.screenCount5 = basilisk4.screenCount5
+        basilisk4Memory2.screenCountSum = basilisk4.screenCountSum
     }
     func saveMemory3() {
         basilisk4Memory3.kyoCherryCountNormal = basilisk4.kyoCherryCountNormal
@@ -250,6 +273,12 @@ struct basilisk4SubViewSaveMemory: View {
         basilisk4Memory3.gameArrayData = basilisk4.gameArrayData
         basilisk4Memory3.categoryArrayData = basilisk4.categoryArrayData
         basilisk4Memory3.kindArrayData = basilisk4.kindArrayData
+        basilisk4Memory3.screenCount1 = basilisk4.screenCount1
+        basilisk4Memory3.screenCount2 = basilisk4.screenCount2
+        basilisk4Memory3.screenCount3 = basilisk4.screenCount3
+        basilisk4Memory3.screenCount4 = basilisk4.screenCount4
+        basilisk4Memory3.screenCount5 = basilisk4.screenCount5
+        basilisk4Memory3.screenCountSum = basilisk4.screenCountSum
     }
 }
 
@@ -303,6 +332,12 @@ struct basilisk4SubViewLoadMemory: View {
         basilisk4.manualFirstHitCountCz = basilisk4Memory1.manualFirstHitCountCz
         basilisk4.manualFirstHitCountBt = basilisk4Memory1.manualFirstHitCountBt
         basilisk4.firstHitInputMode = basilisk4Memory1.firstHitInputMode
+        basilisk4.screenCount1 = basilisk4Memory1.screenCount1
+        basilisk4.screenCount2 = basilisk4Memory1.screenCount2
+        basilisk4.screenCount3 = basilisk4Memory1.screenCount3
+        basilisk4.screenCount4 = basilisk4Memory1.screenCount4
+        basilisk4.screenCount5 = basilisk4Memory1.screenCount5
+        basilisk4.screenCountSum = basilisk4Memory1.screenCountSum
         let gameArrayDecoded = decodeIntArray(from: basilisk4Memory1.gameArrayData)
         saveArray(gameArrayDecoded, forKey: basilisk4.gameArrayKey)
         let categoryArrayDecoded = decodeStringArray(from: basilisk4Memory1.categoryArrayData)
@@ -333,6 +368,12 @@ struct basilisk4SubViewLoadMemory: View {
         basilisk4.manualFirstHitCountCz = basilisk4Memory2.manualFirstHitCountCz
         basilisk4.manualFirstHitCountBt = basilisk4Memory2.manualFirstHitCountBt
         basilisk4.firstHitInputMode = basilisk4Memory2.firstHitInputMode
+        basilisk4.screenCount1 = basilisk4Memory2.screenCount1
+        basilisk4.screenCount2 = basilisk4Memory2.screenCount2
+        basilisk4.screenCount3 = basilisk4Memory2.screenCount3
+        basilisk4.screenCount4 = basilisk4Memory2.screenCount4
+        basilisk4.screenCount5 = basilisk4Memory2.screenCount5
+        basilisk4.screenCountSum = basilisk4Memory2.screenCountSum
         let gameArrayDecoded = decodeIntArray(from: basilisk4Memory2.gameArrayData)
         saveArray(gameArrayDecoded, forKey: basilisk4.gameArrayKey)
         let categoryArrayDecoded = decodeStringArray(from: basilisk4Memory2.categoryArrayData)
@@ -363,6 +404,12 @@ struct basilisk4SubViewLoadMemory: View {
         basilisk4.manualFirstHitCountCz = basilisk4Memory3.manualFirstHitCountCz
         basilisk4.manualFirstHitCountBt = basilisk4Memory3.manualFirstHitCountBt
         basilisk4.firstHitInputMode = basilisk4Memory3.firstHitInputMode
+        basilisk4.screenCount1 = basilisk4Memory3.screenCount1
+        basilisk4.screenCount2 = basilisk4Memory3.screenCount2
+        basilisk4.screenCount3 = basilisk4Memory3.screenCount3
+        basilisk4.screenCount4 = basilisk4Memory3.screenCount4
+        basilisk4.screenCount5 = basilisk4Memory3.screenCount5
+        basilisk4.screenCountSum = basilisk4Memory3.screenCountSum
         let gameArrayDecoded = decodeIntArray(from: basilisk4Memory3.gameArrayData)
         saveArray(gameArrayDecoded, forKey: basilisk4.gameArrayKey)
         let categoryArrayDecoded = decodeStringArray(from: basilisk4Memory3.categoryArrayData)

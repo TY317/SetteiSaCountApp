@@ -181,6 +181,36 @@ class Basilisk4: ObservableObject {
         minusCheck = false
     }
 
+    // --------
+    // BT終了画面
+    // --------
+    @AppStorage("basilisk4ScreenCount1") var screenCount1: Int = 0
+    @AppStorage("basilisk4ScreenCount2") var screenCount2: Int = 0
+    @AppStorage("basilisk4ScreenCount3") var screenCount3: Int = 0
+    @AppStorage("basilisk4ScreenCount4") var screenCount4: Int = 0
+    @AppStorage("basilisk4ScreenCount5") var screenCount5: Int = 0
+    @AppStorage("basilisk4ScreenCountSum") var screenCountSum: Int = 0
+
+    func screenSumFunc() {
+        screenCountSum = countSum(
+            screenCount1,
+            screenCount2,
+            screenCount3,
+            screenCount4,
+            screenCount5,
+        )
+    }
+
+    func resetScreen() {
+        screenCount1 = 0
+        screenCount2 = 0
+        screenCount3 = 0
+        screenCount4 = 0
+        screenCount5 = 0
+        screenCountSum = 0
+        minusCheck = false
+    }
+
     // -----------
     // 共通
     // -----------
@@ -191,6 +221,7 @@ class Basilisk4: ObservableObject {
     func resetAll() {
         resetNormal()
         resetFirstHit()
+        resetScreen()
     }
 }
 
@@ -221,6 +252,12 @@ class Basilisk4Memory1: ObservableObject {
     @AppStorage("basilisk4HistoryGameArrayKeyMemory1") var gameArrayData: Data?
     @AppStorage("basilisk4HistoryCategoryArrayKeyMemory1") var categoryArrayData: Data?
     @AppStorage("basilisk4HistoryKindArrayKeyMemory1") var kindArrayData: Data?
+    @AppStorage("basilisk4ScreenCount1Memory1") var screenCount1: Int = 0
+    @AppStorage("basilisk4ScreenCount2Memory1") var screenCount2: Int = 0
+    @AppStorage("basilisk4ScreenCount3Memory1") var screenCount3: Int = 0
+    @AppStorage("basilisk4ScreenCount4Memory1") var screenCount4: Int = 0
+    @AppStorage("basilisk4ScreenCount5Memory1") var screenCount5: Int = 0
+    @AppStorage("basilisk4ScreenCountSumMemory1") var screenCountSum: Int = 0
     @AppStorage("basilisk4MemoMemory1") var memo = ""
     @AppStorage("basilisk4DateMemory1") var dateDouble = 0.0
 }
@@ -252,6 +289,12 @@ class Basilisk4Memory2: ObservableObject {
     @AppStorage("basilisk4HistoryGameArrayKeyMemory2") var gameArrayData: Data?
     @AppStorage("basilisk4HistoryCategoryArrayKeyMemory2") var categoryArrayData: Data?
     @AppStorage("basilisk4HistoryKindArrayKeyMemory2") var kindArrayData: Data?
+    @AppStorage("basilisk4ScreenCount1Memory2") var screenCount1: Int = 0
+    @AppStorage("basilisk4ScreenCount2Memory2") var screenCount2: Int = 0
+    @AppStorage("basilisk4ScreenCount3Memory2") var screenCount3: Int = 0
+    @AppStorage("basilisk4ScreenCount4Memory2") var screenCount4: Int = 0
+    @AppStorage("basilisk4ScreenCount5Memory2") var screenCount5: Int = 0
+    @AppStorage("basilisk4ScreenCountSumMemory2") var screenCountSum: Int = 0
     @AppStorage("basilisk4MemoMemory2") var memo = ""
     @AppStorage("basilisk4DateMemory2") var dateDouble = 0.0
 }
@@ -283,6 +326,12 @@ class Basilisk4Memory3: ObservableObject {
     @AppStorage("basilisk4HistoryGameArrayKeyMemory3") var gameArrayData: Data?
     @AppStorage("basilisk4HistoryCategoryArrayKeyMemory3") var categoryArrayData: Data?
     @AppStorage("basilisk4HistoryKindArrayKeyMemory3") var kindArrayData: Data?
+    @AppStorage("basilisk4ScreenCount1Memory3") var screenCount1: Int = 0
+    @AppStorage("basilisk4ScreenCount2Memory3") var screenCount2: Int = 0
+    @AppStorage("basilisk4ScreenCount3Memory3") var screenCount3: Int = 0
+    @AppStorage("basilisk4ScreenCount4Memory3") var screenCount4: Int = 0
+    @AppStorage("basilisk4ScreenCount5Memory3") var screenCount5: Int = 0
+    @AppStorage("basilisk4ScreenCountSumMemory3") var screenCountSum: Int = 0
     @AppStorage("basilisk4MemoMemory3") var memo = ""
     @AppStorage("basilisk4DateMemory3") var dateDouble = 0.0
 }

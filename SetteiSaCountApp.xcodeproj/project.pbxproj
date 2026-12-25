@@ -1847,6 +1847,7 @@
 		A33EBE14F63348ACBAA53401 /* worldDaiStarClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0C6E9545DC41D7B28FA99D /* worldDaiStarClass.swift */; };
 		A366F5B7DDF746B58D13AE8D /* assaultLilyAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DECD4A1AD9014C6D99132493 /* assaultLilyAssets.xcassets */; };
 		A36F069A3BCB4C349BBCF044 /* basilisk4ViewFirstHit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DF03D929DF4B69839A9B2C /* basilisk4ViewFirstHit.swift */; };
+		E49655B0F4E54FE5ABA44128 /* basilisk4ViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6706BD2F89244AEA8AF33CE6 /* basilisk4ViewScreen.swift */; };
 		A480D10DC5A14EA38530DEAC /* index2Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57B559DD19D84572A38BE426 /* index2Assets.xcassets */; };
 		A4BF1A7D1D3E49CA8D451870 /* tonskillAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4E3C72C6932E489C9EAC136F /* tonskillAssets.xcassets */; };
 		A6E6825A578244E696A781CB /* banchoBandukeClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAB3E4F6A414249A325CF00 /* banchoBandukeClass.swift */; };
@@ -3534,6 +3535,7 @@
 		63C0AC9E609B422A99E604A9 /* commonSectionCustomKujilucky.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = commonSectionCustomKujilucky.swift; sourceTree = "<group>"; };
 		63C20EB182494F2E925420D5 /* ricoricoView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ricoricoView95Ci.swift; sourceTree = "<group>"; };
 		63DF03D929DF4B69839A9B2C /* basilisk4ViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = basilisk4ViewFirstHit.swift; sourceTree = "<group>"; };
+		6706BD2F89244AEA8AF33CE6 /* basilisk4ViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = basilisk4ViewScreen.swift; sourceTree = "<group>"; };
 		66441199CF5F4CD2AD2420B4 /* tonskillViewFirstHit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tonskillViewFirstHit.swift; sourceTree = "<group>"; };
 		6985A04E9EA84FC0B7F4FAF4 /* goeva2ViewEnding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = goeva2ViewEnding.swift; sourceTree = "<group>"; };
 		6990AEE25C2347CBA9561E48 /* tonskillClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tonskillClass.swift; sourceTree = "<group>"; };
@@ -6735,6 +6737,7 @@
 				D1CFD487E9964ED4AC21D1B9 /* basilisk4Class.swift */,
 				A490527573D74DB79E599DA1 /* basilisk4ViewNormal.swift */,
 				63DF03D929DF4B69839A9B2C /* basilisk4ViewFirstHit.swift */,
+				6706BD2F89244AEA8AF33CE6 /* basilisk4ViewScreen.swift */,
 				46E9D976B18E4CDF904B2A22 /* basilisk4View95Ci.swift */,
 				F589FCF8380D43ADA56C1B77 /* basilisk4ViewBayes.swift */,
 				78B02EAFF9AC49DF876BC3CE /* basilisk4TableKoyakuPattern.swift */,
@@ -8454,6 +8457,7 @@
 				EBD49420FE644001AE5818D5 /* assaultLilyViewFirstHit.swift in Sources */,
 				C63078823E174B75BC0E0A53 /* blueReflectionViewFirstHit.swift in Sources */,
 				A36F069A3BCB4C349BBCF044 /* basilisk4ViewFirstHit.swift in Sources */,
+				E49655B0F4E54FE5ABA44128 /* basilisk4ViewScreen.swift in Sources */,
 				893ED365505C44AC94C2862B /* assaultLilyView95Ci.swift in Sources */,
 				AADD362D74F74FC5A798508B /* blueReflectionView95Ci.swift in Sources */,
 				B9EE4473D5BE4C668F1A8400 /* basilisk4View95Ci.swift in Sources */,

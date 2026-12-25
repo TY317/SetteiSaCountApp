@@ -190,6 +190,11 @@ struct basilisk4ViewNormal: View {
                     // 役・状態の切替でボタンを作り直す
                     .id(self.selectedRareRole + self.selectedRareState())
 
+                    // 参考情報）高確の示唆演出
+                    unitLinkButtonViewBuilder(sheetTitle: "高確の示唆演出") {
+                        basilisk4TableKokakuSisa()
+                    }
+
                     // //// 95%信頼区間グラフへのリンク
                     unitNaviLink95Ci(
                         Ci95view: AnyView(
@@ -228,6 +233,10 @@ struct basilisk4ViewNormal: View {
                 // 状態
                 unitLinkButtonViewBuilder(sheetTitle: "通常時の状態について") {
                     basilisk4TableState()
+                }
+                // 高確の示唆演出
+                unitLinkButtonViewBuilder(sheetTitle: "高確の示唆演出") {
+                    basilisk4TableKokakuSisa()
                 }
                 // 開眼モード
                 unitLinkButtonViewBuilder(sheetTitle: "開眼モードについて") {
@@ -436,6 +445,96 @@ struct basilisk4TableState: View {
                 Text("※土岐峠は前兆中に移行することもある")
                     .foregroundStyle(Color.secondary)
                     .font(.caption)
+            }
+        }
+    }
+}
+
+
+// ///////////////////////
+// 参考情報）高確の示唆演出
+// ///////////////////////
+struct basilisk4TableKokakuSisa: View {
+    var body: some View {
+        VStack(spacing: 15) {
+            VStack(alignment: .leading) {
+                Text("・下記の演出が発生すれば、対応する高確 or シナリオ中が濃厚")
+                Text("・表中のリプレイは通常リプレイ、🔔は共通🔔")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            // 高確A
+            Text("[高確A示唆]")
+                .font(.headline)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "演出",
+                    stringList: [
+                        "ステージチェンジ",
+                        "弦之介アクション\n（朧アクション）",
+                        "刑部酒樽\n（朱絹打ち水）",
+                        "甲賀キャラセリフ\n（伊賀キャラセリフ）",
+                        "お胡夷と左衛門",
+                        "地虫占い",
+                        "小四郎木彫り",
+                        "夜叉丸と蛍火",
+                    ],
+                    maxWidth: 150,
+                    lineList: [1,2,3,2,3,3,2,3],
+                )
+                unitTableString(
+                    columTitle: "示唆",
+                    stringList: [
+                        "土岐峠へ移行",
+                        "リール回転開始時 or\n第3停止時に告知",
+                        "第3停止時に酒樽沢山\n（水瓶から陣五郎）で\nハズレorリプレイor🔔",
+                        "青文字で\nハズレorリプレイor🔔",
+                        "導入時のチャンスパターン\n（釣りをする将監）で\nハズレ",
+                        "第1停止時「平凡」でハズレ\n第3停止時「平凡」で\nリプレイor🔔",
+                        "「フクロウ」で\nハズレorリプレイor🔔",
+                        "「白」でリプレイor🔔\n第3停止時の夜叉丸セリフ\n「白文字」でハズレ",
+                    ],
+                    maxWidth: 220,
+                    lineList: [1,2,3,2,3,3,2,3],
+                )
+            }
+
+            // 高確B
+            Text("[高確B示唆]")
+                .font(.headline)
+            HStack(spacing: 0) {
+                unitTableString(
+                    columTitle: "演出",
+                    stringList: [
+                        "甲賀（伊賀）\n背景変化",
+                        "土岐峠背景変化",
+                        "弦之介アクション\n（朧アクション）",
+                        "刑部酒樽\n（朱絹打ち水）",
+                        "お胡夷と左衛門",
+                        "地虫占い",
+                        "小四郎木彫り",
+                        "夜叉丸と蛍火",
+                        "予告音",
+                    ],
+                    maxWidth: 150,
+                    lineList: [2,1,2,3,1,1,2,1,1],
+                )
+                unitTableString(
+                    columTitle: "示唆",
+                    stringList: [
+                        "「雷」以外でハズレ",
+                        "「鳥」でハズレ",
+                        "演出導入後（バストアップ）\n→何もなし",
+                        "第3停止時に酒樽沢山\n（水瓶から陣五郎）の\n「白」でリプレイor🔔",
+                        "「クナイ」でハズレ",
+                        "第3停止時「平凡」でハズレ",
+                        "第3停止時「カエル」で\nハズレ",
+                        "「土産なし」でハズレ",
+                        "予告音発生で何もなし",
+                    ],
+                    maxWidth: 220,
+                    lineList: [2,1,2,3,1,1,2,1,1],
+                )
             }
         }
     }
