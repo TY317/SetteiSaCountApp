@@ -595,91 +595,72 @@ struct blueReflectionViewNormal: View {
 // 通常時のモード（通常時・初当りページで共用）
 // ///////////////////////
 struct blueReflectionTableMode: View {
-    let modeList: [String] = ["通常A", "通常B", "通常C", "天国A", "天国B"]
+    let modeToList: [String] = ["通常Aへ", "通常Bへ", "通常Cへ", "天国Aへ", "天国Bへ"]
     var body: some View {
         VStack(alignment: .leading) {
             Text("・CZ失敗・AT終了・上位CZ失敗時にモード移行を抽選")
             Text("・天国モードへ移行するまでモードの転落はない")
-            Text("・最大規定G数は液晶ゲーム数（CZ間）")
+            Text("・規定ゲーム数は液晶ゲーム数（CZ間）。天井は＋αあり")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom)
 
-        // モードの特徴
-        Text("[モードの特徴]")
+        // 規定ゲーム数（天井以外は情報なしのためブランク。5：空欄、-1：天井以降のグレー）
+        Text("[規定ゲーム数]")
             .font(.headline)
         HStack(spacing: 0) {
-            unitTableString(
-                columTitle: "モード",
-                stringList: self.modeList,
-                maxWidth: 80,
-            )
-            unitTableString(
-                columTitle: "最大規定G数",
-                stringList: [
-                    "300G＋α",
-                    "200G＋α",
-                    "300G＋α",
-                    "100G＋α",
-                    "100G＋α",
-                ],
-                maxWidth: 110,
-            )
-            unitTableString(
-                columTitle: "特徴",
-                stringList: [
-                    "全モード移行のチャンス",
-                    "次回モードが通常B以上",
-                    "次回モードが天国",
-                    "約56%で天国Aループ",
-                    "約80%で天国Bループ",
-                ],
-                maxWidth: 250,
-                contentFont: .footnote,
-            )
+            unitTableGameIndex(gameList: [100,200,300])
+            unitTableZoneKitai(columTitle: "通常A", kitaiList: [5,5,10])
+            unitTableZoneKitai(columTitle: "通常B", kitaiList: [5,10,-1])
+            unitTableZoneKitai(columTitle: "通常C", kitaiList: [5,5,10])
+            unitTableZoneKitai(columTitle: "天国A", kitaiList: [10,-1,-1])
+            unitTableZoneKitai(columTitle: "天国B", kitaiList: [10,-1,-1])
         }
         .padding(.bottom)
 
         // モード移行率
         Text("[モード移行率]")
             .font(.headline)
-        Text("縦：移行先／横：前回のモード")
-            .font(.footnote)
-            .foregroundStyle(Color.secondary)
         HStack(spacing: 0) {
             unitTableString(
                 columTitle: "",
-                stringList: self.modeList,
+                stringList: self.modeToList,
                 maxWidth: 70,
+                titleLine: 2,
                 contentFont: .footnote,
             )
             unitTableString(
-                columTitle: "通常A",
+                columTitle: "通常A\nから",
                 stringList: ["46.9%", "4.7%", "19.1%", "28.9%", "0.4%"],
+                titleLine: 2,
                 titleFont: .footnote,
                 contentFont: .footnote,
             )
             unitTableString(
-                columTitle: "通常B",
+                columTitle: "通常B\nから",
                 stringList: ["-", "38.3%", "23.8%", "37.5%", "0.4%"],
+                titleLine: 2,
                 titleFont: .footnote,
                 contentFont: .footnote,
             )
             unitTableString(
-                columTitle: "通常C",
+                columTitle: "通常C\nから",
                 stringList: ["-", "-", "-", "98.8%", "1.2%"],
+                titleLine: 2,
                 titleFont: .footnote,
                 contentFont: .footnote,
             )
             unitTableString(
-                columTitle: "天国A",
+                columTitle: "天国A\nから",
                 stringList: ["32.4%", "3.9%", "7.4%", "56.3%", "-"],
+                titleLine: 2,
                 titleFont: .footnote,
                 contentFont: .footnote,
             )
             unitTableString(
-                columTitle: "天国B",
+                columTitle: "天国B\nから",
                 stringList: ["-", "12.5%", "4.3%", "3.1%", "80.1%"],
+                titleLine: 2,
                 titleFont: .footnote,
                 contentFont: .footnote,
             )
