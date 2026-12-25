@@ -883,6 +883,7 @@ class commonVar: ObservableObject {
     @AppStorage("tokyoGhoulMenuSuperHighBadge") var tokyoGhoulMenuSuperHighBadge: String = "none"
     @AppStorage("tokyoGhoulMenuFirstHitBadge") var tokyoGhoulMenuFirstHitBadge: String = "none"
     @AppStorage("tokyoGhoulMenuTsukiyamaBadge") var tokyoGhoulMenuTsukiyamaBadge: String = "none"
+    @AppStorage("tokyoGhoulMenuDuringAtBadge") var tokyoGhoulMenuDuringAtBadge: String = "none"
     
     // //// シャーマンキング
     @AppStorage("shamanKingMachineIconBadge") var shamanKingMachineIconBadge = "none"
@@ -975,6 +976,9 @@ class commonVar: ObservableObject {
                 // ブルーリフレクション帝
                 machines.updateMachineBadgeStatus(id: "5131", newStatus: "new")
                 machines.updateMachineIsUnlocked(id: "5131", isUnlocked: false)
+                // 東京喰種
+                machines.updateMachineBadgeStatus(id: "4742", newStatus: "update")
+                tokyoGhoulMenuDuringAtBadge = "new"
             }
             else {
                 print("\(targetVersion)以上です")

@@ -1596,6 +1596,7 @@
 		0FF156232D69752400B17F83 /* tokyoGhoulView95Ci.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF156222D69752400B17F83 /* tokyoGhoulView95Ci.swift */; };
 		0FF156252D698CE900B17F83 /* tokyoGhoulViewTsukiyama.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF156242D698CE900B17F83 /* tokyoGhoulViewTsukiyama.swift */; };
 		0FF156272D69A38800B17F83 /* tokyoGhoulViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF156262D69A38800B17F83 /* tokyoGhoulViewScreen.swift */; };
+		BAC80D568DC44AFA8FD14BC8 /* tokyoGhoulViewDuringAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60262DC3216C43A7A16A041D /* tokyoGhoulViewDuringAt.swift */; };
 		0FF1562A2D6B4F7800B17F83 /* shamanKingViewTop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF156292D6B4F7800B17F83 /* shamanKingViewTop.swift */; };
 		0FF1562C2D6B4F8400B17F83 /* shamanKingAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FF1562B2D6B4F8400B17F83 /* shamanKingAssets.xcassets */; };
 		0FF1562E2D6B4F9200B17F83 /* shamanKingClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1562D2D6B4F9200B17F83 /* shamanKingClass.swift */; };
@@ -3368,6 +3369,7 @@
 		0FF156222D69752400B17F83 /* tokyoGhoulView95Ci.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tokyoGhoulView95Ci.swift; sourceTree = "<group>"; };
 		0FF156242D698CE900B17F83 /* tokyoGhoulViewTsukiyama.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tokyoGhoulViewTsukiyama.swift; sourceTree = "<group>"; };
 		0FF156262D69A38800B17F83 /* tokyoGhoulViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tokyoGhoulViewScreen.swift; sourceTree = "<group>"; };
+		60262DC3216C43A7A16A041D /* tokyoGhoulViewDuringAt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tokyoGhoulViewDuringAt.swift; sourceTree = "<group>"; };
 		0FF156292D6B4F7800B17F83 /* shamanKingViewTop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamanKingViewTop.swift; sourceTree = "<group>"; };
 		0FF1562B2D6B4F8400B17F83 /* shamanKingAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = shamanKingAssets.xcassets; sourceTree = "<group>"; };
 		0FF1562D2D6B4F9200B17F83 /* shamanKingClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamanKingClass.swift; sourceTree = "<group>"; };
@@ -6160,6 +6162,7 @@
 				0FF156222D69752400B17F83 /* tokyoGhoulView95Ci.swift */,
 				0FF156242D698CE900B17F83 /* tokyoGhoulViewTsukiyama.swift */,
 				0FF156262D69A38800B17F83 /* tokyoGhoulViewScreen.swift */,
+				60262DC3216C43A7A16A041D /* tokyoGhoulViewDuringAt.swift */,
 				0FF1563F2D72A81900B17F83 /* tokyoGhoulViewEnding.swift */,
 				0FEC579D2D8EE69300FF1024 /* tokyoGhoulSubViewTableUraAt.swift */,
 				0FEC579F2D8EE96E00FF1024 /* tokyoGhoulSubViewTableGedanReplay.swift */,
@@ -7630,6 +7633,7 @@
 				0F56A4AC2C99B25B0015EC22 /* symphoViewScreen.swift in Sources */,
 				0F868A542D47BB4100D952D9 /* draHanaSenkohVer2ViewKenDataInput.swift in Sources */,
 				0FF156272D69A38800B17F83 /* tokyoGhoulViewScreen.swift in Sources */,
+				BAC80D568DC44AFA8FD14BC8 /* tokyoGhoulViewDuringAt.swift in Sources */,
 				0F868AC12D584D1900D952D9 /* girlsSSClass.swift in Sources */,
 				0F6BD7C62D7C5CA7003F5563 /* sbjSubViewTableGameChangeRatio.swift in Sources */,
 				0FB9CA9C2DDDEE0A009FC6AF /* toloveru87ViewHarlem.swift in Sources */,

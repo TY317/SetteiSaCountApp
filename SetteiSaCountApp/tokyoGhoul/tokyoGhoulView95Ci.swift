@@ -135,6 +135,24 @@ struct tokyoGhoulView95Ci: View {
                 )
             )
             .tag(6)
+            // 有馬貴将ジャッジメント成功回数（最終ゲーム その他成立時）
+            unitListSection95Ci(
+                grafTitle: "最終ゲーム その他成立時\n有馬貴将ジャッジメント成功回数",
+                titleFont: .title2,
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $tokyoGhoul.arimaLastCountHit,
+                        bigNumber: $tokyoGhoul.arimaLastCountSum,
+                        setting1Percent: tokyoGhoul.ratioArimaLast[0],
+                        setting2Percent: tokyoGhoul.ratioArimaLast[1],
+                        setting3Percent: tokyoGhoul.ratioArimaLast[2],
+                        setting4Percent: tokyoGhoul.ratioArimaLast[3],
+                        setting5Percent: tokyoGhoul.ratioArimaLast[4],
+                        setting6Percent: tokyoGhoul.ratioArimaLast[5]
+                    )
+                )
+            )
+            .tag(7)
         }
         // //// firebaseログ
         .onAppear {

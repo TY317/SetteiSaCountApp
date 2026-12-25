@@ -40,3 +40,19 @@ struct tipVer4150: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：東京喰種 有馬貴将ジャッジメント
+//////////////////
+struct tipVer4150TokyoGhoulArima: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("有馬貴将ジャッジメントのカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}

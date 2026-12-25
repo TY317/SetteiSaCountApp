@@ -361,6 +361,7 @@ class TokyoGhoul: ObservableObject {
         resetScreen()
         resetEnding()
         resetSuperHigh()
+        resetDuringAt()
     }
     
     // ///////////////////////
@@ -467,6 +468,23 @@ class TokyoGhoul: ObservableObject {
             comeBackCountHit,
         )
     }
+    
+    // --------------
+    // AT中（ver4.15.0で追加）
+    // --------------
+    // 有馬貴将ジャッジメント 最終ゲームで「その他」成立時の成功率
+    // CountSum＝「その他」成立回数、CountHit＝成功回数
+    let ratioArimaLast: [Double] = [14.1,15.6,18.8,28.1,32.8,37.5]
+    @AppStorage("tokyoGhoulArimaLastCountHit") var arimaLastCountHit: Int = 0
+    @AppStorage("tokyoGhoulArimaLastCountSum") var arimaLastCountSum: Int = 0
+    // 有馬貴将ジャッジメント トータルの成功率（参考情報のみ。設定差は最終ゲームに集約されるためカウントしない）
+    let ratioArimaTotal: [Double] = [61.2,61.7,63.2,67.5,69.4,71.9]
+    
+    func resetDuringAt() {
+        arimaLastCountHit = 0
+        arimaLastCountSum = 0
+        minusCheck = false
+    }
 }
 
 // //// メモリー1
@@ -540,6 +558,12 @@ class TokyoGhoulMemory1: ObservableObject {
     @AppStorage("tokyoGhoulComeBackCountNoneMemory1") var comeBackCountNone: Int = 0
     @AppStorage("tokyoGhoulComeBackCountHitMemory1") var comeBackCountHit: Int = 0
     @AppStorage("tokyoGhoulComeBackCountSumMemory1") var comeBackCountSum: Int = 0
+    
+    // --------------
+    // AT中（ver4.15.0で追加）
+    // --------------
+    @AppStorage("tokyoGhoulArimaLastCountHitMemory1") var arimaLastCountHit: Int = 0
+    @AppStorage("tokyoGhoulArimaLastCountSumMemory1") var arimaLastCountSum: Int = 0
 }
 
 // //// メモリー2
@@ -613,6 +637,12 @@ class TokyoGhoulMemory2: ObservableObject {
     @AppStorage("tokyoGhoulComeBackCountNoneMemory2") var comeBackCountNone: Int = 0
     @AppStorage("tokyoGhoulComeBackCountHitMemory2") var comeBackCountHit: Int = 0
     @AppStorage("tokyoGhoulComeBackCountSumMemory2") var comeBackCountSum: Int = 0
+    
+    // --------------
+    // AT中（ver4.15.0で追加）
+    // --------------
+    @AppStorage("tokyoGhoulArimaLastCountHitMemory2") var arimaLastCountHit: Int = 0
+    @AppStorage("tokyoGhoulArimaLastCountSumMemory2") var arimaLastCountSum: Int = 0
 }
 
 // //// メモリー3
@@ -686,4 +716,10 @@ class TokyoGhoulMemory3: ObservableObject {
     @AppStorage("tokyoGhoulComeBackCountNoneMemory3") var comeBackCountNone: Int = 0
     @AppStorage("tokyoGhoulComeBackCountHitMemory3") var comeBackCountHit: Int = 0
     @AppStorage("tokyoGhoulComeBackCountSumMemory3") var comeBackCountSum: Int = 0
+    
+    // --------------
+    // AT中（ver4.15.0で追加）
+    // --------------
+    @AppStorage("tokyoGhoulArimaLastCountHitMemory3") var arimaLastCountHit: Int = 0
+    @AppStorage("tokyoGhoulArimaLastCountSumMemory3") var arimaLastCountSum: Int = 0
 }

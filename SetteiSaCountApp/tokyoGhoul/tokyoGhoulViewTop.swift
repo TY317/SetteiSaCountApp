@@ -57,6 +57,16 @@ struct tokyoGhoulViewTop: View {
                             badgeStatus: common.tokyoGhoulMenuFirstHitBadge,
                         )
                     }
+                    // AT中
+                    NavigationLink(destination: tokyoGhoulViewDuringAt(
+                        tokyoGhoul: tokyoGhoul,
+                    )) {
+                        unitLabelMenu(
+                            imageSystemName: "figure.martial.arts",
+                            textBody: "AT中",
+                            badgeStatus: common.tokyoGhoulMenuDuringAtBadge,
+                        )
+                    }
                     // AT終了画面
                     NavigationLink(destination: tokyoGhoulViewScreen(tokyoGhoul: tokyoGhoul)) {
                         unitLabelMenu(
@@ -242,6 +252,8 @@ struct tokyoGhoulSubViewSaveMemory: View {
         tokyoGhoulMemory1.comeBackCountNone = tokyoGhoul.comeBackCountNone
         tokyoGhoulMemory1.comeBackCountHit = tokyoGhoul.comeBackCountHit
         tokyoGhoulMemory1.comeBackCountSum = tokyoGhoul.comeBackCountSum
+        tokyoGhoulMemory1.arimaLastCountHit = tokyoGhoul.arimaLastCountHit
+        tokyoGhoulMemory1.arimaLastCountSum = tokyoGhoul.arimaLastCountSum
     }
     func saveMemory2() {
         tokyoGhoulMemory2.tsukiyamaCountGusu = tokyoGhoul.tsukiyamaCountGusu
@@ -311,6 +323,8 @@ struct tokyoGhoulSubViewSaveMemory: View {
         tokyoGhoulMemory2.comeBackCountNone = tokyoGhoul.comeBackCountNone
         tokyoGhoulMemory2.comeBackCountHit = tokyoGhoul.comeBackCountHit
         tokyoGhoulMemory2.comeBackCountSum = tokyoGhoul.comeBackCountSum
+        tokyoGhoulMemory2.arimaLastCountHit = tokyoGhoul.arimaLastCountHit
+        tokyoGhoulMemory2.arimaLastCountSum = tokyoGhoul.arimaLastCountSum
     }
     func saveMemory3() {
         tokyoGhoulMemory3.tsukiyamaCountGusu = tokyoGhoul.tsukiyamaCountGusu
@@ -380,6 +394,8 @@ struct tokyoGhoulSubViewSaveMemory: View {
         tokyoGhoulMemory3.comeBackCountNone = tokyoGhoul.comeBackCountNone
         tokyoGhoulMemory3.comeBackCountHit = tokyoGhoul.comeBackCountHit
         tokyoGhoulMemory3.comeBackCountSum = tokyoGhoul.comeBackCountSum
+        tokyoGhoulMemory3.arimaLastCountHit = tokyoGhoul.arimaLastCountHit
+        tokyoGhoulMemory3.arimaLastCountSum = tokyoGhoul.arimaLastCountSum
     }
 }
 
@@ -486,6 +502,8 @@ struct tokyoGhoulSubViewLoadMemory: View {
         tokyoGhoul.comeBackCountNone = tokyoGhoulMemory1.comeBackCountNone
         tokyoGhoul.comeBackCountHit = tokyoGhoulMemory1.comeBackCountHit
         tokyoGhoul.comeBackCountSum = tokyoGhoulMemory1.comeBackCountSum
+        tokyoGhoul.arimaLastCountHit = tokyoGhoulMemory1.arimaLastCountHit
+        tokyoGhoul.arimaLastCountSum = tokyoGhoulMemory1.arimaLastCountSum
     }
     func loadMemory2() {
         tokyoGhoul.tsukiyamaCountGusu = tokyoGhoulMemory2.tsukiyamaCountGusu
@@ -563,6 +581,8 @@ struct tokyoGhoulSubViewLoadMemory: View {
         tokyoGhoul.comeBackCountNone = tokyoGhoulMemory2.comeBackCountNone
         tokyoGhoul.comeBackCountHit = tokyoGhoulMemory2.comeBackCountHit
         tokyoGhoul.comeBackCountSum = tokyoGhoulMemory2.comeBackCountSum
+        tokyoGhoul.arimaLastCountHit = tokyoGhoulMemory2.arimaLastCountHit
+        tokyoGhoul.arimaLastCountSum = tokyoGhoulMemory2.arimaLastCountSum
     }
     func loadMemory3() {
         tokyoGhoul.tsukiyamaCountGusu = tokyoGhoulMemory3.tsukiyamaCountGusu
@@ -640,6 +660,8 @@ struct tokyoGhoulSubViewLoadMemory: View {
         tokyoGhoul.comeBackCountNone = tokyoGhoulMemory3.comeBackCountNone
         tokyoGhoul.comeBackCountHit = tokyoGhoulMemory3.comeBackCountHit
         tokyoGhoul.comeBackCountSum = tokyoGhoulMemory3.comeBackCountSum
+        tokyoGhoul.arimaLastCountHit = tokyoGhoulMemory3.arimaLastCountHit
+        tokyoGhoul.arimaLastCountSum = tokyoGhoulMemory3.arimaLastCountSum
     }
 }
 
