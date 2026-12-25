@@ -41,6 +41,17 @@ class AssaultLily: ObservableObject {
         )
     }
 
+    // 500pt到達時のCZ当選率
+    let ratioPt500CzRiri: [Double] = [32.6,33.5,35.0,36.6,38.2,40.5]
+    let ratioPt500CzYuyu: [Double] = [42.7,43.5,45.1,46.6,49.0,50.7]
+    let ratioPt500CzBoth: [Double] = [65.7,66.5,68.1,69.8,71.8,73.7]
+    @AppStorage("assaultLilyPt500CountRiri") var pt500CountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CzCountRiri") var pt500CzCountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CountYuyu") var pt500CountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CzCountYuyu") var pt500CzCountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CountBoth") var pt500CountBoth: Int = 0
+    @AppStorage("assaultLilyPt500CzCountBoth") var pt500CzCountBoth: Int = 0
+
     func resetNormal() {
         eyecatchCount1 = 0
         eyecatchCount2 = 0
@@ -53,6 +64,12 @@ class AssaultLily: ObservableObject {
         eyecatchCount9 = 0
         eyecatchCount10 = 0
         eyecatchCountSum = 0
+        pt500CountRiri = 0
+        pt500CzCountRiri = 0
+        pt500CountYuyu = 0
+        pt500CzCountYuyu = 0
+        pt500CountBoth = 0
+        pt500CzCountBoth = 0
         minusCheck = false
     }
 
@@ -175,6 +192,11 @@ class AssaultLily: ObservableObject {
         firstHitCountAt = atCount
     }
 
+    // リフレインモード（白7揃い時の当選率）
+    let ratioRefrainHit: [Double] = [1.6,2.0,2.7,3.9,5.1,6.3]
+    @AppStorage("assaultLilyRefrainWhite7Count") var refrainWhite7Count: Int = 0
+    @AppStorage("assaultLilyRefrainHitCount") var refrainHitCount: Int = 0
+
     func resetFirstHit() {
         arrayIntRemoveAll(arrayData: gameArrayData, key: gameArrayKey)
         arrayStringRemoveAll(arrayData: categoryArrayData, key: categoryArrayKey)
@@ -186,6 +208,8 @@ class AssaultLily: ObservableObject {
         manualFirstHitCountCz = 0
         manualFirstHitCountBonus = 0
         manualFirstHitCountAt = 0
+        refrainWhite7Count = 0
+        refrainHitCount = 0
         minusCheck = false
     }
 
@@ -414,6 +438,14 @@ class AssaultLilyMemory1: ObservableObject {
     @AppStorage("assaultLilyHistoryCategoryArrayKeyMemory1") var categoryArrayData: Data?
     @AppStorage("assaultLilyHistoryKindArrayKeyMemory1") var kindArrayData: Data?
     @AppStorage("assaultLilyHistoryAtHitArrayKeyMemory1") var atHitArrayData: Data?
+    @AppStorage("assaultLilyPt500CountRiriMemory1") var pt500CountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CzCountRiriMemory1") var pt500CzCountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CountYuyuMemory1") var pt500CountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CzCountYuyuMemory1") var pt500CzCountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CountBothMemory1") var pt500CountBoth: Int = 0
+    @AppStorage("assaultLilyPt500CzCountBothMemory1") var pt500CzCountBoth: Int = 0
+    @AppStorage("assaultLilyRefrainWhite7CountMemory1") var refrainWhite7Count: Int = 0
+    @AppStorage("assaultLilyRefrainHitCountMemory1") var refrainHitCount: Int = 0
     @AppStorage("assaultLilyMemoMemory1") var memo = ""
     @AppStorage("assaultLilyDateMemory1") var dateDouble = 0.0
 }
@@ -476,6 +508,14 @@ class AssaultLilyMemory2: ObservableObject {
     @AppStorage("assaultLilyHistoryCategoryArrayKeyMemory2") var categoryArrayData: Data?
     @AppStorage("assaultLilyHistoryKindArrayKeyMemory2") var kindArrayData: Data?
     @AppStorage("assaultLilyHistoryAtHitArrayKeyMemory2") var atHitArrayData: Data?
+    @AppStorage("assaultLilyPt500CountRiriMemory2") var pt500CountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CzCountRiriMemory2") var pt500CzCountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CountYuyuMemory2") var pt500CountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CzCountYuyuMemory2") var pt500CzCountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CountBothMemory2") var pt500CountBoth: Int = 0
+    @AppStorage("assaultLilyPt500CzCountBothMemory2") var pt500CzCountBoth: Int = 0
+    @AppStorage("assaultLilyRefrainWhite7CountMemory2") var refrainWhite7Count: Int = 0
+    @AppStorage("assaultLilyRefrainHitCountMemory2") var refrainHitCount: Int = 0
     @AppStorage("assaultLilyMemoMemory2") var memo = ""
     @AppStorage("assaultLilyDateMemory2") var dateDouble = 0.0
 }
@@ -538,6 +578,14 @@ class AssaultLilyMemory3: ObservableObject {
     @AppStorage("assaultLilyHistoryCategoryArrayKeyMemory3") var categoryArrayData: Data?
     @AppStorage("assaultLilyHistoryKindArrayKeyMemory3") var kindArrayData: Data?
     @AppStorage("assaultLilyHistoryAtHitArrayKeyMemory3") var atHitArrayData: Data?
+    @AppStorage("assaultLilyPt500CountRiriMemory3") var pt500CountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CzCountRiriMemory3") var pt500CzCountRiri: Int = 0
+    @AppStorage("assaultLilyPt500CountYuyuMemory3") var pt500CountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CzCountYuyuMemory3") var pt500CzCountYuyu: Int = 0
+    @AppStorage("assaultLilyPt500CountBothMemory3") var pt500CountBoth: Int = 0
+    @AppStorage("assaultLilyPt500CzCountBothMemory3") var pt500CzCountBoth: Int = 0
+    @AppStorage("assaultLilyRefrainWhite7CountMemory3") var refrainWhite7Count: Int = 0
+    @AppStorage("assaultLilyRefrainHitCountMemory3") var refrainHitCount: Int = 0
     @AppStorage("assaultLilyMemoMemory3") var memo = ""
     @AppStorage("assaultLilyDateMemory3") var dateDouble = 0.0
 }

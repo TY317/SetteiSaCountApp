@@ -85,6 +85,78 @@ struct assaultLilyView95Ci: View {
                 )
             )
             .tag(4)
+
+            // 500pt到達時のCZ当選回数（梨璃）
+            unitListSection95Ci(
+                grafTitle: "500pt到達時のCZ当選回数\n（梨璃）",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $assaultLily.pt500CzCountRiri,
+                        bigNumber: $assaultLily.pt500CountRiri,
+                        setting1Percent: assaultLily.ratioPt500CzRiri[0],
+                        setting2Percent: assaultLily.ratioPt500CzRiri[1],
+                        setting3Percent: assaultLily.ratioPt500CzRiri[2],
+                        setting4Percent: assaultLily.ratioPt500CzRiri[3],
+                        setting5Percent: assaultLily.ratioPt500CzRiri[4],
+                        setting6Percent: assaultLily.ratioPt500CzRiri[5]
+                    )
+                )
+            )
+            .tag(5)
+
+            // 500pt到達時のCZ当選回数（夢結）
+            unitListSection95Ci(
+                grafTitle: "500pt到達時のCZ当選回数\n（夢結）",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $assaultLily.pt500CzCountYuyu,
+                        bigNumber: $assaultLily.pt500CountYuyu,
+                        setting1Percent: assaultLily.ratioPt500CzYuyu[0],
+                        setting2Percent: assaultLily.ratioPt500CzYuyu[1],
+                        setting3Percent: assaultLily.ratioPt500CzYuyu[2],
+                        setting4Percent: assaultLily.ratioPt500CzYuyu[3],
+                        setting5Percent: assaultLily.ratioPt500CzYuyu[4],
+                        setting6Percent: assaultLily.ratioPt500CzYuyu[5]
+                    )
+                )
+            )
+            .tag(6)
+
+            // 500pt到達時のCZ当選回数（梨璃＆夢結）
+            unitListSection95Ci(
+                grafTitle: "500pt到達時のCZ当選回数\n（梨璃＆夢結）",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $assaultLily.pt500CzCountBoth,
+                        bigNumber: $assaultLily.pt500CountBoth,
+                        setting1Percent: assaultLily.ratioPt500CzBoth[0],
+                        setting2Percent: assaultLily.ratioPt500CzBoth[1],
+                        setting3Percent: assaultLily.ratioPt500CzBoth[2],
+                        setting4Percent: assaultLily.ratioPt500CzBoth[3],
+                        setting5Percent: assaultLily.ratioPt500CzBoth[4],
+                        setting6Percent: assaultLily.ratioPt500CzBoth[5]
+                    )
+                )
+            )
+            .tag(7)
+
+            // リフレインモード当選回数
+            unitListSection95Ci(
+                grafTitle: "リフレインモード当選回数",
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $assaultLily.refrainHitCount,
+                        bigNumber: $assaultLily.refrainWhite7Count,
+                        setting1Percent: assaultLily.ratioRefrainHit[0],
+                        setting2Percent: assaultLily.ratioRefrainHit[1],
+                        setting3Percent: assaultLily.ratioRefrainHit[2],
+                        setting4Percent: assaultLily.ratioRefrainHit[3],
+                        setting5Percent: assaultLily.ratioRefrainHit[4],
+                        setting6Percent: assaultLily.ratioRefrainHit[5]
+                    )
+                )
+            )
+            .tag(8)
         }
         // //// firebaseログ
         .onAppear {

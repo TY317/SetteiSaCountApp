@@ -72,3 +72,35 @@ struct tipVer4150JuoScHighRareReplay: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：アサルトリリィ 500pt到達時のCZ当選率
+//////////////////
+struct tipVer4150AssaultLilyPt500Cz: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("500pt到達時のCZ当選率のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
+
+
+//////////////////
+// Tip：アサルトリリィ リフレインモード
+//////////////////
+struct tipVer4150AssaultLilyRefrain: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("リフレインモード当選率のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}

@@ -77,6 +77,11 @@ struct assaultLilyViewNormal: View {
         .green,
     ]
     let indexList: [Int] = [0,1,2,3,4,5,6,7,8,9]
+
+    // 500pt到達時のCZ当選率
+    let pt500KindItems: [String] = ["梨璃", "夢結", "梨璃＆夢結"]
+    @State var selectedPt500Kind: String = "梨璃"
+
     var body: some View {
         List {
             // ---- アイキャッチ
@@ -151,6 +156,121 @@ struct assaultLilyViewNormal: View {
                 Text("アイキャッチ")
             }
             
+            // ---- 500pt到達時のCZ当選率
+            Section {
+                // 確率結果（到達したポイントの種類別）
+                HStack {
+                    // 梨璃
+                    unitResultRatioPercent2Line(
+                        title: "梨璃",
+                        count: $assaultLily.pt500CzCountRiri,
+                        bigNumber: $assaultLily.pt500CountRiri,
+                        numberofDicimal: 0,
+                        spacerBool: false,
+                    )
+                    // 夢結
+                    unitResultRatioPercent2Line(
+                        title: "夢結",
+                        count: $assaultLily.pt500CzCountYuyu,
+                        bigNumber: $assaultLily.pt500CountYuyu,
+                        numberofDicimal: 0,
+                        spacerBool: false,
+                    )
+                    // 梨璃＆夢結
+                    unitResultRatioPercent2Line(
+                        title: "梨璃＆夢結",
+                        count: $assaultLily.pt500CzCountBoth,
+                        bigNumber: $assaultLily.pt500CountBoth,
+                        numberofDicimal: 1,
+                        spacerBool: false,
+                    )
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+                .popoverTip(tipVer4150AssaultLilyPt500Cz())
+
+                // 参考情報）500pt到達時のCZ当選率
+                unitLinkButtonViewBuilder(sheetTitle: "500pt到達時のCZ当選率") {
+                    VStack(alignment: .leading) {
+                        Text("・梨璃＆夢結は、両方のポイントが500ptに到達した場合")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex()
+                        unitTablePercent(
+                            columTitle: "梨璃",
+                            percentList: assaultLily.ratioPt500CzRiri,
+                            numberofDicimal: 0,
+                        )
+                        unitTablePercent(
+                            columTitle: "夢結",
+                            percentList: assaultLily.ratioPt500CzYuyu,
+                            numberofDicimal: 0,
+                        )
+                        unitTablePercent(
+                            columTitle: "梨璃＆夢結",
+                            percentList: assaultLily.ratioPt500CzBoth,
+                            numberofDicimal: 0,
+                        )
+                    }
+                }
+
+                // カウント
+                DisclosureGroup {
+                    // ポイントの種類の選択
+                    Picker("", selection: self.$selectedPt500Kind) {
+                        ForEach(self.pt500KindItems, id: \.self) { item in
+                            Text(item)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    // カウントボタン横並び
+                    HStack {
+                        // 500pt到達
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "500pt到達",
+                            count: self.pt500ReachBinding(),
+                            color: self.pt500ReachColor(),
+                            minusBool: $assaultLily.minusCheck) {
+                            }
+                        // CZ当選
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "CZ当選",
+                            count: self.pt500CzBinding(),
+                            color: self.pt500CzColor(),
+                            minusBool: $assaultLily.minusCheck) {
+                            }
+                    }
+                    // 種類の切替でボタンを作り直す
+                    .id(self.selectedPt500Kind)
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            assaultLilyView95Ci(
+                                assaultLily: assaultLily,
+                                selection: self.pt500Ci95Tag(),
+                            )
+                        )
+                    )
+                    // Ci95viewは@Stateで初回の値を保持するので、選択が変わったら作り直す
+                    .id(self.pt500Ci95Tag())
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        assaultLilyViewBayes(
+                            assaultLily: assaultLily,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("500pt到達時のCZ当選率")
+            }
+
             // ---- チケット
             Section {
                 unitLinkButtonViewBuilder(sheetTitle: "チケットでの示唆") {
@@ -192,21 +312,6 @@ struct assaultLilyViewNormal: View {
                 }
             } header: {
                 Text("小役")
-            }
-
-            // ---- モード
-            Section {
-                unitLinkButtonViewBuilder(sheetTitle: "リフレインモード") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("・上位AT終了後などの一部で突入")
-                        Text("・滞在中は通常時の初当りがすべてATになる")
-                        Text("・ボーナス（赤7揃い）に当選すれば滞在否定")
-                        Text("・高設定ほど移行しやすい")
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            } header: {
-                Text("モード")
             }
 
             unitClearScrollSectionBinding(spaceHeight: self.$spaceHeight)
@@ -267,6 +372,51 @@ struct assaultLilyViewNormal: View {
         case 8: return $assaultLily.eyecatchCount9
         case 9: return $assaultLily.eyecatchCount10
         default: return .constant(0)
+        }
+    }
+
+    // //// 選択中のポイントの500pt到達回数
+    private func pt500ReachBinding() -> Binding<Int> {
+        switch self.selectedPt500Kind {
+        case self.pt500KindItems[0]: return $assaultLily.pt500CountRiri
+        case self.pt500KindItems[1]: return $assaultLily.pt500CountYuyu
+        default: return $assaultLily.pt500CountBoth
+        }
+    }
+
+    // //// 選択中のポイントのCZ当選回数
+    private func pt500CzBinding() -> Binding<Int> {
+        switch self.selectedPt500Kind {
+        case self.pt500KindItems[0]: return $assaultLily.pt500CzCountRiri
+        case self.pt500KindItems[1]: return $assaultLily.pt500CzCountYuyu
+        default: return $assaultLily.pt500CzCountBoth
+        }
+    }
+
+    // //// 選択中のポイントの500pt到達ボタンの色
+    private func pt500ReachColor() -> Color {
+        switch self.selectedPt500Kind {
+        case self.pt500KindItems[0]: return .personalSummerLightRed
+        case self.pt500KindItems[1]: return .personalSummerLightBlue
+        default: return .personalSummerLightPurple
+        }
+    }
+
+    // //// 選択中のポイントのCZ当選ボタンの色（500pt到達と同系統の濃い色）
+    private func pt500CzColor() -> Color {
+        switch self.selectedPt500Kind {
+        case self.pt500KindItems[0]: return .red
+        case self.pt500KindItems[1]: return .blue
+        default: return .purple
+        }
+    }
+
+    // //// 選択中のポイントの95Ciタグ
+    private func pt500Ci95Tag() -> Int {
+        switch self.selectedPt500Kind {
+        case self.pt500KindItems[0]: return 5
+        case self.pt500KindItems[1]: return 6
+        default: return 7
         }
     }
 }

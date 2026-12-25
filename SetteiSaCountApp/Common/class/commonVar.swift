@@ -982,6 +982,10 @@ class commonVar: ObservableObject {
                 // 獣王
                 machines.updateMachineBadgeStatus(id: "5061", newStatus: "update")
                 juoMenuNormalBadge = "update"
+                // アサルトリリィ
+                machines.updateMachineBadgeStatus(id: "5147", newStatus: "update")
+                assaultLilyMenuNormalBadge = "update"
+                assaultLilyMenuFirstHitBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")
