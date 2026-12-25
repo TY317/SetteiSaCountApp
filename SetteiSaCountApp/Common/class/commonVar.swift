@@ -979,6 +979,9 @@ class commonVar: ObservableObject {
                 // 東京喰種
                 machines.updateMachineBadgeStatus(id: "4742", newStatus: "update")
                 tokyoGhoulMenuDuringAtBadge = "new"
+                // 獣王
+                machines.updateMachineBadgeStatus(id: "5061", newStatus: "update")
+                juoMenuNormalBadge = "update"
             }
             else {
                 print("\(targetVersion)以上です")

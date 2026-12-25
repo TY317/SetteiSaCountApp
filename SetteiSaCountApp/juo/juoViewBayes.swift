@@ -16,6 +16,7 @@ struct juoViewBayes: View {
     @State var firstHitScEnable: Bool = true
     @State var cherryScHighEnable: Bool = true
     @State var rareReplayScHighEnable: Bool = true
+    @State var scHighRareReplayHitEnable: Bool = true
 
     // 全機種共通
     @EnvironmentObject var common: commonVar
@@ -50,6 +51,7 @@ struct juoViewBayes: View {
                 // レア役成立時のSC高確移行率
                 unitToggleWithQuestion(enable: self.$cherryScHighEnable, title: "🍒成立時のSC高確移行率")
                 unitToggleWithQuestion(enable: self.$rareReplayScHighEnable, title: "レアリプレイ成立時のSC高確移行率")
+                unitToggleWithQuestion(enable: self.$scHighRareReplayHitEnable, title: "SC高確中 レアリプレイからのSC当選率")
                 unitToggleWithQuestion(enable: self.$firstHitScEnable, title: "サバンナチャンス初当り確率")
 
 
@@ -142,6 +144,16 @@ struct juoViewBayes: View {
             )
         }
 
+        // SC高確中 レアリプレイからのSC当選率
+        var logPostScHighRareReplayHit: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.scHighRareReplayHitEnable {
+            logPostScHighRareReplayHit = logPostPercentBino(
+                ratio: juo.ratioScHighRareReplayHit,
+                Count: juo.scHighRareReplayCountHit,
+                bigNumber: juo.scHighRareReplayCount
+            )
+        }
+
         // サバンナチャンス初当り確率
         var logPostFirstHitSc: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.firstHitScEnable {
@@ -185,6 +197,7 @@ struct juoViewBayes: View {
         let logPostSum: [Double] = arraySumDouble([
             logPostCherryScHigh,
             logPostRareReplayScHigh,
+            logPostScHighRareReplayHit,
             logPostFirstHitSc,
             logPostTrophy,
             logPostBefore,

@@ -72,6 +72,26 @@ struct juoView95Ci: View {
                 )
             )
             .tag(4)
+
+            // SC高確中 レアリプレイからのSC当選回数
+            unitListSection95Ci(
+                grafTitle: "SC高確中 レアリプレイ\nSC当選回数",
+                titleFont: .title2,
+                grafView: AnyView(
+                    unitChart95CiPercent(
+                        currentCount: $juo.scHighRareReplayCountHit,
+                        bigNumber: $juo.scHighRareReplayCount,
+                        setting1Percent: juo.ratioScHighRareReplayHit[0],
+                        setting2Percent: juo.ratioScHighRareReplayHit[1],
+                        setting3Enable: false,
+                        setting3Percent: -1,
+                        setting4Percent: juo.ratioScHighRareReplayHit[2],
+                        setting5Percent: juo.ratioScHighRareReplayHit[3],
+                        setting6Percent: juo.ratioScHighRareReplayHit[4]
+                    )
+                )
+            )
+            .tag(5)
         }
         // //// firebaseログ
         .onAppear {

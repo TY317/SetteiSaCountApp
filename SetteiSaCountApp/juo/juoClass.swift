@@ -20,12 +20,18 @@ class Juo: ObservableObject {
     @AppStorage("juoCherryCountScHigh") var cherryCountScHigh: Int = 0
     @AppStorage("juoRareReplayCount") var rareReplayCount: Int = 0
     @AppStorage("juoRareReplayCountScHigh") var rareReplayCountScHigh: Int = 0
+    // ---- SC高確中のレアリプレイからのSC当選率（設定1,2,4,5,6）
+    let ratioScHighRareReplayHit: [Double] = [20.3,21.1,27.3,30.9,33.6]
+    @AppStorage("juoScHighRareReplayCount") var scHighRareReplayCount: Int = 0
+    @AppStorage("juoScHighRareReplayCountHit") var scHighRareReplayCountHit: Int = 0
 
     func resetNormal() {
         cherryCount = 0
         cherryCountScHigh = 0
         rareReplayCount = 0
         rareReplayCountScHigh = 0
+        scHighRareReplayCount = 0
+        scHighRareReplayCountHit = 0
         minusCheck = false
     }
 
@@ -63,6 +69,8 @@ class JuoMemory1: ObservableObject {
     @AppStorage("juoCherryCountScHighMemory1") var cherryCountScHigh: Int = 0
     @AppStorage("juoRareReplayCountMemory1") var rareReplayCount: Int = 0
     @AppStorage("juoRareReplayCountScHighMemory1") var rareReplayCountScHigh: Int = 0
+    @AppStorage("juoScHighRareReplayCountMemory1") var scHighRareReplayCount: Int = 0
+    @AppStorage("juoScHighRareReplayCountHitMemory1") var scHighRareReplayCountHit: Int = 0
     @AppStorage("juoMemoMemory1") var memo = ""
     @AppStorage("juoDateMemory1") var dateDouble = 0.0
 }
@@ -75,6 +83,8 @@ class JuoMemory2: ObservableObject {
     @AppStorage("juoCherryCountScHighMemory2") var cherryCountScHigh: Int = 0
     @AppStorage("juoRareReplayCountMemory2") var rareReplayCount: Int = 0
     @AppStorage("juoRareReplayCountScHighMemory2") var rareReplayCountScHigh: Int = 0
+    @AppStorage("juoScHighRareReplayCountMemory2") var scHighRareReplayCount: Int = 0
+    @AppStorage("juoScHighRareReplayCountHitMemory2") var scHighRareReplayCountHit: Int = 0
     @AppStorage("juoMemoMemory2") var memo = ""
     @AppStorage("juoDateMemory2") var dateDouble = 0.0
 }
@@ -87,6 +97,8 @@ class JuoMemory3: ObservableObject {
     @AppStorage("juoCherryCountScHighMemory3") var cherryCountScHigh: Int = 0
     @AppStorage("juoRareReplayCountMemory3") var rareReplayCount: Int = 0
     @AppStorage("juoRareReplayCountScHighMemory3") var rareReplayCountScHigh: Int = 0
+    @AppStorage("juoScHighRareReplayCountMemory3") var scHighRareReplayCount: Int = 0
+    @AppStorage("juoScHighRareReplayCountHitMemory3") var scHighRareReplayCountHit: Int = 0
     @AppStorage("juoMemoMemory3") var memo = ""
     @AppStorage("juoDateMemory3") var dateDouble = 0.0
 }

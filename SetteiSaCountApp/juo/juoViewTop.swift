@@ -173,6 +173,8 @@ struct juoSubViewSaveMemory: View {
         juoMemory1.cherryCountScHigh = juo.cherryCountScHigh
         juoMemory1.rareReplayCount = juo.rareReplayCount
         juoMemory1.rareReplayCountScHigh = juo.rareReplayCountScHigh
+        juoMemory1.scHighRareReplayCount = juo.scHighRareReplayCount
+        juoMemory1.scHighRareReplayCountHit = juo.scHighRareReplayCountHit
         juoMemory1.normalGame = juo.normalGame
         juoMemory1.firstHitCountSc = juo.firstHitCountSc
     }
@@ -181,6 +183,8 @@ struct juoSubViewSaveMemory: View {
         juoMemory2.cherryCountScHigh = juo.cherryCountScHigh
         juoMemory2.rareReplayCount = juo.rareReplayCount
         juoMemory2.rareReplayCountScHigh = juo.rareReplayCountScHigh
+        juoMemory2.scHighRareReplayCount = juo.scHighRareReplayCount
+        juoMemory2.scHighRareReplayCountHit = juo.scHighRareReplayCountHit
         juoMemory2.normalGame = juo.normalGame
         juoMemory2.firstHitCountSc = juo.firstHitCountSc
     }
@@ -189,6 +193,8 @@ struct juoSubViewSaveMemory: View {
         juoMemory3.cherryCountScHigh = juo.cherryCountScHigh
         juoMemory3.rareReplayCount = juo.rareReplayCount
         juoMemory3.rareReplayCountScHigh = juo.rareReplayCountScHigh
+        juoMemory3.scHighRareReplayCount = juo.scHighRareReplayCount
+        juoMemory3.scHighRareReplayCountHit = juo.scHighRareReplayCountHit
         juoMemory3.normalGame = juo.normalGame
         juoMemory3.firstHitCountSc = juo.firstHitCountSc
     }
@@ -226,6 +232,8 @@ struct juoSubViewLoadMemory: View {
         juo.cherryCountScHigh = juoMemory1.cherryCountScHigh
         juo.rareReplayCount = juoMemory1.rareReplayCount
         juo.rareReplayCountScHigh = juoMemory1.rareReplayCountScHigh
+        juo.scHighRareReplayCount = juoMemory1.scHighRareReplayCount
+        juo.scHighRareReplayCountHit = juoMemory1.scHighRareReplayCountHit
         juo.normalGame = juoMemory1.normalGame
         juo.firstHitCountSc = juoMemory1.firstHitCountSc
     }
@@ -234,6 +242,8 @@ struct juoSubViewLoadMemory: View {
         juo.cherryCountScHigh = juoMemory2.cherryCountScHigh
         juo.rareReplayCount = juoMemory2.rareReplayCount
         juo.rareReplayCountScHigh = juoMemory2.rareReplayCountScHigh
+        juo.scHighRareReplayCount = juoMemory2.scHighRareReplayCount
+        juo.scHighRareReplayCountHit = juoMemory2.scHighRareReplayCountHit
         juo.normalGame = juoMemory2.normalGame
         juo.firstHitCountSc = juoMemory2.firstHitCountSc
     }
@@ -242,6 +252,8 @@ struct juoSubViewLoadMemory: View {
         juo.cherryCountScHigh = juoMemory3.cherryCountScHigh
         juo.rareReplayCount = juoMemory3.rareReplayCount
         juo.rareReplayCountScHigh = juoMemory3.rareReplayCountScHigh
+        juo.scHighRareReplayCount = juoMemory3.scHighRareReplayCount
+        juo.scHighRareReplayCountHit = juoMemory3.scHighRareReplayCountHit
         juo.normalGame = juoMemory3.normalGame
         juo.firstHitCountSc = juoMemory3.firstHitCountSc
     }

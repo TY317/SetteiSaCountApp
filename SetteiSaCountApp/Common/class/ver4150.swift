@@ -56,3 +56,19 @@ struct tipVer4150TokyoGhoulArima: Tip {
         Image(systemName: "exclamationmark.bubble")
     }
 }
+
+
+//////////////////
+// Tip：獣王 SC高確中のレアリプレイからのSC当選率
+//////////////////
+struct tipVer4150JuoScHighRareReplay: Tip {
+    var title: Text {
+        Text("機能更新")
+    }
+    var message: Text? {
+        Text("SC高確中のレアリプレイからのSC当選率のカウント機能を追加しました")
+    }
+    var image: Image? {
+        Image(systemName: "exclamationmark.bubble")
+    }
+}
