@@ -181,7 +181,7 @@ struct assaultLilyViewNormal: View {
                         title: "梨璃＆夢結",
                         count: $assaultLily.pt500CzCountBoth,
                         bigNumber: $assaultLily.pt500CountBoth,
-                        numberofDicimal: 1,
+                        numberofDicimal: 0,
                         spacerBool: false,
                     )
                 }
@@ -210,7 +210,7 @@ struct assaultLilyViewNormal: View {
                         unitTablePercent(
                             columTitle: "梨璃＆夢結",
                             percentList: assaultLily.ratioPt500CzBoth,
-                            numberofDicimal: 0,
+                            numberofDicimal: 1,
                         )
                     }
                 }
