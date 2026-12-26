@@ -77,7 +77,7 @@ struct splashScreenView: View {
                         // ----- リリース前にコメントアウト！！！
 //                        common.firstLaunchAppVersion = nil
 //                        common.lastLaunchAppVersion = nil
-                        common.lastLaunchAppVersion = "4.14.0"
+//                        common.lastLaunchAppVersion = "4.14.0"
 //                        common.ios17NoticeForceShowForTest = true   // iOS 17 お知らせの表示テスト
                         // --------------------------------
                         common.ver4110FirstLaunch()
