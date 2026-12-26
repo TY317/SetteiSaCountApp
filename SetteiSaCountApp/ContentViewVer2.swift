@@ -560,6 +560,7 @@ struct ContentViewVer2: View {
         switch id {
         case "5131": return AnyView(blueReflectionViewTop())
         case "5100": return AnyView(basilisk4ViewTop())
+        case "5101": return AnyView(twinAngel2ViewTop())
         case "5147": return AnyView(assaultLilyViewTop())
         case "5109": return AnyView(zegapainViewTop())
         case "5127": return AnyView(banchoBandukeViewTop())

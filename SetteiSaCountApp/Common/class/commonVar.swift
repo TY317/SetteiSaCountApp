@@ -123,6 +123,7 @@ class commonVar: ObservableObject {
     let initMachine: [Machine] = [
         Machine(id: "5131", name: "ブルリフ帝", fullName: "ブルーリフレクション帝", iconName: "blueReflectionMachineIcon", btBadge: false, maker: "平和"),
         Machine(id: "5100", name: "バジリスク4", fullName: "バジリスクⅣ", iconName: "basilisk4MachineIcon", btBadge: false, maker: "UNIVERSAL"),
+        Machine(id: "5101", name: "ツインエンジェル2", fullName: "快盗天使ツインエンジェル2", iconName: "twinAngel2MachineIcon", btBadge: false, maker: "サミー"),
         Machine(id: "5147", name: "アサルトリリィ", fullName: "アサルトリリィ", iconName: "assaultLilyMachineIcon", btBadge: false, maker: "Spiky"),
         Machine(id: "5109", name: "ゼーガペイン", fullName: "ゼーガペイン", iconName: "zegapainMachineIcon", btBadge: false, maker: "山佐"),
         Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
@@ -414,6 +415,14 @@ class commonVar: ObservableObject {
     @AppStorage("basilisk4MenuFirstHitBadge") var basilisk4MenuFirstHitBadge: String = "none"
     @AppStorage("basilisk4MenuBayesBadge") var basilisk4MenuBayesBadge: String = "none"
     @AppStorage("basilisk4MenuScreenBadge") var basilisk4MenuScreenBadge: String = "none"
+    // ---- 快盗天使ツインエンジェル2
+    @AppStorage("twinAngel2MenuNormalBadge") var twinAngel2MenuNormalBadge: String = "none"
+    @AppStorage("twinAngel2MenuFirstHitBadge") var twinAngel2MenuFirstHitBadge: String = "none"
+    @AppStorage("twinAngel2MenuBayesBadge") var twinAngel2MenuBayesBadge: String = "none"
+    @AppStorage("twinAngel2MenuScreenBadge") var twinAngel2MenuScreenBadge: String = "none"
+    @AppStorage("twinAngel2MenuDuringMbBadge") var twinAngel2MenuDuringMbBadge: String = "none"
+    @AppStorage("twinAngel2MenuVoiceBadge") var twinAngel2MenuVoiceBadge: String = "none"
+    @AppStorage("twinAngel2MenuDuringArtBadge") var twinAngel2MenuDuringArtBadge: String = "none"
     // ---- ブルーリフレクション帝
     @AppStorage("blueReflectionMenuNormalBadge") var blueReflectionMenuNormalBadge: String = "none"
     @AppStorage("blueReflectionMenuFirstHitBadge") var blueReflectionMenuFirstHitBadge: String = "none"
@@ -976,6 +985,9 @@ class commonVar: ObservableObject {
                 // ブルーリフレクション帝
                 machines.updateMachineBadgeStatus(id: "5131", newStatus: "new")
                 machines.updateMachineIsUnlocked(id: "5131", isUnlocked: false)
+                // 快盗天使ツインエンジェル2
+                machines.updateMachineBadgeStatus(id: "5101", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5101", isUnlocked: false)
                 // 東京喰種
                 machines.updateMachineBadgeStatus(id: "4742", newStatus: "update")
                 tokyoGhoulMenuDuringAtBadge = "new"
