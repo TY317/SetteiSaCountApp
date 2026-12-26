@@ -88,7 +88,7 @@ struct assaultLilyView95Ci: View {
 
             // 500pt到達時のCZ当選回数（梨璃）
             unitListSection95Ci(
-                grafTitle: "500pt到達時のCZ当選回数\n（梨璃）",
+                grafTitle: "500pt到達時のCZ当選回数\n梨璃",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $assaultLily.pt500CzCountRiri,
@@ -106,7 +106,7 @@ struct assaultLilyView95Ci: View {
 
             // 500pt到達時のCZ当選回数（夢結）
             unitListSection95Ci(
-                grafTitle: "500pt到達時のCZ当選回数\n（夢結）",
+                grafTitle: "500pt到達時のCZ当選回数\n夢結",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $assaultLily.pt500CzCountYuyu,
@@ -124,7 +124,7 @@ struct assaultLilyView95Ci: View {
 
             // 500pt到達時のCZ当選回数（梨璃＆夢結）
             unitListSection95Ci(
-                grafTitle: "500pt到達時のCZ当選回数\n（梨璃＆夢結）",
+                grafTitle: "500pt到達時のCZ当選回数\n梨璃＆夢結",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $assaultLily.pt500CzCountBoth,

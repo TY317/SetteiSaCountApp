@@ -34,7 +34,7 @@ struct blueReflectionView95Ci: View {
 
             // 引き戻し区間のココロトープ移行回数\n(リプレイ)
             unitListSection95Ci(
-                grafTitle: "引き戻し区間のココロトープ移行回数\n(リプレイ)",
+                grafTitle: "引き戻し区間のココロトープ移行回数\nリプレイ",
                 titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -53,7 +53,7 @@ struct blueReflectionView95Ci: View {
 
             // 引き戻し区間のココロトープ移行回数\n(🍉)
             unitListSection95Ci(
-                grafTitle: "引き戻し区間のココロトープ移行回数\n(🍉)",
+                grafTitle: "引き戻し区間のココロトープ移行回数\n🍉",
                 titleFont: .headline,
                 grafView: AnyView(
                     unitChart95CiPercent(
