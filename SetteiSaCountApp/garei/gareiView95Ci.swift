@@ -232,7 +232,7 @@ struct gareiView95Ci: View {
 
             // 乱撃突入率
             unitListSection95Ci(
-                grafTitle: "乱撃突入率",
+                grafTitle: "乱撃突入回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $garei.czRangekiCountHit,

@@ -16,7 +16,7 @@ struct vivyView95Ci: View {
         TabView(selection: self.$selection) {
             // 弱チェリー確率 通常時
             unitListSection95Ci(
-                grafTitle: "弱🍒確率\n通常時",
+                grafTitle: "弱🍒回数\n通常時",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiDenominate(
@@ -35,7 +35,7 @@ struct vivyView95Ci: View {
 
             // 弱チェリー確率 変換高確Lv2
             unitListSection95Ci(
-                grafTitle: "弱🍒確率\n変換高確Lv2",
+                grafTitle: "弱🍒回数\n変換高確Lv2",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiDenominate(
@@ -54,7 +54,7 @@ struct vivyView95Ci: View {
 
             // 弱チェリー確率 変換高確Lv3
             unitListSection95Ci(
-                grafTitle: "弱🍒確率\n変換高確Lv3",
+                grafTitle: "弱🍒回数\n変換高確Lv3",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiDenominate(

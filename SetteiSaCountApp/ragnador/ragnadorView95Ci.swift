@@ -16,7 +16,7 @@ struct ragnadorView95Ci: View {
         TabView(selection: self.$selection) {
             // 弱🍒 高確への昇格率
             unitListSection95Ci(
-                grafTitle: "弱🍒 高確への昇格率",
+                grafTitle: "弱🍒 高確への昇格回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -35,7 +35,7 @@ struct ragnadorView95Ci: View {
 
             // 弱🍒 超高確への昇格率
             unitListSection95Ci(
-                grafTitle: "弱🍒 超高確への昇格率",
+                grafTitle: "弱🍒 超高確への昇格回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(

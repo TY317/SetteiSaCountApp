@@ -16,7 +16,7 @@ struct zegapainView95Ci: View {
         TabView(selection: self.$selection) {
             // CZ失敗時のシステム移行率
             unitListSection95Ci(
-                grafTitle: "CZ失敗時のシステム移行率",
+                grafTitle: "CZ失敗時のシステム移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $zegapain.czFailSystemCountHit,

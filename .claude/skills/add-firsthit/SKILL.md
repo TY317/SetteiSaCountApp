@@ -202,13 +202,17 @@ List {
         Section 履歴表示（新しい順、unitHeaderHistoryColumns、区切り線）
         Section 集計結果（通常ゲーム数の表示行 → unitResultRatioDenomination2Line を HStack で横並び → 参考情報 → 95Ci → 設定期待値）
     } else {
-        Section カウント（通常ゲーム数の入力 → unitCountButtonVerticalDenominate を HStack で横並び → 参考情報 → 95Ci → 設定期待値）
+        Section カウント（通常ゲーム数の入力 → unitCountButtonVerticalDenominate を HStack で横並び → 合算確率の行〔合算がある機種のみ〕 → 参考情報 → 95Ci → 設定期待値）
     }
 
     unitClearScrollSectionBinding(spaceHeight: self.$spaceHeight)
 }
 ```
-- カウント入力は**1セクションだけ**。確率はボタン上に出るので結果行は置かない。
+- **カウント入力は「カウント」1セクションだけ（既定）。「集計結果」セクションは履歴入力のときだけ出す。**
+  - 確率分母はボタン上に出るので、同じ種類の確率を結果行でもう一度出さない（重複して見えるため。バジリスクⅣ・ブルリフ帝・アサルトリリィで一度作ってしまい、2026-12-22 に統合した）。
+  - 「集計結果」を `if / else` の外に置いて両方式で共用しない。
+  - 結果行を置くのは、ボタンに出ない**合算確率**（ボーナス合算、ボーナス＋AT合算など）だけ。ボタンの HStack のすぐ下の行に `unitResultRatioDenomination2Line` で入れる。参考：`ggoViewFirstHit`（ボーナス合算）、`assaultLilyViewFirstHit`（ボーナス＋AT合算）。
+  - 参考情報・95Ci・設定期待値リンクは両方式で同じ内容なので、`@ViewBuilder private var firstHitLinks` に切り出して両方から呼んでよい。参考：`basilisk4ViewFirstHit`。
 - 履歴入力の集計結果の確率表示は、履歴側の変数（`firstHitCount<Suffix>` / `playGameSum`）をそのまま使う。
 - ゲーム数入力は両方式とも `.focused($isFocused)`（同時に表示されないので Bool 1本でよい）。ツールバーに `.keyboard` の「完了」を追加（手順3b）。
 - ツールバーのリセットは `resetFirstHit`。

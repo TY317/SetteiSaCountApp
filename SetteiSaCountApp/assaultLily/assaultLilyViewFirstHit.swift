@@ -275,7 +275,7 @@ struct assaultLilyViewFirstHit: View {
                     Text("集計結果")
                 }
             }
-            // カウント入力
+            // カウント入力（確率はボタン上に出るので集計結果セクションは無し）
             else {
                 Section {
                     // ゲーム数入力
@@ -316,40 +316,7 @@ struct assaultLilyViewFirstHit: View {
                             minusBool: $assaultLily.minusCheck
                         )
                     }
-                } header: {
-                    Text("カウント")
-                }
 
-                // ---- 集計結果
-                Section {
-                    // 確率横並び
-                    HStack {
-                        // CZ
-                        unitResultRatioDenomination2Line(
-                            title: "CZ",
-                            count: $assaultLily.activeFirstHitCountCz,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                        // ボーナス
-                        unitResultRatioDenomination2Line(
-                            title: "ボーナス",
-                            count: $assaultLily.activeFirstHitCountBonus,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                        // AT
-                        unitResultRatioDenomination2Line(
-                            title: "AT",
-                            count: $assaultLily.activeFirstHitCountAt,
-                            bigNumber: $assaultLily.activeNormalGame,
-                            numberofDicimal: 0,
-                            spacerBool: false,
-                        )
-                    }
-                    .frame(maxWidth: .infinity, alignment: .center)
                     // ボーナス＋AT合算
                     unitResultRatioDenomination2Line(
                         title: "ボーナス＋AT合算",
@@ -408,8 +375,115 @@ struct assaultLilyViewFirstHit: View {
                         )
                     }
                 } header: {
-                    Text("集計結果")
+                    Text("カウント")
                 }
+            }
+
+            // ---- リフレインモード（入力方式に関係なく表示）
+            Section {
+                // 白7揃い時の当選率
+                unitResultRatioPercent2Line(
+                    title: "白7揃い時の当選率",
+                    count: $assaultLily.refrainHitCount,
+                    bigNumber: $assaultLily.refrainWhite7Count,
+                    numberofDicimal: 1,
+                )
+                .popoverTip(tipVer4150AssaultLilyRefrain())
+
+                // 参考情報）リフレインモード
+                unitLinkButtonViewBuilder(sheetTitle: "リフレインモード") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("・滞在中は通常時の初当りがすべてATになる")
+                        Text("・ボーナス（赤7揃い）に当選すれば滞在否定")
+                        Text("・滞在中のAT突入時は50%で継続")
+                        Text("・白7揃い時の当選率に設定差あり")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom)
+
+                    // 抽選タイミング別の当選率（設定差があるのは白7揃い時のみ）
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex(titleLine: 2)
+                        unitTablePercent(
+                            columTitle: "白7揃い時",
+                            percentList: assaultLily.ratioRefrainHit,
+                            numberofDicimal: 1,
+                            titleLine: 2,
+                        )
+                        unitTablePercent(
+                            columTitle: "上位AT中の\nｴﾋﾟｿｰﾄﾞ当選時",
+                            percentList: [37.5],
+                            numberofDicimal: 0,
+                            titleLine: 2,
+                            lineList: [6],
+                        )
+                        unitTablePercent(
+                            columTitle: "上位AT\n終了時",
+                            percentList: [50.0],
+                            numberofDicimal: 0,
+                            titleLine: 2,
+                            lineList: [6],
+                        )
+                    }
+                }
+
+                // カウント
+                DisclosureGroup {
+                    // 注意書き
+                    unitLabelCautionText {
+                        Text("上位AT後、リフレインモード滞在中はカウント除外を推奨")
+                    }
+
+                    // カウントボタン横並び
+                    HStack {
+                        // 白7揃い
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "白7揃い",
+                            count: $assaultLily.refrainWhite7Count,
+                            color: .personalSummerLightPurple,
+                            minusBool: $assaultLily.minusCheck) {
+                            }
+                        // リフレインモード
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "リフレインモード",
+                            count: $assaultLily.refrainHitCount,
+                            color: .purple,
+                            minusBool: $assaultLily.minusCheck) {
+                            }
+                    }
+                    
+                    // 参考情報）裏ボタンでの確認
+                    unitLinkButtonViewBuilder(sheetTitle: "裏ボタンでの確認") {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("・AT突入画面で、白7が揃っている状態でPUSH")
+                            Text("・美鈴のボイス「待っていたよ、君を」が発生すればリフレインモード滞在濃厚")
+                            Text("・滞在時の50%で発生するため、発生しなくても滞在否定にはならない")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            assaultLilyView95Ci(
+                                assaultLily: assaultLily,
+                                selection: 8,
+                            )
+                        )
+                    )
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        assaultLilyViewBayes(
+                            assaultLily: assaultLily,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("リフレインモード")
             }
 
             unitClearScrollSectionBinding(spaceHeight: self.$spaceHeight)

@@ -70,7 +70,7 @@ struct banchoBandukeViewBayes: View {
                 unitToggleWithQuestion(enable: self.$screenEnable, title: "終了画面") {
                     unitExView5body2image(
                         title: "終了画面",
-                        textBody1: "・確定系のみ反映させます"
+                        textBody1: "・確定系と、ストレッチの出現率を反映させます"
                     )
                 }
 
@@ -202,16 +202,18 @@ struct banchoBandukeViewBayes: View {
         }
 
         // 終了画面
-        // 確定系（設定4以上・6濃厚）のみ渡し、示唆系は残余バケットに吸収させる
+        // 確定系（設定4以上・6濃厚）と出現率が判明しているストレッチを渡し、その他は残余バケットに吸収させる
         var logPostScreen: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.screenEnable {
             logPostScreen = logPostPercentMulti(
                 countList: [
                     banchoBanduke.screenCount5,
+                    banchoBanduke.screenCount6,
                     banchoBanduke.screenCount7,
                 ],
                 ratioList: [
                     banchoBanduke.ratioScreenOver4,
+                    banchoBanduke.ratioScreenStretch,
                     banchoBanduke.ratioScreenOver6,
                 ],
                 bigNumber: banchoBanduke.screenCountSum

@@ -121,6 +121,9 @@ class commonVar: ObservableObject {
     // 新トップページ用
     // ----------
     let initMachine: [Machine] = [
+        Machine(id: "5131", name: "ブルリフ帝", fullName: "ブルーリフレクション帝", iconName: "blueReflectionMachineIcon", btBadge: false, maker: "平和"),
+        Machine(id: "5100", name: "バジリスク4", fullName: "バジリスクⅣ", iconName: "basilisk4MachineIcon", btBadge: false, maker: "UNIVERSAL"),
+        Machine(id: "5101", name: "ツインエンジェル2", fullName: "快盗天使ツインエンジェル2", iconName: "twinAngel2MachineIcon", btBadge: false, maker: "サミー"),
         Machine(id: "5147", name: "アサルトリリィ", fullName: "アサルトリリィ", iconName: "assaultLilyMachineIcon", btBadge: false, maker: "Spiky"),
         Machine(id: "5109", name: "ゼーガペイン", fullName: "ゼーガペイン", iconName: "zegapainMachineIcon", btBadge: false, maker: "山佐"),
         Machine(id: "5127", name: "番長番付", fullName: "押忍！番長番付", iconName: "banchoBandukeMachineIcon", btBadge: false, maker: "大都技研"),
@@ -407,6 +410,24 @@ class commonVar: ObservableObject {
     @AppStorage("assaultLilyMenuBonusDuringBadge") var assaultLilyMenuBonusDuringBadge: String = "none"
     @AppStorage("assaultLilyMenuBonusScreenBadge") var assaultLilyMenuBonusScreenBadge: String = "none"
     @AppStorage("assaultLilyMenuEndingBadge") var assaultLilyMenuEndingBadge: String = "none"
+    // ---- バジリスクⅣ
+    @AppStorage("basilisk4MenuNormalBadge") var basilisk4MenuNormalBadge: String = "none"
+    @AppStorage("basilisk4MenuFirstHitBadge") var basilisk4MenuFirstHitBadge: String = "none"
+    @AppStorage("basilisk4MenuBayesBadge") var basilisk4MenuBayesBadge: String = "none"
+    @AppStorage("basilisk4MenuScreenBadge") var basilisk4MenuScreenBadge: String = "none"
+    // ---- 快盗天使ツインエンジェル2
+    @AppStorage("twinAngel2MenuNormalBadge") var twinAngel2MenuNormalBadge: String = "none"
+    @AppStorage("twinAngel2MenuFirstHitBadge") var twinAngel2MenuFirstHitBadge: String = "none"
+    @AppStorage("twinAngel2MenuBayesBadge") var twinAngel2MenuBayesBadge: String = "none"
+    @AppStorage("twinAngel2MenuScreenBadge") var twinAngel2MenuScreenBadge: String = "none"
+    @AppStorage("twinAngel2MenuDuringMbBadge") var twinAngel2MenuDuringMbBadge: String = "none"
+    @AppStorage("twinAngel2MenuVoiceBadge") var twinAngel2MenuVoiceBadge: String = "none"
+    @AppStorage("twinAngel2MenuDuringArtBadge") var twinAngel2MenuDuringArtBadge: String = "none"
+    // ---- ブルーリフレクション帝
+    @AppStorage("blueReflectionMenuNormalBadge") var blueReflectionMenuNormalBadge: String = "none"
+    @AppStorage("blueReflectionMenuFirstHitBadge") var blueReflectionMenuFirstHitBadge: String = "none"
+    @AppStorage("blueReflectionMenuBayesBadge") var blueReflectionMenuBayesBadge: String = "none"
+    @AppStorage("blueReflectionMenuScreenBadge") var blueReflectionMenuScreenBadge: String = "none"
     // ---- ゼーガペイン
     @AppStorage("zegapainMenuNormalBadge") var zegapainMenuNormalBadge: String = "none"
     @AppStorage("zegapainMenuFirstHitBadge") var zegapainMenuFirstHitBadge: String = "none"
@@ -871,6 +892,7 @@ class commonVar: ObservableObject {
     @AppStorage("tokyoGhoulMenuSuperHighBadge") var tokyoGhoulMenuSuperHighBadge: String = "none"
     @AppStorage("tokyoGhoulMenuFirstHitBadge") var tokyoGhoulMenuFirstHitBadge: String = "none"
     @AppStorage("tokyoGhoulMenuTsukiyamaBadge") var tokyoGhoulMenuTsukiyamaBadge: String = "none"
+    @AppStorage("tokyoGhoulMenuDuringAtBadge") var tokyoGhoulMenuDuringAtBadge: String = "none"
     
     // //// シャーマンキング
     @AppStorage("shamanKingMachineIconBadge") var shamanKingMachineIconBadge = "none"
@@ -923,6 +945,9 @@ class commonVar: ObservableObject {
         // ver4.9.0 の移行処理から引き継ぎ
         machines.updateMachineIsUnlocked(id: "5095", isUnlocked: true)
         machines.updateMachineIsUnlocked(id: "5061", isUnlocked: true)
+        // ver4.10.0 の移行処理から引き継ぎ
+        machines.updateMachineIsUnlocked(id: "5119", isUnlocked: true)
+        machines.updateMachineIsUnlocked(id: "5104", isUnlocked: true)
         hokutoTenseiisUnlocked = true
         tekken6isUnlocked = true
         mushotenisUnlocked = true
@@ -946,6 +971,46 @@ class commonVar: ObservableObject {
     // //////////////////////////////////////
     // バージョンごとの処理
     // //////////////////////////////////////
+    func ver4150FirstLaunch() {
+        // 比較対象となるバージョンを設定
+        let targetVersion: String = "4.15.0"
+
+        if firstLaunchAppVersion != nil {
+            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
+            if isVersionCompare(lastVersion, lessThan: targetVersion) {
+                print("\(targetVersion)未満からアップデートされました")
+                // バジリスクⅣ
+                machines.updateMachineBadgeStatus(id: "5100", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5100", isUnlocked: false)
+                // ブルーリフレクション帝
+                machines.updateMachineBadgeStatus(id: "5131", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5131", isUnlocked: false)
+                // 快盗天使ツインエンジェル2
+                machines.updateMachineBadgeStatus(id: "5101", newStatus: "new")
+                machines.updateMachineIsUnlocked(id: "5101", isUnlocked: false)
+                // 東京喰種
+                machines.updateMachineBadgeStatus(id: "4742", newStatus: "update")
+                tokyoGhoulMenuDuringAtBadge = "new"
+                // 獣王
+                machines.updateMachineBadgeStatus(id: "5061", newStatus: "update")
+                juoMenuNormalBadge = "update"
+                // アサルトリリィ
+                machines.updateMachineBadgeStatus(id: "5147", newStatus: "update")
+                assaultLilyMenuNormalBadge = "update"
+                assaultLilyMenuFirstHitBadge = "update"
+                // 押忍！番長番付
+                machines.updateMachineBadgeStatus(id: "5127", newStatus: "update")
+                banchoBandukeMenuNormalBadge = "update"
+                banchoBandukeMenuScreenBadge = "update"
+            }
+            else {
+                print("\(targetVersion)以上です")
+            }
+        } else {
+            print("初回起動です")
+        }
+    }
+
     func ver4140FirstLaunch() {
         // 比較対象となるバージョンを設定
         let targetVersion: String = "4.14.0"
@@ -1068,28 +1133,6 @@ class commonVar: ObservableObject {
                 // ゴジエヴァ2 初当りに月蝕変異の発生率を追加
                 machines.updateMachineBadgeStatus(id: "5119", newStatus: "update")
                 goeva2MenuFirstHitBadge = "update"
-            } else {
-                print("\(targetVersion)以上です")
-            }
-        } else {
-            print("初回起動です")
-        }
-    }
-
-    func ver4100FirstLaunch() {
-        let targetVersion: String = "4.10.0"
-        if firstLaunchAppVersion != nil {
-            let lastVersion = lastLaunchAppVersion ?? "0.0.0"
-            if isVersionCompare(lastVersion, lessThan: targetVersion) {
-                print("\(targetVersion)未満からアップデートされました")
-                // ここに更新時のバッジ付与等を後で追記
-                machines.updateMachineBadgeStatus(id: "5119", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5119", isUnlocked: false)
-                machines.updateMachineBadgeStatus(id: "5104", newStatus: "new")
-                machines.updateMachineIsUnlocked(id: "5104", isUnlocked: false)
-                // モンハンSB 通常時にレア役からのBZ当選率を追加
-                machines.updateMachineBadgeStatus(id: "5095", newStatus: "update")
-                mhrsbMenuNormalBadge = "update"
             } else {
                 print("\(targetVersion)以上です")
             }

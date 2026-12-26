@@ -16,7 +16,7 @@ struct goeva2View95Ci: View {
         TabView(selection: self.$selection) {
             // スイカ成立時のCZ当選率
             unitListSection95Ci(
-                grafTitle: "🍉からのCZ当選率",
+                grafTitle: "🍉からのCZ当選回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $goeva2.suikaCzCount,

@@ -55,7 +55,7 @@ struct aobutaView95Ci: View {
 
             // アオハルチャンス当選率 🍒
             unitListSection95Ci(
-                grafTitle: "アオハル当選率\n通常滞在時 🍒",
+                grafTitle: "アオハル当選回数\n通常滞在時 🍒",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -75,7 +75,7 @@ struct aobutaView95Ci: View {
 
             // アオハルチャンス当選率 ﾁｬﾝｽ目
             unitListSection95Ci(
-                grafTitle: "アオハル当選率\n通常滞在時 ﾁｬﾝｽ目",
+                grafTitle: "アオハル当選回数\n通常滞在時 ﾁｬﾝｽ目",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -95,7 +95,7 @@ struct aobutaView95Ci: View {
 
             // アオハルチャンス確率
             unitListSection95Ci(
-                grafTitle: "アオハルチャンス確率",
+                grafTitle: "アオハルチャンス回数",
                 grafView: AnyView(
                     unitChart95CiDenominate(
                         currentCount: $aobuta.aoharuCount,

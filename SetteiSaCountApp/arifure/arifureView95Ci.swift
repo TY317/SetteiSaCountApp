@@ -141,7 +141,7 @@ struct arifureView95Ci: View {
             .tag(6)
             // 100G＋α以内の当選率
             unitListSection95Ci(
-                grafTitle: "100G＋α以内の当選率",
+                grafTitle: "100G＋α以内の当選回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $arifure.hitUnder100gCount,

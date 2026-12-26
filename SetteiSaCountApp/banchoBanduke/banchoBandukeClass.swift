@@ -294,6 +294,7 @@ class BanchoBanduke: ObservableObject {
     // 終了画面
     // --------
     let ratioScreenOver4: [Double] = [0,0,0,0.1,0.1,0.1,]   // 応援団（screenCount5）
+    let ratioScreenStretch: [Double] = [1,1,1,1,10,1,]   // ストレッチ（screenCount6）解析値
     let ratioScreenOver6: [Double] = [0,0,0,0,0,0.1,]   // ビアガール（screenCount7）
     @AppStorage("banchoBandukeScreenCount1") var screenCount1: Int = 0
     @AppStorage("banchoBandukeScreenCount2") var screenCount2: Int = 0

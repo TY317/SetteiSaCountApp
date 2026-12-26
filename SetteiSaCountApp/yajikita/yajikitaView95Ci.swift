@@ -52,7 +52,7 @@ struct yajikitaView95Ci: View {
 
             // 温泉前兆移行率
             unitListSection95Ci(
-                grafTitle: "温泉前兆移行率",
+                grafTitle: "温泉前兆移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $yajikita.onsenCountHit,

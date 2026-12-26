@@ -52,7 +52,7 @@ struct banchoBandukeView95Ci: View {
 
             // 伍王像 継続率
             unitListSection95Ci(
-                grafTitle: "伍王像 継続率",
+                grafTitle: "伍王像 継続回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $banchoBanduke.goouzouContinueCountHit,
@@ -70,7 +70,7 @@ struct banchoBandukeView95Ci: View {
 
             // CCCジャッジメント 突入率
             unitListSection95Ci(
-                grafTitle: "CCCジャッジメント 突入率",
+                grafTitle: "CCCジャッジメント 突入回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $banchoBanduke.cccEntryCountHit,
@@ -88,7 +88,7 @@ struct banchoBandukeView95Ci: View {
 
             // 鏡対決 発生率
             unitListSection95Ci(
-                grafTitle: "鏡対決 発生率",
+                grafTitle: "鏡対決 発生回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $banchoBanduke.kagamiBattleCountHit,

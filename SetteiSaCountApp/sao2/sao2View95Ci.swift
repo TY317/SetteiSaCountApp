@@ -164,7 +164,7 @@ struct sao2View95Ci: View {
             
             // 強チャンス目B確率
             unitListSection95Ci(
-                grafTitle: "強チャンス目B確率",
+                grafTitle: "強チャンス目B回数",
                 grafView: AnyView(
                     unitChart95CiDenominate(
                         currentCount: $sao2.kyoChanceBCount,
@@ -182,7 +182,7 @@ struct sao2View95Ci: View {
 
             // キリトモード移行率
             unitListSection95Ci(
-                grafTitle: "キリトモード移行率",
+                grafTitle: "キリトモード移行回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $sao2.ggoKiritoCountHit,
@@ -200,7 +200,7 @@ struct sao2View95Ci: View {
 
             // AT終了時のセット継続率
             unitListSection95Ci(
-                grafTitle: "AT終了時のセット継続率",
+                grafTitle: "AT終了時のセット継続回数",
                 titleFont: .title2,
                 grafView: AnyView(
                     unitChart95CiPercent(
@@ -255,7 +255,7 @@ struct sao2View95Ci: View {
 
             // 絶剣の選択率
             unitListSection95Ci(
-                grafTitle: "絶剣の選択率",
+                grafTitle: "絶剣の選択回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $sao2.zekkenCountHit,
@@ -273,7 +273,7 @@ struct sao2View95Ci: View {
 
             // デスガン選択率
             unitListSection95Ci(
-                grafTitle: "デスガン選択率",
+                grafTitle: "デスガン選択回数",
                 grafView: AnyView(
                     unitChart95CiPercent(
                         currentCount: $sao2.deathGunCountHit,

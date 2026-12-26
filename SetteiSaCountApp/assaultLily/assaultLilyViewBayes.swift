@@ -28,8 +28,10 @@ struct assaultLilyViewBayes: View {
     @State var over4Check: Bool = false   // 4以上濃厚
     @State var over5Check: Bool = false   // 5以上濃厚
     @State var over6Check: Bool = false   // 6以上濃厚
+    @State var pt500CzEnable: Bool = true
     @State var firstHitSumEnable: Bool = true
     @State var firstHitAtEnable: Bool = true
+    @State var refrainEnable: Bool = true
     @State var screenEnable: Bool = true
     @State var endingEnable: Bool = true
     @State var selectedBeforeGuessPattern: String = "デフォルト"
@@ -47,10 +49,14 @@ struct assaultLilyViewBayes: View {
 
             // //// STEP2
             bayesSubStep2Section {
+                // 500pt到達時のCZ当選率
+                unitToggleWithQuestion(enable: self.$pt500CzEnable, title: "500pt到達時のCZ当選率")
                 // 初当り合算確率
                 unitToggleWithQuestion(enable: self.$firstHitSumEnable, title: "初当り合算確率")
                 // AT初当り確率
                 unitToggleWithQuestion(enable: self.$firstHitAtEnable, title: "AT初当り確率")
+                // リフレインモード当選率
+                unitToggleWithQuestion(enable: self.$refrainEnable, title: "リフレインモード当選率")
                 // AT終了画面
                 unitToggleWithQuestion(enable: self.$screenEnable, title: "AT終了画面") {
                     unitExView5body2image(
@@ -135,6 +141,28 @@ struct assaultLilyViewBayes: View {
     }
     // //// 事後確率の算出
     private func bayesRatio() -> [Double] {
+        // 500pt到達時のCZ当選率（梨璃・夢結・梨璃＆夢結）
+        var logPostPt500CzRiri: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        var logPostPt500CzYuyu: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        var logPostPt500CzBoth: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.pt500CzEnable {
+            logPostPt500CzRiri = logPostPercentBino(
+                ratio: assaultLily.ratioPt500CzRiri,
+                Count: assaultLily.pt500CzCountRiri,
+                bigNumber: assaultLily.pt500CountRiri
+            )
+            logPostPt500CzYuyu = logPostPercentBino(
+                ratio: assaultLily.ratioPt500CzYuyu,
+                Count: assaultLily.pt500CzCountYuyu,
+                bigNumber: assaultLily.pt500CountYuyu
+            )
+            logPostPt500CzBoth = logPostPercentBino(
+                ratio: assaultLily.ratioPt500CzBoth,
+                Count: assaultLily.pt500CzCountBoth,
+                bigNumber: assaultLily.pt500CountBoth
+            )
+        }
+
         // 初当り合算確率
         var logPostFirstHitSum: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.firstHitSumEnable {
@@ -152,6 +180,16 @@ struct assaultLilyViewBayes: View {
                 ratio: assaultLily.ratioFirstHitAt,
                 Count: assaultLily.activeFirstHitCountAt,
                 bigNumber: assaultLily.activeNormalGame
+            )
+        }
+
+        // リフレインモード当選率（白7揃い時）
+        var logPostRefrain: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.refrainEnable {
+            logPostRefrain = logPostPercentBino(
+                ratio: assaultLily.ratioRefrainHit,
+                Count: assaultLily.refrainHitCount,
+                bigNumber: assaultLily.refrainWhite7Count
             )
         }
 
@@ -234,8 +272,12 @@ struct assaultLilyViewBayes: View {
 
         // 判別要素の尤度合算
         let logPostSum: [Double] = arraySumDouble([
+            logPostPt500CzRiri,
+            logPostPt500CzYuyu,
+            logPostPt500CzBoth,
             logPostFirstHitSum,
             logPostFirstHitAt,
+            logPostRefrain,
             logPostScreen,
             logPostEnding,
             logPostTrophy,

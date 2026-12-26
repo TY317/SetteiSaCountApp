@@ -148,6 +148,104 @@ struct juoViewNormal: View {
             } header: {
                 Text("レア役からのSC高確移行率")
             }
+
+            // ---- SC高確中
+            Section {
+                // レアリプレイからのSC当選率
+                unitResultRatioPercent2Line(
+                    title: "レアリプレイ→SC",
+                    count: $juo.scHighRareReplayCountHit,
+                    bigNumber: $juo.scHighRareReplayCount,
+                    numberofDicimal: 0
+                )
+                .popoverTip(tipVer4150JuoScHighRareReplay())
+
+                // 参考情報）SC高確中のSC当選率
+                unitLinkButtonViewBuilder(sheetTitle: "SC高確中の当選率") {
+                    VStack(alignment: .leading) {
+                        Text("・SC高確中のレアリプレイからのSC当選は高設定ほど優遇")
+                        Text("・レアリプレイ以外は全設定共通")
+                    }
+                    .padding(.bottom)
+                    HStack(spacing: 0) {
+                        unitTableSettingIndex(settingList: [1,2,4,5,6], titleLine: 1)
+                        unitTablePercent(
+                            columTitle: "非レア役",
+                            percentList: [2.0],
+                            numberofDicimal: 1,
+                            titleLine: 1,
+                            lineList: [5],
+                        )
+                        unitTablePercent(
+                            columTitle: "🍒",
+                            percentList: [3.1],
+                            numberofDicimal: 1,
+                            titleLine: 1,
+                            lineList: [5],
+                        )
+                        unitTablePercent(
+                            columTitle: "ﾚｱﾘﾌﾟﾚｲ",
+                            percentList: juo.ratioScHighRareReplayHit,
+                            numberofDicimal: 0,
+                            titleLine: 1,
+                        )
+                        unitTablePercent(
+                            columTitle: "ﾁｬﾝｽ目",
+                            percentList: [50],
+                            numberofDicimal: 0,
+                            titleLine: 1,
+                            lineList: [5],
+                        )
+                    }
+                }
+
+                // カウント
+                DisclosureGroup {
+                    Text("リプレイ揃い時にフラッシュ発生でレアリプレイ")
+                        .font(.caption)
+                        .foregroundStyle(Color.secondary)
+                    // カウントボタン横並び
+                    HStack {
+                        // レアリプレイ成立
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "レアリプレイ成立",
+                            count: $juo.scHighRareReplayCount,
+                            color: .personalSummerLightBlue,
+                            minusBool: $juo.minusCheck) {
+                            }
+                        // SC当選
+                        unitCountButtonWithoutRatioWithFunc(
+                            title: "SC当選",
+                            count: $juo.scHighRareReplayCountHit,
+                            color: .personalSummerLightRed,
+                            minusBool: $juo.minusCheck) {
+                            }
+                    }
+
+                    // //// 95%信頼区間グラフへのリンク
+                    unitNaviLink95Ci(
+                        Ci95view: AnyView(
+                            juoView95Ci(
+                                juo: juo,
+                                selection: 5,
+                            )
+                        )
+                    )
+
+                    // //// 設定期待値へのリンク
+                    unitNaviLinkBayes {
+                        juoViewBayes(
+                            juo: juo,
+                        )
+                    }
+                } label: {
+                    Text("カウント")
+                        .foregroundStyle(Color.blue)
+                }
+            } header: {
+                Text("SC高確中")
+            }
+
             // レア役
             Section {
                 // レア役停止系

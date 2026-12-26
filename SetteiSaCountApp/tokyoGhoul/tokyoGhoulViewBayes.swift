@@ -20,6 +20,7 @@ struct tokyoGhoulViewBayes: View {
     @State var screenEnable: Bool = true
     @State var endingEnable: Bool = true
     @State var superHighEnable: Bool = true
+    @State var arimaLastEnable: Bool = true
     
     // 全機種共通
     @ObservedObject var bayes: Bayes   // BayesClassのインスタンス
@@ -73,6 +74,8 @@ struct tokyoGhoulViewBayes: View {
                 }
                 // 精神世界保証G数
                 unitToggleWithQuestion(enable: self.$superHighEnable, title: "精神世界 保証G数振分け")
+                // 有馬貴将ジャッジメント
+                unitToggleWithQuestion(enable: self.$arimaLastEnable, title: "有馬ジャッジメント 最終ゲーム成功率", titleFont: .subheadline)
                 // AT終了画面
                 unitToggleWithQuestion(enable: self.$screenEnable, title: "AT終了画面") {
                     unitExView5body2image(
@@ -324,6 +327,15 @@ struct tokyoGhoulViewBayes: View {
                 ], bigNumber: tokyoGhoul.superHighCountSum
             )
         }
+        // 有馬貴将ジャッジメント 最終ゲームで「その他」成立時の成功率
+        var logPostArimaLast: [Double] = [Double](repeating: 0, count: self.settingList.count)
+        if self.arimaLastEnable {
+            logPostArimaLast = logPostPercentBino(
+                ratio: tokyoGhoul.ratioArimaLast,
+                Count: tokyoGhoul.arimaLastCountHit,
+                bigNumber: tokyoGhoul.arimaLastCountSum
+            )
+        }
         // トロフィー
         var logPostTrophy: [Double] = [Double](repeating: 0, count: self.settingList.count)
         if self.over2Check {
@@ -372,6 +384,7 @@ struct tokyoGhoulViewBayes: View {
             logPostTrophy,
             logPostBefore,
             logPostSuperHigh,
+            logPostArimaLast,
         ])
         
         // 事後確率の算出
