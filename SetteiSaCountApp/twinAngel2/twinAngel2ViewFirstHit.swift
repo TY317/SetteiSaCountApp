@@ -176,7 +176,6 @@ struct twinAngel2ViewFirstHit: View {
                 // 参考情報）設定差のある当選契機
                 unitLinkButtonViewBuilder(sheetTitle: "設定差のある当選契機") {
                     VStack(alignment: .leading) {
-                        Text("・ボーナスごとに、設定差のある当選契機が異なる")
                         Text("・ボーナス図柄を揃えた直後のPUSHボタンの色で契機を確認できる")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
