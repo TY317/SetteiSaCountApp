@@ -1,5 +1,5 @@
 {
-  "originHash" : "c5961896c28b7f9f38afcc27f6b73fb0caa40124620a00b0a9ddea3a4b4f723d",
+  "originHash" : "a3fe959363573eb08166979528d4ff1a342b8903774f12e27f6dfdb5a5cb185b",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -44,15 +44,6 @@
       "state" : {
         "revision" : "5235276343f96a64c7893e074e34610c83430645",
         "version" : "3.0.102"
-      }
-    },
-    {
-      "identity" : "googleads-mobile-ios-mediation-unity",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/googleads/googleads-mobile-ios-mediation-unity.git",
-      "state" : {
-        "revision" : "63742a7728ab02f8fc5c9a249ca3f0b60dfe8b8a",
-        "version" : "4.18.100"
       }
     },
     {
