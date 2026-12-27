@@ -25,6 +25,9 @@ final class RemoteConfigManager: ObservableObject {
     // お知らせの版。上げると7日を待たずに再表示される
     @Published private(set) var ios17NoticeRevision: Int = 1
 
+    // コイン制の設定値（広告オフの値段など）
+    @Published private(set) var coinConfig: CoinConfig = .standard
+
     private let remoteConfig: RemoteConfig
 
     private init() {
@@ -39,7 +42,7 @@ final class RemoteConfigManager: ObservableObject {
         remoteConfig.setDefaults([
             Key.ios17NoticeEnabled: NSNumber(value: true),
             Key.ios17NoticeRevision: NSNumber(value: 1),
-        ])
+        ].merging(CoinConfig.remoteDefaults) { current, _ in current })
         // 前回取得して有効化済みの値（無ければ既定値）を反映
         applyValues()
     }
@@ -59,5 +62,8 @@ final class RemoteConfigManager: ObservableObject {
     private func applyValues() {
         ios17NoticeEnabled = remoteConfig.configValue(forKey: Key.ios17NoticeEnabled).boolValue
         ios17NoticeRevision = remoteConfig.configValue(forKey: Key.ios17NoticeRevision).numberValue.intValue
+        coinConfig = CoinConfig { key in
+            remoteConfig.configValue(forKey: key.rawValue).stringValue
+        }
     }
 }

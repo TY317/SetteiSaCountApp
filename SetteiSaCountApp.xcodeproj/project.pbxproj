@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FC01A0230E0000000C01A01 /* CoinConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FC01A0130E0000000C01A01 /* CoinConfig.swift */; };
+		0FC01A0430E0000000C01A01 /* CoinConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FC01A0330E0000000C01A01 /* CoinConfigTests.swift */; };
 		00E8E56B2C114059A5B6F6F1 /* assaultLilyViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28175596158D4F1F96E78ECF /* assaultLilyViewEnding.swift */; };
 		00FD8D4387064F5C85D096B4 /* seiyaViewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B73F19E59D749CAB39B4BF3 /* seiyaViewScreen.swift */; };
 		0188EFAFEEBA4A979F7E1743 /* karakuri2ViewEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631A4C6EA7584C199E4F487B /* karakuri2ViewEnding.swift */; };
@@ -1998,6 +2000,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0FC01A0130E0000000C01A01 /* CoinConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinConfig.swift; sourceTree = "<group>"; };
+		0FC01A0330E0000000C01A01 /* CoinConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinConfigTests.swift; sourceTree = "<group>"; };
+		0FC01A0530E0000000C01A01 /* SetteiSaCountApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SetteiSaCountApp.entitlements; sourceTree = "<group>"; };
 		018D936D83C449D5A71A304C /* takosloViewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = takosloViewScreen.swift; sourceTree = "<group>"; };
 		01B69FE471144EBEA02F47A0 /* gareiViewCz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gareiViewCz.swift; sourceTree = "<group>"; };
 		0466691D59354A62B7D56980 /* ricoricoViewNormal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ricoricoViewNormal.swift; sourceTree = "<group>"; };
@@ -3825,6 +3830,14 @@
 			path = goeva2;
 			sourceTree = "<group>";
 		};
+		0FC01A0630E0000000C01A01 /* coin */ = {
+			isa = PBXGroup;
+			children = (
+				0FC01A0130E0000000C01A01 /* CoinConfig.swift */,
+			);
+			path = coin;
+			sourceTree = "<group>";
+		};
 		0F00FAA62FACB9F10076283F /* appInfo */ = {
 			isa = PBXGroup;
 			children = (
@@ -4787,6 +4800,7 @@
 				0FE23B242C71B282000E65D7 /* monkeyTurn5 */,
 				0F654BCB2C6F041600F37849 /* hanahanaSeries */,
 				0F77326B2C6C91FB00A87FC8 /* Info.plist */,
+				0FC01A0530E0000000C01A01 /* SetteiSaCountApp.entitlements */,
 				0F654BB62C6DD27E00F37849 /* JuglerSeries */,
 				0F80310B2C624F20001F008E /* VVV */,
 				0F8030E12C6249FE001F008E /* Preview Content */,
@@ -4811,6 +4825,7 @@
 			isa = PBXGroup;
 			children = (
 				0F8030EC2C6249FE001F008E /* SetteiSaCountAppTests.swift */,
+				0FC01A0330E0000000C01A01 /* CoinConfigTests.swift */,
 			);
 			path = SetteiSaCountAppTests;
 			sourceTree = "<group>";
@@ -4844,6 +4859,7 @@
 			isa = PBXGroup;
 			children = (
 				0F00FAA62FACB9F10076283F /* appInfo */,
+				0FC01A0630E0000000C01A01 /* coin */,
 				0F4471E62F6E72550048E9CE /* machineSelect */,
 				0F2A4DEB2F36EEBD00B3C583 /* ocr */,
 				0F9A79842E48AA8900D996CA /* bayes */,
@@ -8725,6 +8741,7 @@
 				0F1E11FE2DD0306000F69AFF /* gundamSeedViewScreen.swift in Sources */,
 				0F375A2B2F8283BB00982F7A /* akudamaViewNormal.swift in Sources */,
 				0F93863A30C38CEB00C90410 /* remoteConfigManager.swift in Sources */,
+				0FC01A0230E0000000C01A01 /* CoinConfig.swift in Sources */,
 				0F375A0E2F81426900982F7A /* kabaneriUnatoTableChara.swift in Sources */,
 				0FEC579C2D8ED48800FF1024 /* arifureSubViewTableEnding.swift in Sources */,
 				0F7202FB2C8F1505001A8AF2 /* godeaterViewTop.swift in Sources */,
@@ -8748,6 +8765,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0F8030ED2C6249FE001F008E /* SetteiSaCountAppTests.swift in Sources */,
+				0FC01A0430E0000000C01A01 /* CoinConfigTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -9058,7 +9076,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -9120,7 +9138,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -9137,6 +9155,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon_rev2;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SetteiSaCountApp/SetteiSaCountApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SetteiSaCountApp/Preview Content\"";
@@ -9152,7 +9171,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -9176,6 +9195,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon_rev2;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SetteiSaCountApp/SetteiSaCountApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SetteiSaCountApp/Preview Content\"";
@@ -9191,7 +9211,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -9216,7 +9236,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ToruYokota.SetteiSaCountAppTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -9234,7 +9254,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ToruYokota.SetteiSaCountAppTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -9294,7 +9314,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -9332,7 +9352,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

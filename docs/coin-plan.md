@@ -143,7 +143,7 @@
 - **Remote Config**：Firebase SDK は導入済み（Analytics、Crashlytics）。`FirebaseRemoteConfig` を追加する。
   - キー案：`login_bonus_table`、`reward_table`（スロットの配当）、`reward_daily_limit`、`ad_free_cost`、`ad_free_hours`、`unlock_cost`、`purchase_enabled`、`ios17_notice_enabled`
 - **計測**：Firebase にイベントを送る（コイン獲得、コイン使用〈有料分・無料分の枚数〉、購入、広告オフ開始、新機種解放、広告オフ中の利用時間）。
-- **最低対応 OS**：現在 iOS 17.0（一部ターゲット 17.6）。コイン制のリリース版で **iOS 18.0** に上げる。
+- **最低対応 OS**：`coin` ブランチは **iOS 18.0**（`main` は iOS 17.0 のまま）。
 
 ## 実装プラン（Phase 3、2026-12-27 作成）
 
@@ -164,12 +164,15 @@
 | 9 | A | チュートリアルとコイン制のお知らせ | 初めての人と、更新した人の両方に案内が出る |
 | 10 | A | 通しテスト | 下の「通しテスト」がすべて通る |
 
-- [ ] **1. 土台**
-  - 最低対応 OS を iOS 18.0 に上げる（本体・テスト・プレビューの全ターゲット）。
+- [x] **1. 土台**（2026-12-27 実装。フルビルド、自動テスト5件、シミュレーターでの起動を確認）
+  - 最低対応 OS を iOS 18.0 に上げた（全ターゲット）。
   - Info.plist に `SKIncludeConsumableInAppPurchaseHistory` = `true`。
-  - iCloud のキーバリューストアを有効にする（今は entitlements ファイルが無いので新しく作る。Xcode の Signing & Capabilities）。
-  - Remote Config に `login_bonus_table`、`reward_table`、`reward_daily_limit`、`ad_free_cost`、`ad_free_hours`、`unlock_cost`、`purchase_enabled` を足す。既定値はアプリに持ち、取得できなくても動くようにする。
-  - 配当表は、受け取った値がおかしいとき（合計が100%でない、0枚がある等）は既定値を使う。
+  - iCloud のキーバリューストアを有効にした（`SetteiSaCountApp/SetteiSaCountApp.entitlements`）。
+    - [ ] 実機で動かす前に、Xcode の Signing & Capabilities で iCloud（Key-value storage）にエラーが出ていないか確認する。
+  - コイン制の設定値は `Common/coin/CoinConfig.swift`。Remote Config のキーは `reward_daily_limit`、`ad_free_cost`、`ad_free_hours`、`unlock_cost`、`purchase_enabled`。
+    - 既定値はアプリに持ち、取得できないときや範囲外のときは既定値を使う。値上げ（枚数を増やす・時間を短くする）は受け付けない。
+    - Firebase コンソールでのパラメータ作成はリリース前に行う。
+  - スロットの配当表（`login_bonus_table`、`reward_table`）は、役を決める 4 で足す。
 - [ ] **2. ツールバーと設定画面**
   - ホームのツールバーに残すのは3つ：**コイン**、**ホーム画面の編集**、**設定**。
   - コインのボタンは 3 で残高とつなぐ。それまでは `coin` ブランチの中だけの仮表示。
